@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Học Viện AI của Jessie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticker-sheet feel — pink paper, die-cut white cards, chapter icons as round stickers; sticky rail left, lessons right, one column on phones */
+:root{
+  --bg:#fff5f8; --surface:#ffffff; --ink:#3b1d2a; --muted:#7a4d61; --line:#f7d2e0;
+  --accent:#d0346b; --accent-2:#ff8fb3; --accent-soft:#ffe4ee; --mint:#2f8f7a; --mint-soft:#dff5ee;
+  --warn:#9a5b00; --warn-soft:#fff3dc; --code:#fff0f5; --shadow:0 2px 0 #f3c6d7, 0 8px 22px -14px rgba(208,52,107,.45);
+  --f-display:"Baloo 2","Nunito",system-ui,sans-serif; --f-body:"Nunito",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1117; --surface:#2a1821; --ink:#fbe8f0; --muted:#d6a9bc; --line:#4b2a3a;
+  --accent:#ff8fb6; --accent-2:#ff5c93; --accent-soft:#3e1d2c; --mint:#7fd8c2; --mint-soft:#173a32;
+  --warn:#f3b85c; --warn-soft:#352713; --code:#331d28; --shadow:0 2px 0 #12090d, 0 10px 24px -14px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1117; --surface:#2a1821; --ink:#fbe8f0; --muted:#d6a9bc; --line:#4b2a3a;
+  --accent:#ff8fb6; --accent-2:#ff5c93; --accent-soft:#3e1d2c; --mint:#7fd8c2; --mint-soft:#173a32;
+  --warn:#f3b85c; --warn-soft:#352713; --code:#331d28; --shadow:0 2px 0 #12090d, 0 10px 24px -14px rgba(0,0,0,.7); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+header.top{display:grid;gap:16px;padding:24px;margin-bottom:28px;background:var(--surface);border:3px solid var(--surface);outline:2px dashed var(--line);outline-offset:-10px;border-radius:28px;box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.hero-text{display:grid;gap:10px;min-width:0}
+.mascot{width:128px;height:128px;transform:rotate(6deg);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(2deg) translateY(-4px)}}
+.eyebrow{display:inline-flex;gap:6px;align-items:center;width:max-content;max-width:100%;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:800;background:var(--accent-soft);padding:4px 12px;border-radius:99px}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);max-width:70ch;margin:0}
+.note{display:flex;gap:10px;background:var(--mint-soft);color:var(--ink);padding:12px 16px;border-radius:16px;font-size:15px;max-width:85ch}
+.note .ico{color:var(--mint);font-size:20px;margin-top:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.search{flex:1 1 260px;min-width:0;position:relative}
+.search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:18px}
+.search input{width:100%;font:inherit;padding:12px 14px 12px 42px;min-height:46px;border:2px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);transition:border-color .2s}
+.search input:focus{border-color:var(--accent-2)}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog .ico{color:var(--accent);font-size:18px}
+.bar{width:150px;height:12px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));width:0;border-radius:99px;transition:width .4s}
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);max-height:calc(100vh - 32px);overflow:auto;font-size:14px;background:var(--surface);border-radius:22px;padding:12px;box-shadow:var(--shadow)}
+nav.rail a{display:flex;gap:10px;align-items:center;padding:8px 10px;min-height:40px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;transition:background .2s}
+nav.rail a:hover{background:var(--accent-soft)}
+nav.rail a .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:15px;flex:none}
+nav.rail a .c{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;font-weight:700}
+nav.rail .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 10px 4px;font-weight:800}
+.picker{display:none}
+main{min-width:0;display:grid;gap:40px}
+section.ov{display:grid;gap:16px}
+section.ov h2,.chapter h2{font-size:24px;font-weight:800;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.badge{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:24px;border:3px solid var(--surface);box-shadow:var(--shadow);transform:rotate(-6deg);flex:none}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.step{background:var(--surface);border-radius:20px;padding:16px 14px;display:grid;gap:6px;position:relative;box-shadow:var(--shadow);transition:transform .2s}
+.step:hover{transform:translateY(-3px) rotate(-1deg)}
+.step .si{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:22px}
+.step b{font-family:var(--f-display);font-size:17px}
+.step span{font-size:14px;color:var(--muted)}
+.step .lv{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.chapter{display:grid;gap:12px;scroll-margin-top:16px}
+.chapter h2 .cn{font-size:13px;color:var(--accent);font-family:var(--f-body);font-weight:800;letter-spacing:.05em;text-transform:uppercase;width:100%;margin-bottom:-10px;order:-1;padding-left:58px}
+.chapter .meta{color:var(--muted);font-size:14px;padding-left:58px;margin-top:-6px}
+details.lesson{background:var(--surface);border-radius:20px;scroll-margin-top:16px;box-shadow:var(--shadow);border:2px solid transparent;transition:border-color .2s}
+details.lesson[open]{border-color:var(--accent-2)}
+details.lesson summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 18px;min-height:56px}
+details.lesson summary::-webkit-details-marker{display:none}
+summary .num{display:grid;place-items:center;min-width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:800;font-size:16px;transform:rotate(-4deg);box-shadow:0 2px 0 var(--accent-2)}
+summary .tt{font-weight:700;flex:1;min-width:0}
+summary .chev{color:var(--muted);font-size:20px;transition:transform .25s}
+details[open] summary .chev{transform:rotate(180deg)}
+summary .done{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:800;color:var(--mint);background:var(--mint-soft);padding:3px 10px;border-radius:99px}
+.body{padding:2px 18px 20px 70px;display:grid;gap:16px;max-width:calc(75ch + 90px)}
+.body h3{display:flex;gap:6px;align-items:center;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-family:var(--f-body);font-weight:800;margin-bottom:6px}
+.body h3 .ico{font-size:16px}
+.body ul,.body ol{margin:0;padding-left:22px;display:grid;gap:5px}
+.body ul li::marker{color:var(--accent-2)}
+.body ol li::marker{color:var(--accent);font-weight:800}
+.body p{margin:0}
+.goal{font-weight:700}
+.sf{background:var(--accent-soft);border-radius:16px;padding:14px 16px}
+.check{background:var(--warn-soft);border-radius:16px;padding:12px 16px;font-size:15px;display:flex;gap:8px}
+.check .ico{color:var(--warn);font-size:18px;margin-top:3px}
+pre{background:var(--code);border:2px dashed var(--line);border-radius:16px;padding:14px 16px;padding-top:44px;margin:0;font-family:var(--f-mono);font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;position:relative}
+.copy{position:absolute;top:8px;right:8px;display:inline-flex;gap:6px;align-items:center;font:800 13px var(--f-body);border:0;background:var(--accent);color:#fff;border-radius:99px;padding:6px 14px;min-height:32px;cursor:pointer;transition:transform .15s}
+.copy:hover{transform:scale(1.05)}
+label.mark{display:inline-flex;gap:10px;align-items:center;font-size:15px;font-weight:700;cursor:pointer;color:var(--muted);background:var(--bg);border-radius:99px;padding:8px 16px;width:max-content;max-width:100%;min-height:44px}
+label.mark input{accent-color:var(--accent);width:18px;height:18px}
+.empty{color:var(--muted);padding:20px 0}
+.tw{overflow-x:auto;border-radius:18px;box-shadow:var(--shadow)}
+table.plan{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface)}
+table.plan th,table.plan td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+table.plan th{background:var(--accent-soft);color:var(--accent);font-weight:800}
+table.plan tr:last-child td{border-bottom:0}
+footer.foot{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;padding-top:8px}
+footer.foot .ico{color:var(--accent);font-size:20px}
+@media (max-width:980px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  nav.rail{display:none}
+  .picker{display:block}
+  .picker select{width:100%;font:inherit;font-weight:700;padding:12px;min-height:46px;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+  .body{padding-left:18px}
+}
+@media (max-width:560px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .mascot{width:92px;height:92px;justify-self:end;order:-1;margin-bottom:-28px}
+  .ladder{grid-template-columns:minmax(0,1fr)}
+  header.top{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <div class="hero"><div class="hero-text">
+    <div class="eyebrow"><i data-ic="heart"></i>Góc học AI của Jessie Như</div>
+    <h1>Học Viện AI <em>của Jessie</em>: Làm việc cùng Claude</h1>
+    <p class="sub">Giáo trình nội bộ giúp các team Sales, Sales Admin và Thiết kế dùng Claude vào việc hằng ngày: tư vấn khách, báo giá, đọc brief, xử lý Excel, chăm sóc khách và tự động hóa việc lặp lại. Mỗi bài gồm: mục tiêu, ý chính, các bước làm, mẫu dùng thử, cách áp dụng và bài tập.</p>
+    </div><svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
+  <path d="M60 8c18 0 30 6 38 16s14 22 13 37-6 27-16 36-23 15-37 14-26-5-35-15S8 72 9 58s6-27 16-36S42 8 60 8z" fill="#fff" stroke="#f7c4d6" stroke-width="2"/>
+  <path d="M60 16c15 0 25 5 32 13s11 19 10 31-5 22-13 29-19 12-30 11-21-4-28-12-12-19-11-31 5-21 13-29 16-12 27-12z" fill="#ff8fb3"/>
+  <path d="M92 86c6-2 11 1 12 6-5 6-11 10-17 12 1-7 1-15 5-18z" fill="#ffd1e0" stroke="#f7c4d6" stroke-width="1.5"/>
+  <ellipse cx="46" cy="58" rx="5" ry="6.5" fill="#3b1d2a"/><ellipse cx="74" cy="58" rx="5" ry="6.5" fill="#3b1d2a"/>
+  <circle cx="48" cy="55.5" r="1.8" fill="#fff"/><circle cx="76" cy="55.5" r="1.8" fill="#fff"/>
+  <ellipse cx="37" cy="70" rx="6" ry="3.5" fill="#ff5c93" opacity=".55"/><ellipse cx="83" cy="70" rx="6" ry="3.5" fill="#ff5c93" opacity=".55"/>
+  <path d="M53 70c3 4 11 4 14 0" fill="none" stroke="#3b1d2a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fff"/>
+</svg></div>
+    <div class="note"><i data-ic="shield"></i><div><b>Nguyên tắc chung:</b> AI chỉ soạn nháp, người gửi khách là bạn. Không đưa mật khẩu, số tài khoản, CCCD vào AI. Không để AI tự đưa giá, MOQ, thời gian sản xuất, phí ship. Ô màu vàng trong bài là chỗ cần kiểm tra lại vì tính năng của Claude có thể thay đổi.</div></div>
+    <div class="toolbar">
+      <div class="search"><i data-ic="search"></i><input id="q" type="search" placeholder="Tìm bài học: prompt, Excel, Skills, Cowork…" aria-label="Tìm bài học"></div>
+      <div class="prog"><i data-ic="heart"></i><div class="bar"><i id="pbar"></i></div><span id="ptext">0 bài đã học</span></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <nav class="rail" id="rail" aria-label="Các chương"></nav>
+    <main>
+      <div class="picker"><select id="pick" aria-label="Chuyển tới chương"></select></div>
+
+      <section class="ov" id="tong-quan">
+        <h2><span class="badge" data-ic="map"></span>Sơ đồ: 5 cấp độ dùng Claude</h2>
+        <div class="ladder">
+          <div class="step"><i class="si" data-ic="chat"></i><span class="lv">Cấp 1 · Ch. 1–3</span><b>Chat + Prompt</b><span>Hỏi đúng cách, cá nhân hóa, hiểu bộ nhớ và giới hạn</span></div>
+          <div class="step"><i class="si" data-ic="file"></i><span class="lv">Cấp 2 · Ch. 4–5</span><b>Tài liệu + Nghiên cứu</b><span>Đọc PDF, Excel, kết nối Gmail/Drive, tìm web, Research</span></div>
+          <div class="step"><i class="si" data-ic="folder"></i><span class="lv">Cấp 3 · Ch. 6</span><b>Projects</b><span>Trợ lý riêng có sẵn tài liệu và hướng dẫn cho từng việc</span></div>
+          <div class="step"><i class="si" data-ic="wand"></i><span class="lv">Cấp 4 · Ch. 7</span><b>Skills</b><span>Đóng gói quy trình lặp lại, dùng ở mọi cuộc chat</span></div>
+          <div class="step"><i class="si" data-ic="bot"></i><span class="lv">Cấp 5 · Ch. 8–11</span><b>Agent tự làm</b><span>Cowork, lịch tự động, Chrome, Claude Code</span></div>
+        </div>
+      </section>
+
+      <section class="ov" id="ai-hoc-gi">
+        <h2><span class="badge" data-ic="users"></span>Ai học phần nào</h2>
+        <div class="tw"><table class="plan">
+          <thead><tr><th>Vị trí</th><th>Bắt buộc</th><th>Nên học thêm</th></tr></thead>
+          <tbody>
+            <tr><td>Sales</td><td>Chương 1–4, 6</td><td>Chương 5, 7, 10</td></tr>
+            <tr><td>Sales Admin</td><td>Chương 1–4</td><td>Chương 9 (xử lý Excel hàng loạt, sắp xếp file)</td></tr>
+            <tr><td>Thiết kế</td><td>Chương 1–3, 7</td><td>Chương 8 (video), 11 (website)</td></tr>
+            <tr><td>Quản lý</td><td>Toàn bộ</td><td>Chịu trách nhiệm cập nhật Project và Skill của phòng</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <div id="chapters"></div>
+
+      <section class="ov" id="lo-trinh">
+        <h2><span class="badge" data-ic="flag"></span>Lộ trình 4 tuần áp dụng cho team Sales</h2>
+        <div class="tw"><table class="plan">
+          <thead><tr><th>Tuần</th><th>Học</th><th>Làm ra được</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Chương 1–3</td><td>Mỗi bạn Sales có hồ sơ cá nhân hóa trên Claude + 10 prompt mẫu (tư vấn, báo giá, follow-up, xử lý chê giá)</td></tr>
+            <tr><td>2</td><td>Chương 4–6</td><td>Project "Trợ lý Sales B2B" có bảng giá đã duyệt, quy cách sản phẩm, SOP tư vấn và mẫu tin nhắn</td></tr>
+            <tr><td>3</td><td>Chương 7</td><td>1–2 Skill: "Soạn tin Zalo báo giá" và "Báo cáo chăm sóc khách Zalo dạng bảng"</td></tr>
+            <tr><td>4</td><td>Chương 9–10</td><td>1 tác vụ định kỳ (vd tóm tắt email tiến độ công nợ mỗi sáng) + quy tắc người duyệt trước khi gửi khách</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <footer class="foot"><i data-ic="sparkle"></i><span>
+        Học Viện AI của Jessie · Biên soạn: Jessie Như · Cập nhật: 12/2026</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+const CH = [
+ {id:"c2",t:"Thiết lập Claude cho người mới",ls:[
+  {n:0,t:"Bắt đầu: học trang này thế nào",goal:"Biết mình cần học phần nào và làm ra được gì.",
+   key:["Đi từ dùng chat cơ bản đến để Claude tự làm việc (agent).","Xem bảng “Ai học phần nào” ở đầu trang để biết phần bắt buộc theo vị trí.","Học xong mỗi người nên có: thư viện prompt cá nhân, dùng được Project chung của phòng, ít nhất 1 Skill.","Khi bị kẹt: hỏi trong nhóm Sales, gửi kèm ảnh màn hình và mô tả đang làm bước nào."],
+   ex:"Ghi ra 3 việc lặp lại nhiều nhất trong tuần của bạn. Khi học, đánh dấu chương nào giải quyết việc nào."},
+  {n:3,t:"Claude AI khác gì ChatGPT và Gemini?",d:"04:39",goal:"Biết khi nào nên dùng Claude, khi nào dùng công cụ khác.",
+   key:["Claude mạnh ở: viết tự nhiên, đọc tài liệu dài, suy luận nhiều bước, làm code và tạo file (Word, Excel, slide, trang web).","Có các tính năng làm việc: Projects, Skills, Artifacts, kết nối (Gmail, Drive…), Cowork, Claude in Chrome, Claude Code.","ChatGPT mạnh về hệ sinh thái rộng và tạo ảnh; Gemini gắn chặt với Google Workspace.","Không có công cụ nào đúng 100%: luôn kiểm tra số liệu."],
+   check:"Claude không tự vẽ ảnh như ChatGPT. Có thể làm qua kết nối (vd Canva). Tính năng thay đổi nhanh.",
+   sf:"Dùng Claude cho: soạn tin nhắn khách (Việt/Anh), đọc file brief của khách, làm bảng tổng hợp báo giá, viết SOP. Ảnh mockup vẫn để team Thiết kế làm.",
+   ex:"Đưa cùng một yêu cầu (vd viết tin follow-up khách im lặng 5 ngày) cho Claude và một AI khác, so sánh giọng văn."},
+  {n:4,t:"Thiết lập tài khoản Claude và bắt đầu sử dụng",d:"03:59",goal:"Tạo tài khoản và cài đủ các nơi dùng Claude.",
+   steps:["Vào claude.ai, đăng ký bằng email công ty hoặc Google.","Xác minh email (và số điện thoại nếu được hỏi).","Cài app Claude trên máy tính (cần cho Cowork) và điện thoại.","Thử một câu hỏi đầu tiên để kiểm tra."],
+   sf:"Nên dùng email công việc để tách bạch dữ liệu công ty và cá nhân.",
+   ex:"Đăng nhập Claude trên cả máy tính và điện thoại, kiểm tra lịch sử chat đồng bộ."},
+  {n:5,t:"Có nên nâng cấp Claude Pro hay không?",d:"05:06",goal:"Chọn đúng gói theo nhu cầu.",
+   key:["Free: dùng thử, giới hạn tin nhắn thấp, thiếu nhiều tính năng.","Pro: dùng hằng ngày, có Projects, Research, kết nối, Claude Code…","Max: hạn mức cao hơn nhiều, cho người dùng rất nặng.","Team / Enterprise: cho công ty, quản lý thành viên, chia sẻ Project, chính sách dữ liệu chặt hơn."],
+   check:"Giá và quyền lợi từng gói thay đổi theo thời gian. Xem tại claude.com/pricing trước khi đề xuất mua cho team.",
+   sf:"Nếu cả team Sales dùng, cân nhắc gói Team để chia sẻ Project “Trợ lý Sales” và quản lý tài khoản tập trung.",
+   ex:"Ghi lại số lần bạn bị báo hết lượt trong 1 tuần dùng Free để quyết định có nâng cấp không."},
+  {n:6,t:"Khám phá giao diện làm việc trên Claude",d:"08:21",goal:"Biết từng nút trên màn hình dùng để làm gì.",
+   key:["Thanh bên: Cuộc chat mới, lịch sử Chats, Projects, Artifacts.","Ô nhập: nút + để đính kèm file, ảnh, chọn kết nối, bật tìm web, Research.","Chọn model (Opus mạnh hơn, Sonnet/Haiku nhanh hơn) và bật suy nghĩ mở rộng khi cần lập luận sâu.","Artifact: kết quả hiện ở khung bên phải (trang web, tài liệu, sơ đồ), có thể sửa và chia sẻ.","Styles: chọn kiểu viết (ngắn gọn, giải thích…)."],
+   ex:"Mở 1 chat mới, đính kèm 1 file PDF, bật tìm web, đổi model 1 lần để quen vị trí các nút."},
+  {n:7,t:"Cá nhân hóa Claude để trở thành trợ lý công việc riêng",d:"08:15",goal:"Để Claude luôn trả lời đúng giọng, đúng bối cảnh của bạn.",
+   steps:["Settings → Profile: điền tên gọi, công việc.","Ô “sở thích cá nhân” (preferences): ghi cách bạn muốn được trả lời.","Bật Memory (nếu có) để Claude nhớ thông tin giữa các cuộc chat.","Tạo Style riêng bằng cách dán mẫu văn bạn từng viết."],
+   prompt:"Tôi là Sales Manager tại Sticker Factory (in sticker, tem nhãn, quà tặng thương hiệu).\nTrả lời bằng tiếng Việt, ngắn, dùng được ngay.\nViết cho khách: thân thiện, lịch sự, không sáo rỗng.\nKhông tự bịa giá, MOQ, thời gian sản xuất. Đánh dấu [CẦN XÁC NHẬN] nếu thiếu.",
+   sf:"Bạn đã có bộ preferences khá đầy đủ. Bước tiếp theo: làm bản ngắn hơn cho từng bạn Sales trong team.",
+   ex:"Viết preferences cho 1 nhân viên Sales mới, thử hỏi Claude soạn 1 tin chào khách để kiểm tra."}
+ ]},
+ {id:"c3",t:"Hiểu cách Claude suy nghĩ để làm việc hiệu quả",min:20,ls:[
+  {n:8,t:"Claude ghi nhớ thông tin như thế nào?",d:"07:09",goal:"Hiểu cái gì Claude nhớ và không nhớ.",
+   key:["Trong 1 cuộc chat: Claude nhớ những gì đã nói trong cuộc chat đó.","Sang chat mới: chỉ còn những gì nằm trong preferences, Memory (nếu bật) và Project.","Claude không tự “học” từ việc bạn sửa nó; muốn lâu dài thì ghi vào preferences, Project hoặc Skill.","Thông tin quan trọng (giá, quy cách) nên để trong file của Project, không dựa vào trí nhớ chat."],
+   ex:"Mở chat mới và hỏi “bạn biết gì về công việc của tôi?” để xem Claude đang nhớ gì."},
+  {n:9,t:"Token và giới hạn sử dụng cần biết",d:"06:39",goal:"Dùng Claude bền mà không hết lượt giữa chừng.",
+   key:["Token là mẩu chữ Claude đọc và viết. Tiếng Việt thường tốn token hơn tiếng Anh.","Mỗi gói có hạn mức sử dụng theo chu kỳ; chat dài, file lớn, Research, agent tốn nhiều hơn.","Mỗi tin nhắn mới, Claude đọc lại cả cuộc chat → chat càng dài càng tốn."],
+   steps:["Mỗi việc một cuộc chat.","Chỉ gửi phần file cần thiết.","Dùng model nhẹ cho việc đơn giản (soạn tin, sửa câu).","Theo dõi hạn mức trong Settings → Usage."],
+   check:"Chu kỳ reset và hạn mức cụ thể phụ thuộc gói, xem trên trang hỗ trợ của Anthropic.",
+   ex:"Tìm 1 cuộc chat rất dài của bạn, nhờ Claude tóm tắt rồi tiếp tục ở chat mới."},
+  {n:10,t:"Context Window và cách tránh mất ngữ cảnh khi làm việc",d:"05:15",goal:"Tránh việc Claude “quên” yêu cầu ban đầu.",
+   key:["Context window là bộ nhớ làm việc của 1 cuộc chat, có giới hạn.","Chat quá dài: Claude có thể tóm tắt phần cũ, chi tiết đầu cuộc chat dễ bị mờ.","Dấu hiệu: trả lời trái yêu cầu đã nói, quên quy tắc định dạng."],
+   steps:["Đặt yêu cầu quan trọng ở đầu và nhắc lại khi cần.","Khi đổi chủ đề → mở chat mới.","Trước khi chuyển chat: nhờ Claude viết “bản tóm tắt bàn giao”.","Dùng Project để tài liệu nền luôn có sẵn."],
+   prompt:"Tóm tắt cuộc trò chuyện này thành bản bàn giao: mục tiêu, quyết định đã chốt, số liệu, việc còn lại. Tôi sẽ dán vào chat mới.",
+   ex:"Dùng prompt bàn giao ở trên cho 1 việc đang dở."}
+ ]},
+ {id:"c4",t:"Kỹ năng ra lệnh cho AI",min:23,ls:[
+  {n:11,t:"Những lỗi phổ biến khiến AI trả lời không đúng ý",d:"07:02",goal:"Nhận ra vì sao kết quả bị chung chung hoặc sai.",
+   key:["Yêu cầu mơ hồ: “viết bài về sản phẩm” → không biết cho ai, dài bao nhiêu.","Thiếu bối cảnh: không nói khách là ai, đang ở bước nào.","Không nói đầu ra: bảng, tin Zalo, email, bao nhiêu chữ.","Nhồi nhiều việc trong 1 lệnh.","Không đưa ví dụ mẫu.","Nhận bản đầu rồi bỏ, không phản hồi để sửa.","Tin luôn số liệu AI đưa ra."],
+   sf:"Lỗi hay gặp trong Sales: để AI tự điền giá, MOQ, thời gian giao. Luôn đưa số liệu thật vào prompt hoặc yêu cầu để trống.",
+   ex:"Lấy 1 prompt cũ cho kết quả dở, chỉ ra nó mắc lỗi nào ở danh sách trên."},
+  {n:12,t:"Công thức viết Prompt dành cho dân văn phòng",d:"08:14",goal:"Có 1 khung viết prompt dùng cho mọi việc.",
+   key:["Vai trò: Claude đóng vai ai.","Bối cảnh: tình huống, khách hàng, dữ liệu đã có.","Nhiệm vụ: cần làm gì, một việc chính.","Yêu cầu / giới hạn: giọng văn, độ dài, điều không được làm.","Định dạng: bảng, gạch đầu dòng, tin nhắn, email.","Ví dụ: mẫu bạn thích (nếu có)."],
+   prompt:"Vai trò: Bạn là nhân viên Sales B2B của Sticker Factory.\nBối cảnh: Khách là quán cà phê, hỏi in sticker logo dán ly, đã gửi file báo giá hôm qua, khách chưa trả lời.\nNhiệm vụ: Viết tin Zalo follow-up.\nYêu cầu: Dưới 60 chữ, thân thiện, không nhắc lại giá (đã có trong file), gợi ý gửi mẫu thực tế.\nĐịnh dạng: 1 tin nhắn, không emoji.",
+   ex:"Viết lại 3 prompt bạn hay dùng theo khung 6 phần này."},
+  {n:13,t:"Tự xây dựng thư viện Prompt cho Marketing, Nhân sự, Kế toán và Quản lý",d:"07:10",goal:"Lưu prompt tốt để cả team dùng lại.",
+   key:["Mỗi prompt mẫu có: tên, dùng khi nào, nội dung có [BIẾN] để thay.","Sắp xếp theo phòng ban và theo việc.","Lưu ở nơi cả team mở được: Google Sheet, wiki nội bộ, hoặc file trong Project.","Ghi phiên bản khi sửa prompt."],
+   prompt:"[Sales] Xử lý khách chê giá\nKhách: [TÊN] | Sản phẩm: [SẢN PHẨM] | Khách so với: [ĐỐI THỦ/GIÁ]\nViết câu trả lời ngắn, giải thích giá trị (in vinyl mực dầu, không thấm nước, màu ổn định), đề xuất phương án tối ưu số lượng. Không giảm giá nếu tôi chưa cho phép.",
+   sf:"Gợi ý nhóm prompt cho Sales: chào khách mới, hỏi quy cách, follow-up, xử lý chê giá, nhắc công nợ, email khách nước ngoài. Có thể đưa vào wiki hr.stickerfactory.vn cạnh SOP 8.",
+   ex:"Tạo Google Sheet “Thư viện prompt” với 5 prompt đầu tiên cho team Sales."}
+ ]},
+ {id:"c5",t:"Xử lý tài liệu và dữ liệu với Claude",min:32,ls:[
+  {n:14,t:"Nguyên tắc bảo mật dữ liệu khi làm việc với AI",d:"09:40",goal:"Dùng AI mà không làm lộ dữ liệu công ty và khách.",
+   key:["Không đưa: mật khẩu, số tài khoản, CCCD, thông tin thẻ.","Dữ liệu khách nhạy cảm: thay tên, số điện thoại bằng mã (Khách A, SĐT ***).","Kiểm tra cài đặt quyền riêng tư (cho phép dùng dữ liệu để cải thiện model hay không).","Gói Team/Enterprise có chính sách dữ liệu riêng cho doanh nghiệp.","Kết quả AI chỉ là bản nháp, người chịu trách nhiệm cuối là bạn."],
+   check:"Vị trí nút cài đặt quyền riêng tư có thể đổi theo phiên bản.",
+   sf:"Khi nhờ Claude đọc báo cáo công nợ hay hóa đơn MISA: ẩn MST, số tiền cụ thể nếu không cần thiết.",
+   ex:"Viết 5 quy tắc “được / không được đưa vào AI” cho team Sales."},
+  {n:15,t:"Phân tích PDF, Word và Excel bằng Claude",d:"07:07",goal:"Đọc nhanh tài liệu dài và trích ra điều cần.",
+   steps:["Kéo thả file vào khung chat (có thể nhiều file).","Hỏi rõ: tóm tắt, trích bảng, liệt kê điều khoản, so sánh 2 file.","Yêu cầu ghi số trang / vị trí để tự kiểm tra.","PDF dạng ảnh scan: chất lượng đọc kém hơn, cần kiểm kỹ."],
+   prompt:"Đọc file brief đính kèm. Liệt kê: sản phẩm, kích thước, số lượng, chất liệu, hạn giao, thông tin còn thiếu cần hỏi lại khách. Trình bày dạng bảng.",
+   sf:"Dùng cho brief của khách doanh nghiệp, hồ sơ thầu quà tặng, hợp đồng khung.",
+   ex:"Đưa 1 brief khách thật (đã ẩn tên) cho Claude và kiểm tra danh sách “thông tin còn thiếu”."},
+  {n:16,t:"Ứng dụng Claude xử lý dữ liệu Excel thực tế",d:"07:42",goal:"Làm sạch, tổng hợp và phân tích bảng Excel.",
+   key:["Claude có thể chạy code để đọc file Excel, tính toán, vẽ biểu đồ và trả lại file .xlsx mới.","Việc hợp: gộp sheet, chuẩn hóa tên, loại trùng, tạo pivot, viết công thức.","Luôn kiểm lại tổng số dòng và vài con số mẫu."],
+   prompt:"File đính kèm là danh sách đơn hàng tháng 11. Hãy: 1) chuẩn hóa tên khách, 2) tổng doanh thu theo nhóm sản phẩm, 3) top 10 khách, 4) xuất file Excel mới có sheet tổng hợp. Cho tôi biết số dòng trước và sau khi xử lý.",
+   ex:"Thử với 1 file xuất từ AppSheet (đã ẩn thông tin nhạy cảm)."},
+  {n:17,t:"Kết nối Email và Google Drive để tăng hiệu suất làm việc",d:"07:19",goal:"Để Claude đọc thẳng Gmail, Drive thay vì copy-dán.",
+   steps:["Settings → Connectors (Kết nối).","Chọn Gmail / Google Drive / Calendar → đăng nhập và cấp quyền.","Trong chat, bật kết nối ở nút + rồi hỏi."],
+   prompt:"Tìm trong Gmail các email của khách [TÊN] trong 2 tuần qua. Tóm tắt: khách đang chờ gì, mình đã hứa gì, việc tiếp theo.",
+   sf:"Hợp với email hằng ngày “[Sales – Khách hàng] Tiến độ xử lý email khách hàng và công nợ”: nhờ Claude tóm tắt và soạn nháp trả lời, bạn duyệt rồi gửi.",
+   ex:"Kết nối Gmail và nhờ Claude liệt kê các email khách chưa được trả lời."}
+ ]},
+ {id:"c6",t:"Nghiên cứu thông tin và phân tích thị trường",min:11,ls:[
+  {n:18,t:"Tìm kiếm thông tin mới nhất bằng Claude",d:"02:59",goal:"Lấy thông tin cập nhật có nguồn.",
+   key:["Bật tìm web khi hỏi tin mới, giá, quy định.","Yêu cầu ghi nguồn và ngày đăng.","Mở link nguồn để kiểm tra trước khi dùng."],
+   ex:"Tìm xu hướng quà tặng doanh nghiệp Tết 2027, yêu cầu 5 nguồn."},
+  {n:19,t:"Phân tích khách hàng và đối thủ cạnh tranh bằng AI",d:"04:29",goal:"Hiểu khách và đối thủ trước khi tư vấn.",
+   key:["Chân dung khách: ngành, nhu cầu, thời điểm mua, người quyết định.","Phân tích đối thủ: sản phẩm, giá công khai, điểm mạnh/yếu, đánh giá của khách.","Dùng SWOT hoặc bảng so sánh."],
+   prompt:"Phân tích 5 đơn vị in sticker/tem nhãn tại TP.HCM có website: sản phẩm chính, chất liệu, cách báo giá, điểm mạnh. Lập bảng so sánh và gợi ý điểm khác biệt cho Sticker Factory.",
+   sf:"Điểm khác biệt có sẵn: không in decal giấy, in vinyl mực dầu, 100% xuất VAT.",
+   ex:"Làm chân dung 1 nhóm khách mục tiêu (vd chuỗi F&B) gồm nhu cầu và lý do mua sticker."},
+  {n:20,t:"Khai thác Deep Research để nghiên cứu chuyên sâu",d:"03:14",goal:"Dùng chế độ Research cho câu hỏi lớn.",
+   key:["Research: Claude tự tìm nhiều nguồn trong vài phút, ra báo cáo có trích dẫn.","Hợp với: nghiên cứu thị trường, ngành mới, so sánh nhiều lựa chọn.","Không cần cho câu hỏi nhanh (tốn hạn mức)."],
+   steps:["Bật Research trong ô chat.","Mô tả rõ phạm vi, thị trường, thời gian, dạng báo cáo.","Đọc kỹ phần nguồn, kiểm tra số liệu quan trọng."],
+   ex:"Research: thị trường sticker/merch cho thương hiệu nước ngoài muốn đặt in tại Việt Nam."}
+ ]},
+ {id:"c7",t:"Xây dựng không gian làm việc AI riêng",min:24,ls:[
+  {n:21,t:"Projects là gì và cách ứng dụng trong doanh nghiệp",d:"06:46",goal:"Hiểu Project = không gian riêng có tài liệu + hướng dẫn.",
+   key:["Project gồm: hướng dẫn riêng (instructions) + kho tài liệu (knowledge) + các cuộc chat bên trong.","Mọi chat trong Project tự biết tài liệu và quy tắc đó.","Gói Team có thể chia sẻ Project cho đồng nghiệp."],
+   ex:"Liệt kê 3 Project bạn cần: vd Sales B2B, Đào tạo thiết kế, Reset Body Studio."},
+  {n:22,t:"Xây dựng trợ lý AI chuyên biệt cho từng công việc",d:"11:22",goal:"Tạo 1 trợ lý chạy được ngay.",
+   steps:["Tạo Project mới, đặt tên rõ việc.","Viết instructions: vai trò, quy tắc, định dạng, điều cấm.","Tải lên tài liệu nền: bảng giá đã duyệt, quy cách, SOP, mẫu tin.","Thử 5 tình huống thật, sửa instructions đến khi ổn."],
+   prompt:"Bạn là trợ lý Sales B2B của Sticker Factory.\n- Chỉ dùng giá trong file “Bảng giá đã duyệt”. Không có thì ghi [CẦN BÁO GIÁ].\n- Không tự đưa MOQ, thời gian sản xuất, phí ship.\n- Nam châm acrylic và nam châm sticker luôn tư vấn cùng nhau.\n- Tin Zalo ngắn; nếu gửi kèm file báo giá thì không nhắc lại giá.",
+   sf:"Tài liệu nên tải lên: bảng giá sticker sheet A4/A5/A6, SOP 8 Tư vấn và chốt đơn B2B, danh mục sản phẩm, mẫu tin nhắn.",
+   ex:"Tạo Project “Trợ lý Sales B2B” với instructions ở trên và thử 3 câu hỏi khách."},
+  {n:23,t:"Mô hình triển khai AI Project theo từng phòng ban",d:"04:55",goal:"Nhân rộng cho cả công ty có trật tự.",
+   key:["Mỗi phòng ban có Project chung, 1 người phụ trách cập nhật tài liệu.","Đặt tên thống nhất: [Phòng] – [Việc].","Lịch cập nhật: khi đổi giá, đổi quy trình.","Đào tạo ngắn cho nhân viên mới."],
+   sf:"Gợi ý: Sales – Tư vấn & báo giá; Sales Admin – Đơn hàng & hóa đơn; Thiết kế – Kiểm tra file in; HCNS – Tuyển dụng.",
+   ex:"Vẽ sơ đồ Project cho 3 phòng bạn quản lý hoặc phối hợp."}
+ ]},
+ {id:"c8",t:"Tạo quy trình tự động hóa với Claude Skills",min:48,ls:[
+  {n:24,t:"Claude Skills giúp tiết kiệm thời gian như thế nào?",d:"08:48",goal:"Hiểu Skill khác Project và prompt ra sao.",
+   key:["Skill = gói hướng dẫn (file SKILL.md + file kèm) dạy Claude làm 1 việc theo cách của bạn.","Claude tự nạp Skill khi thấy việc phù hợp, ở bất kỳ cuộc chat nào.","Prompt: dùng 1 lần. Project: 1 không gian. Skill: quy trình mang đi khắp nơi."],
+   ex:"Chọn 1 việc bạn làm hơn 5 lần/tuần theo cùng các bước: đó là ứng viên Skill đầu tiên."},
+  {n:25,t:"Tạo Skills đầu tiên cho công việc văn phòng",d:"13:00",goal:"Tạo xong 1 Skill dùng được.",
+   steps:["Bật Skills trong Settings → Capabilities (nếu chưa bật).","Cách dễ nhất: nhắn Claude “giúp tôi tạo một skill để …”, mô tả quy trình và ví dụ.","Claude soạn SKILL.md; bạn xem, sửa, lưu.","Mở chat mới, giao việc để kiểm tra Skill có tự chạy không."],
+   check:"Tên menu có thể khác theo phiên bản.",
+   sf:"Skill đầu tiên gợi ý: “Soạn tin Zalo báo giá” (ngắn, không nhắc giá khi có file, thân thiện, có câu hỏi chốt).",
+   ex:"Tạo Skill “Soạn tin Zalo báo giá” và thử với 3 khách khác nhau."},
+  {n:26,t:"Chuẩn hóa slide và tài liệu doanh nghiệp bằng Skills",d:"06:25",goal:"Mọi file Claude tạo ra đều đúng nhận diện công ty.",
+   key:["Skill thương hiệu ghi: màu, font, logo, bố cục, cách đặt tiêu đề, giọng văn.","Đính kèm file mẫu (template, logo) trong Skill.","Khi tạo slide/báo cáo, Claude tự áp dụng."],
+   sf:"Làm Skill “Brand Sticker Factory” cho báo giá, profile công ty, slide giới thiệu khách doanh nghiệp.",
+   ex:"Gom màu, font, logo hiện có thành 1 trang hướng dẫn để làm nền cho Skill."},
+  {n:27,t:"Thiết kế Custom Skill chuyên nghiệp từ A-Z",d:"14:12",goal:"Viết Skill chạy ổn định, đúng lúc.",
+   key:["Cấu trúc: thư mục tên-skill / SKILL.md (+ tài liệu, mẫu, script).","Phần đầu SKILL.md có name và description. Description quyết định khi nào Claude dùng Skill → viết rõ “dùng khi …”.","Thân: các bước, quy tắc, ví dụ đầu vào → đầu ra, lỗi cần tránh.","Thử với nhiều tình huống, sửa chỗ Claude làm sai."],
+   prompt:"---\nname: bao-cao-cham-soc-zalo\ndescription: Dùng khi cần báo cáo chăm sóc khách qua Zalo dạng bảng.\n---\nCột bắt buộc: Khách đang chờ mình | Thông tin bị sót | Việc chưa làm | Đã làm nhưng khách im lặng | Độ trễ phản hồi | Bước tiếp theo.\nKhông tự bịa thông tin; thiếu thì ghi [CẦN KIỂM TRA].",
+   ex:"Hoàn thiện Skill báo cáo chăm sóc Zalo ở trên và chạy thử với dữ liệu 1 ngày."},
+  {n:28,t:"Quản lý và nâng cấp hệ thống Skills",d:"05:16",goal:"Giữ Skill luôn đúng khi quy trình thay đổi.",
+   key:["Đặt tên dễ hiểu, ghi ngày/phiên bản.","Tắt Skill không dùng để tránh Claude chọn nhầm.","Khi đổi giá, đổi quy trình → cập nhật Skill ngay.","Gói Team: chia sẻ Skill cho cả tổ chức."],
+   ex:"Lập danh sách Skill: tên, người phụ trách, ngày cập nhật cuối."}
+ ]},
+ {id:"c9",t:"Hướng dẫn làm video AI với Claude Code",min:10,ls:[
+  {n:29,t:"Hướng dẫn tạo video bằng AI với Claude Code – Thực hành từ A–Z",d:"09:18",goal:"Tạo video ngắn bằng cách để Claude viết code.",
+   key:["Claude Code chạy trên máy tính, viết và chạy code trong 1 thư mục.","Video được tạo bằng code (chữ chạy, hình động, chuyển cảnh) rồi xuất ra MP4.","Chuẩn bị sẵn logo, ảnh thành phẩm, màu thương hiệu trong thư mục làm việc."],
+   steps:["Cài Claude Code (xem chương Claude Code – Website).","Tạo 1 thư mục, bỏ logo và ảnh sản phẩm vào, mở thư mục đó với Claude Code.","Mô tả video: thời lượng, nội dung từng cảnh, màu, chữ.","Xem bản nháp, yêu cầu sửa, rồi xuất video."],
+   check:"Phần này đang hoàn thiện, sẽ bổ sung ví dụ thực tế của team Thiết kế.",
+   sf:"Ứng dụng: video 15 giây giới thiệu sản phẩm mới (sticker sheet, móc khóa) cho Zalo/Facebook.",
+   ex:"Viết kịch bản 3 cảnh cho video giới thiệu sticker sheet vinyl."}
+ ]},
+ {id:"c10",t:"AI Agent thực chiến với Claude Cowork",min:33,ls:[
+  {n:30,t:"AI Agent và xu hướng làm việc mới trong doanh nghiệp",d:"03:05",goal:"Hiểu agent khác chatbot ở đâu.",
+   key:["Chatbot: trả lời từng câu.","Agent: nhận mục tiêu, tự lên kế hoạch, dùng công cụ (file, web, email), làm nhiều bước, báo kết quả.","Con người vẫn duyệt các bước quan trọng (gửi khách, xóa file, thanh toán)."],
+   ex:"Chọn 1 việc nhiều bước bạn muốn giao cho agent và ghi rõ chỗ nào cần bạn duyệt."},
+  {n:31,t:"Thiết lập Claude Cowork cho công việc hàng ngày",d:"03:03",goal:"Bật và dùng Cowork lần đầu.",
+   steps:["Mở app Claude trên máy tính, chọn Cowork.","Cho phép truy cập thư mục làm việc.","Mô tả việc cần làm và kết quả mong muốn.","Theo dõi danh sách việc Claude đang làm, duyệt khi được hỏi."],
+   ex:"Giao Cowork 1 việc nhỏ: liệt kê file trong 1 thư mục và tạo bảng tóm tắt."},
+  {n:32,t:"Tự động xử lý hàng loạt file Excel bằng AI Agent",d:"07:25",goal:"Xử lý nhiều file cùng lúc.",
+   key:["Gộp nhiều file cùng cấu trúc, chuẩn hóa cột, tạo báo cáo tổng.","Yêu cầu giữ file gốc, xuất file mới.","Kiểm tra số dòng và tổng trước/sau."],
+   prompt:"Trong thư mục này có các file báo cáo tuần của từng bạn Sales. Gộp thành 1 file, thêm cột Tên Sales, tổng hợp số khách mới, số báo giá, số đơn Win theo người. Không sửa file gốc.",
+   ex:"Thử với 3 file báo cáo mẫu."},
+  {n:33,t:"Tổ chức và quản lý tài liệu thông minh với Claude Cowork",d:"06:49",goal:"Dọn và sắp xếp thư mục tự động.",
+   key:["Đổi tên file theo quy tắc, chia thư mục theo khách/sản phẩm/tháng.","Tìm file trùng, file cũ.","Nên chạy thử trên bản sao trước."],
+   sf:"Ứng dụng cho kho ảnh thành phẩm B2B: chia theo loại sản phẩm, đặt tên [Sản phẩm]_[Khách]_[Tháng] để tìm nhanh khi gửi khách.",
+   ex:"Viết quy tắc đặt tên file ảnh thành phẩm và nhờ Cowork áp dụng trên 1 thư mục thử."},
+  {n:34,t:"Scheduled Tasks: Lên lịch tự động hóa công việc với Claude",d:"09:10",goal:"Cho Claude tự làm việc theo giờ.",
+   key:["Tác vụ định kỳ: hằng ngày, hằng tuần, hoặc 1 lần.","Mỗi lần chạy là 1 phiên mới → lời giao việc phải đầy đủ, tự hiểu được.","Kiểm tra kết quả vài lần đầu trước khi tin tưởng."],
+   prompt:"Mỗi ngày 8:45 sáng: đọc email “[Sales – Khách hàng] Tiến độ xử lý email khách hàng và công nợ” mới nhất, tóm tắt việc của từng bạn Sales, liệt kê khách quá hạn phản hồi, soạn nháp câu trả lời (không gửi).",
+   check:"Điều kiện chạy (máy phải bật hay chạy trên cloud) tùy cách thiết lập.",
+   ex:"Tạo 1 tác vụ hằng tuần: tổng hợp khách im lặng quá 5 ngày."},
+  {n:35,t:"Kết nối Gmail, Google Drive và Chrome vào Cowork",d:"02:52",goal:"Cho agent dùng được email, file và trình duyệt.",
+   steps:["Kết nối Gmail, Drive trong phần Connectors.","Cài tiện ích Claude in Chrome và đăng nhập.","Thử 1 việc kết hợp: tìm email → lấy file trên Drive → tóm tắt."],
+   ex:"Nhờ Claude tìm email có file báo giá gửi khách tuần trước và liệt kê khách chưa phản hồi."}
+ ]},
+ {id:"c11",t:"Đưa Claude AI vào công việc hằng ngày",min:31,ls:[
+  {n:36,t:"Làm quen Claude Extension qua 2 tình huống thực tế",d:"09:10",goal:"Dùng Claude ngay trên trang web đang mở.",
+   key:["Claude in Chrome mở ở khung bên, đọc được trang đang xem.","Có thể nhờ tóm tắt trang, điền thông tin, bấm thao tác.","Claude hỏi trước khi gửi, xóa, thanh toán; mật khẩu thì tự bạn nhập."],
+   sf:"Ví dụ: đang ở trang web của khách doanh nghiệp → nhờ Claude tóm tắt ngành hàng, gợi ý sản phẩm quà tặng phù hợp.",
+   ex:"Mở website 1 khách tiềm năng và nhờ Claude gợi ý 3 sản phẩm phù hợp."},
+  {n:37,t:"Biến Claude thành nhân viên AI của riêng bạn",d:"05:29",goal:"Ghép các mảnh thành 1 trợ lý hoàn chỉnh.",
+   key:["Project (kiến thức) + Skill (cách làm) + Kết nối (dữ liệu) + Lịch (tự chạy) = nhân viên AI.","Viết “mô tả công việc” cho trợ lý như tuyển người thật.","Luôn có bước người duyệt."],
+   ex:"Viết mô tả công việc cho “Trợ lý chăm sóc khách Zalo”: nhiệm vụ, công cụ, giờ làm, việc cần hỏi bạn."},
+  {n:38,t:"Tích hợp Claude với Word & Excel",d:"01:42",goal:"Dùng Claude bên trong Word, Excel.",
+   key:["Claude có tiện ích cho Excel (và Office) để làm việc trực tiếp trong file.","Cách khác: tải file lên Claude, nhận file đã xử lý."],
+   check:"Tiện ích Office có thể yêu cầu gói và quyền quản trị riêng.",
+   ex:"Kiểm tra máy bạn đã cài được tiện ích Claude cho Excel chưa."},
+  {n:39,t:"Ứng dụng Claude phân tích dữ liệu trong Excel",d:"05:21",goal:"Hỏi đáp và phân tích ngay trong bảng tính.",
+   key:["Hỏi về dữ liệu bằng lời: “tháng nào doanh thu thấp nhất, vì sao?”.","Nhờ viết và giải thích công thức.","Tạo biểu đồ, bảng tổng hợp."],
+   ex:"Nhờ Claude viết công thức tính đơn giá theo bậc số lượng 10/20/50/100/200/500/1000 tấm từ bảng giá sticker sheet."},
+  {n:40,t:"Xây dựng nhân viên Marketing AI hoạt động 24/7",d:"09:10",goal:"Tự động hóa phần lặp lại của marketing.",
+   key:["Lên lịch nội dung theo tháng, viết bài theo giọng thương hiệu (Skill).","Tác vụ định kỳ: nghiên cứu xu hướng, soạn nháp bài.","Người duyệt trước khi đăng."],
+   sf:"Chủ đề gợi ý: ảnh thành phẩm thật, so sánh vinyl và decal giấy, case khách doanh nghiệp (khi khách đồng ý).",
+   ex:"Nhờ Claude lập lịch 12 bài đăng tháng tới cho fanpage."}
+ ]},
+ {id:"c12",t:"Claude Code – Xây dựng website không cần viết code",min:18,ls:[
+  {n:41,t:"Cài đặt Node.js, Git & GitHub từ A–Z cho Claude Code",d:"08:56",goal:"Chuẩn bị máy để chạy Claude Code.",
+   steps:["Cài Node.js bản LTS từ nodejs.org.","Cài Git từ git-scm.com.","Tạo tài khoản GitHub.","Cài Claude Code, mở Terminal và đăng nhập tài khoản Claude.","Kiểm tra bằng các lệnh dưới đây."],
+   prompt:"node -v\ngit --version\nnpm install -g @anthropic-ai/claude-code\nclaude",
+   check:"Anthropic có thể đổi cách cài (vd bộ cài riêng). Làm theo trang hướng dẫn chính thức của Claude Code.",
+   ex:"Cài xong và chạy được lệnh claude trong 1 thư mục trống."},
+  {n:42,t:"Tạo website đầu tiên với Claude Code – Không cần biết lập trình",d:"08:31",goal:"Có 1 trang web chạy được.",
+   steps:["Tạo thư mục mới, mở Terminal tại đó, gõ claude.","Mô tả trang web: mục đích, các phần, màu, nội dung.","Xem trên trình duyệt, yêu cầu sửa từng chỗ.","Đẩy lên GitHub và đăng lên mạng (vd GitHub Pages, Vercel)."],
+   sf:"Ý tưởng: trang landing “Sticker sheet vinyl cho thương hiệu” có bảng quy cách và form để lại thông tin.",
+   ex:"Tạo trang giới thiệu 1 sản phẩm với 3 phần: lợi ích, quy cách, liên hệ."}
+ ]},
+ {id:"c13",t:"Tổng kết và đánh giá",ls:[
+  {n:0,t:"Tổng kết",goal:"Ôn lại toàn bộ lộ trình.",
+   key:["Cấp 1–2: hỏi đúng, đọc tài liệu, nghiên cứu.","Cấp 3–4: Project và Skill để không phải lặp lại.","Cấp 5: agent, lịch tự động, Claude Code.","Bắt đầu nhỏ, đo thời gian tiết kiệm, rồi nhân rộng."],
+   ex:"Xem bảng “Lộ trình 4 tuần” ở cuối trang và chọn việc làm ngay tuần này."},
+  {n:0,t:"Bài kiểm tra cuối khóa (nội bộ)",goal:"Chứng minh dùng được Claude vào việc thật.",
+   key:["Nộp 3 prompt mẫu đã dùng với khách thật (ẩn thông tin khách).","Nộp 1 kết quả làm trong Project chung của phòng.","Trình bày 1 việc đã tiết kiệm được thời gian nhờ Claude: trước mất bao lâu, giờ mất bao lâu."],
+   ex:"Gửi bài nộp cho quản lý trực tiếp trước buổi họp team cuối tháng."}
+ ]}
+];
+let __k=0;CH.forEach(c=>c.ls.forEach(l=>{l.n=++__k}));
+const TOTAL=__k;
+
+const ICONS={
+ sparkle:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+ bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 15s-3-1.8-3-3.8a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 2-3 3.8-3 3.8z"/>',
+ file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 16s-2.5-1.5-2.5-3.2a1.25 1.25 0 0 1 2.5-.3 1.25 1.25 0 0 1 2.5.3c0 1.7-2.5 3.2-2.5 3.2z"/>',
+ wand:'<path d="M4 20L15 9"/><path d="M14 3v2M19 8h2M18 4l-1.5 1.5M20 12l-1.5-.5M10 4l.5 1.5"/>',
+ film:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M4 8l2-4h14l-2 4"/><path d="M10.5 11.5l4 2.5-4 2.5z"/>',
+ bot:'<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V4M9 12v1.5M15 12v1.5M10 16h4M2 12v2M22 12v2"/>',
+ coffee:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+ star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+ steps:'<path d="M10 6h10M10 12h10M10 18h10M4 5l1-1v5M4 14.5a1.5 1.5 0 0 1 3 0c0 1.5-3 2-3 3.5h3"/>',
+ clip:'<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ alert:'<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+ pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ chev:'<path d="M6 9l6 6 6-6"/>',
+ map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/>'
+};
+const ic=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
+const CHIC={c2:"sparkle",c3:"bulb",c4:"chat",c5:"file",c6:"search",c7:"folder",c8:"wand",c9:"film",c10:"bot",c11:"coffee",c12:"code",c13:"star"};
+const KEY="sf-ai-academy-done";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const list=(a,tag="ul")=>`<${tag}>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</${tag}>`;
+
+function lessonHTML(l){
+  let b=`<div><h3>${ic("target")}Mục tiêu</h3><p class="goal">${esc(l.goal)}</p></div>`;
+  if(l.key) b+=`<div><h3>${ic("list")}Ý chính</h3>${list(l.key)}</div>`;
+  if(l.steps) b+=`<div><h3>${ic("steps")}Các bước làm</h3>${list(l.steps,"ol")}</div>`;
+  if(l.prompt) b+=`<div><h3>${ic("clip")}Mẫu dùng thử</h3><pre><button class="copy" type="button">${ic("clip")}<span>Sao chép</span></button>${esc(l.prompt)}</pre></div>`;
+  if(l.sf) b+=`<div class="sf"><h3>${ic("heart")}Áp dụng ở Sticker Factory</h3><p>${esc(l.sf)}</p></div>`;
+  if(l.check) b+=`<div class="check">${ic("alert")}<div><b>Cần kiểm tra:</b> ${esc(l.check)}</div></div>`;
+  b+=`<div><h3>${ic("pencil")}Bài tập</h3><p>${esc(l.ex)}</p></div>`;
+  b+=`<label class="mark" for="done-${l.n}"><input type="checkbox" id="done-${l.n}" data-n="${l.n}" ${done[l.n]?"checked":""}> Đã học bài này</label>`;
+  return `<details class="lesson" id="bai-${l.n}" data-text="${esc((l.t+" "+l.goal+" "+(l.key||[]).join(" ")+" "+(l.steps||[]).join(" ")+" "+(l.sf||"")+" "+(l.prompt||"")).toLowerCase())}">
+   <summary><span class="num">${String(l.n).padStart(2,"0")}</span><span class="tt">${esc(l.t)}</span>${done[l.n]?'<span class="done">'+ic("check")+'Đã học</span>':""}<span class="chev">${ic("chev")}</span></summary>
+   <div class="body">${b}</div></details>`;
+}
+function render(){
+  document.getElementById("chapters").innerHTML=CH.map((c,i)=>`
+   <section class="chapter" id="${c.id}">
+     <h2><span class="badge">${ic(CHIC[c.id])}</span><span class="cn">Chương ${i+1}</span>${esc(c.t)}</h2>
+     <div class="meta">${c.ls.length} bài</div>
+     ${c.ls.map(lessonHTML).join("")}
+   </section>`).join("")+`<p class="empty" id="empty" hidden>Không tìm thấy bài phù hợp.</p>`;
+  document.getElementById("rail").innerHTML=`<a href="#tong-quan"><span>Sơ đồ tổng quan</span></a><div class="lbl">Chương</div>`+
+    CH.map((c,i)=>`<a href="#${c.id}"><span class="n">${ic(CHIC[c.id])}</span><span>${esc(c.t)}</span><span class="c" data-c="${c.id}"></span></a>`).join("")+
+    `<div class="lbl">Áp dụng</div><a href="#lo-trinh"><span>Lộ trình 4 tuần</span></a>`;
+  document.getElementById("pick").innerHTML=`<option value="tong-quan">Sơ đồ tổng quan</option>`+CH.map((c,i)=>`<option value="${c.id}">Chương ${i+1}. ${esc(c.t)}</option>`).join("")+`<option value="lo-trinh">Lộ trình 4 tuần</option>`;
+  progress();
+}
+function progress(){
+  const n=Object.values(done).filter(Boolean).length;
+  document.getElementById("ptext").textContent=`${n}/${TOTAL} bài đã học`;
+  document.getElementById("pbar").style.width=(n/TOTAL*100)+"%";
+  CH.forEach(c=>{const d=c.ls.filter(l=>done[l.n]).length;const el=document.querySelector(`[data-c="${c.id}"]`);if(el)el.textContent=`${d}/${c.ls.length}`});
+}
+render();
+document.querySelectorAll("[data-ic]").forEach(e=>e.insertAdjacentHTML("afterbegin",ic(e.dataset.ic)));
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.matches("input[data-n]")){
+    done[t.dataset.n]=t.checked;save();
+    const s=t.closest("details").querySelector("summary");
+    const tag=s.querySelector(".done");
+    if(t.checked&&!tag){const sp=document.createElement("span");sp.className="done";sp.innerHTML=ic("check")+"Đã học";s.insertBefore(sp,s.querySelector(".chev"))}
+    if(!t.checked&&tag)tag.remove();
+    progress();
+  }
+  if(t.id==="pick"){document.getElementById(t.value)?.scrollIntoView({behavior:"smooth"})}
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  const pre=b.parentElement,lab=b.querySelector("span");
+  const txt=[...pre.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+  try{await navigator.clipboard.writeText(txt);lab.textContent="Đã chép"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);lab.textContent="Nhấn Ctrl+C"}
+  setTimeout(()=>lab.textContent="Sao chép",1500);
+});
+document.getElementById("q").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();let any=false;
+  document.querySelectorAll("details.lesson").forEach(d=>{const hit=!q||d.dataset.text.includes(q);d.hidden=!hit;if(hit)any=true;if(q&&hit)d.open=true;if(!q)d.open=false});
+  document.querySelectorAll("section.chapter").forEach(s=>{s.hidden=!s.querySelector("details.lesson:not([hidden])")});
+  document.getElementById("empty").hidden=any;
+});
+</script>
+
+</body>
+</html>
