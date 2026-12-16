@@ -103,6 +103,10 @@ table.plan{border-collapse:collapse;width:100%;font-size:15px;background:var(--s
 table.plan th,table.plan td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
 table.plan th{background:var(--accent-soft);color:var(--accent);font-weight:800}
 table.plan tr:last-child td{border-bottom:0}
+.part{display:grid;gap:8px;padding:20px 22px;border-radius:24px;background:linear-gradient(120deg,var(--accent-soft),var(--mint-soft));box-shadow:var(--shadow);scroll-margin-top:16px}
+.part .pl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.part h2{font-size:clamp(24px,3.4vw,32px);font-weight:800}
+.part p{margin:0;color:var(--muted);max-width:75ch}
 footer.foot{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;padding-top:8px}
 footer.foot .ico{color:var(--accent);font-size:20px}
 @media (max-width:980px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -129,8 +133,8 @@ footer.foot .ico{color:var(--accent);font-size:20px}
   <header class="top">
     <div class="hero"><div class="hero-text">
     <div class="eyebrow"><i data-ic="heart"></i>Góc học AI của Jessie Như</div>
-    <h1>Học Viện AI <em>của Jessie</em>: Làm việc cùng Claude</h1>
-    <p class="sub">Giáo trình nội bộ giúp các team Sales, Sales Admin và Thiết kế dùng Claude vào việc hằng ngày: tư vấn khách, báo giá, đọc brief, xử lý Excel, chăm sóc khách và tự động hóa việc lặp lại. Mỗi bài gồm: mục tiêu, ý chính, các bước làm, mẫu dùng thử, cách áp dụng và bài tập.</p>
+    <h1>Học Viện AI <em>của Jessie</em>: Làm việc cùng Claude &amp; ChatGPT</h1>
+    <p class="sub">Phần 1: Claude. Phần 2: ChatGPT, Codex và Dots. Giáo trình nội bộ giúp các team Sales, Sales Admin và Thiết kế dùng AI vào việc hằng ngày: tư vấn khách, báo giá, đọc brief, xử lý Excel, chăm sóc khách và tự động hóa việc lặp lại. Mỗi bài gồm: mục tiêu, ý chính, các bước làm, mẫu dùng thử, cách áp dụng và bài tập.</p>
     </div><svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
   <path d="M60 8c18 0 30 6 38 16s14 22 13 37-6 27-16 36-23 15-37 14-26-5-35-15S8 72 9 58s6-27 16-36S42 8 60 8z" fill="#fff" stroke="#f7c4d6" stroke-width="2"/>
   <path d="M60 16c15 0 25 5 32 13s11 19 10 31-5 22-13 29-19 12-30 11-21-4-28-12-12-19-11-31 5-21 13-29 16-12 27-12z" fill="#ff8fb3"/>
@@ -143,7 +147,7 @@ footer.foot .ico{color:var(--accent);font-size:20px}
 </svg></div>
     <div class="note"><i data-ic="shield"></i><div><b>Nguyên tắc chung:</b> AI chỉ soạn nháp, người gửi khách là bạn. Không đưa mật khẩu, số tài khoản, CCCD vào AI. Không để AI tự đưa giá, MOQ, thời gian sản xuất, phí ship. Ô màu vàng trong bài là chỗ cần kiểm tra lại vì tính năng của Claude có thể thay đổi.</div></div>
     <div class="toolbar">
-      <div class="search"><i data-ic="search"></i><input id="q" type="search" placeholder="Tìm bài học: prompt, Excel, Skills, Cowork…" aria-label="Tìm bài học"></div>
+      <div class="search"><i data-ic="search"></i><input id="q" type="search" placeholder="Tìm bài học: prompt, Excel, Skills, Codex, Dots…" aria-label="Tìm bài học"></div>
       <div class="prog"><i data-ic="heart"></i><div class="bar"><i id="pbar"></i></div><span id="ptext">0 bài đã học</span></div>
     </div>
   </header>
@@ -154,7 +158,7 @@ footer.foot .ico{color:var(--accent);font-size:20px}
       <div class="picker"><select id="pick" aria-label="Chuyển tới chương"></select></div>
 
       <section class="ov" id="tong-quan">
-        <h2><span class="badge" data-ic="map"></span>Sơ đồ: 5 cấp độ dùng Claude</h2>
+        <h2><span class="badge" data-ic="map"></span>Sơ đồ: 5 cấp độ dùng AI (Phần 1 · Claude)</h2>
         <div class="ladder">
           <div class="step"><i class="si" data-ic="chat"></i><span class="lv">Cấp 1 · Ch. 1–3</span><b>Chat + Prompt</b><span>Hỏi đúng cách, cá nhân hóa, hiểu bộ nhớ và giới hạn</span></div>
           <div class="step"><i class="si" data-ic="file"></i><span class="lv">Cấp 2 · Ch. 4–5</span><b>Tài liệu + Nghiên cứu</b><span>Đọc PDF, Excel, kết nối Gmail/Drive, tìm web, Research</span></div>
@@ -167,14 +171,31 @@ footer.foot .ico{color:var(--accent);font-size:20px}
       <section class="ov" id="ai-hoc-gi">
         <h2><span class="badge" data-ic="users"></span>Ai học phần nào</h2>
         <div class="tw"><table class="plan">
-          <thead><tr><th>Vị trí</th><th>Bắt buộc</th><th>Nên học thêm</th></tr></thead>
+          <thead><tr><th>Vị trí</th><th>Phần 1 · Bắt buộc</th><th>Phần 1 · Nên học thêm</th><th>Phần 2 · ChatGPT</th></tr></thead>
           <tbody>
-            <tr><td>Sales</td><td>Chương 1–4, 6</td><td>Chương 5, 7, 10</td></tr>
-            <tr><td>Sales Admin</td><td>Chương 1–4</td><td>Chương 9 (xử lý Excel hàng loạt, sắp xếp file)</td></tr>
-            <tr><td>Thiết kế</td><td>Chương 1–3, 7</td><td>Chương 8 (video), 11 (website)</td></tr>
-            <tr><td>Quản lý</td><td>Toàn bộ</td><td>Chịu trách nhiệm cập nhật Project và Skill của phòng</td></tr>
+            <tr><td>Sales</td><td>Chương 1–4, 6</td><td>Chương 5, 7, 10</td><td>P2 Chương 1, 2 (bài Skills cơ bản)</td></tr>
+            <tr><td>Sales Admin</td><td>Chương 1–4</td><td>Chương 9 (xử lý Excel hàng loạt, sắp xếp file)</td><td>P2 Chương 1, 3 (tổng hợp Excel tự động)</td></tr>
+            <tr><td>Thiết kế</td><td>Chương 1–3, 7</td><td>Chương 8 (video), 11 (website)</td><td>P2 Chương 1, bài Skill onbrand, bài Agent kiểm tra thiết kế</td></tr>
+            <tr><td>Quản lý</td><td>Toàn bộ</td><td>Chịu trách nhiệm cập nhật Project và Skill của phòng</td><td>Toàn bộ Phần 2</td></tr>
           </tbody>
         </table></div>
+      </section>
+
+      <section class="ov" id="doi-chieu">
+        <h2><span class="badge" data-ic="users"></span>Claude và ChatGPT: tính năng tương đương</h2>
+        <div class="tw"><table class="plan">
+          <thead><tr><th>Việc cần làm</th><th>Phần 1 · Claude</th><th>Phần 2 · ChatGPT</th></tr></thead>
+          <tbody>
+            <tr><td>Hướng dẫn cố định cho AI</td><td>Preferences, CLAUDE.md</td><td>Custom instructions, AGENTS.md (Codex)</td></tr>
+            <tr><td>Không gian làm việc có tài liệu</td><td>Projects</td><td>Projects</td></tr>
+            <tr><td>Đóng gói quy trình lặp lại</td><td>Skills (SKILL.md)</td><td>Skills (SKILL.md, cùng cấu trúc)</td></tr>
+            <tr><td>Kết nối Gmail, Drive, app khác</td><td>Connectors, MCP, Plugins</td><td>Apps, MCP, Plugins</td></tr>
+            <tr><td>Chạy việc theo lịch</td><td>Scheduled tasks</td><td>Scheduled / Automations (Codex)</td></tr>
+            <tr><td>Agent làm việc trên máy / viết code</td><td>Cowork, Claude Code</td><td>Codex</td></tr>
+            <tr><td>Trợ lý chủ động chạy nền</td><td>Cowork + tác vụ định kỳ</td><td>Dots</td></tr>
+          </tbody>
+        </table></div>
+        <div class="check"><i data-ic="alert"></i><div><b>Cần kiểm tra:</b> Tên tính năng và gói được dùng thay đổi nhanh ở cả hai bên. Bảng này dùng để định hướng, không dùng để báo giá hay đề xuất mua gói.</div></div>
       </section>
 
       <div id="chapters"></div>
@@ -398,6 +419,171 @@ const CH = [
   {n:0,t:"Bài kiểm tra cuối khóa (nội bộ)",goal:"Chứng minh dùng được Claude vào việc thật.",
    key:["Nộp 3 prompt mẫu đã dùng với khách thật (ẩn thông tin khách).","Nộp 1 kết quả làm trong Project chung của phòng.","Trình bày 1 việc đã tiết kiệm được thời gian nhờ Claude: trước mất bao lâu, giờ mất bao lâu."],
    ex:"Gửi bài nộp cho quản lý trực tiếp trước buổi họp team cuối tháng."}
+ ]},
+ /* ===== PHẦN 2 · CHATGPT (khóa ChatGPT Excellence – Skills Bridge) ===== */
+ {id:"g1",part:2,t:"Tổng quan: nền tảng dùng ChatGPT và Codex",min:51,ls:[
+  {n:0,t:"Phân biệt Token, Context Window và Thread Context",d:"14 phút",goal:"Hiểu vì sao ChatGPT “quên” và vì sao chat dài thì tốn lượt.",
+   key:["Token: mẩu chữ AI đọc và viết. Tiếng Việt thường tốn token hơn tiếng Anh.","Context window: giới hạn tổng lượng chữ mà model đọc được cùng một lúc (tin nhắn + file + kết quả công cụ).","Thread context: mọi thứ nằm trong 1 cuộc chat (thread). Sang thread mới thì mất, trừ những gì nằm trong Custom instructions, Memory, Project hoặc AGENTS.md.","Thread quá dài: phần đầu dễ bị tóm tắt hoặc bỏ sót, AI bắt đầu làm trái yêu cầu ban đầu."],
+   steps:["Mỗi việc một thread.","Thread dài: xin bản bàn giao rồi mở thread mới.","Tài liệu nền (bảng giá, quy cách) để trong Project, không dán lại mỗi lần."],
+   prompt:"Tóm tắt thread này thành bản bàn giao: mục tiêu, quyết định đã chốt, số liệu, file đang dùng, việc còn lại. Tôi sẽ dán vào thread mới.",
+   sf:"Giống bài Context Window ở Phần 1: nguyên tắc như nhau ở cả Claude và ChatGPT.",
+   ex:"Tìm 1 thread ChatGPT dài nhất của bạn, xin bản bàn giao và tiếp tục ở thread mới."},
+  {n:0,t:"Thiết lập cá nhân hóa trong Codex: Personal / AGENTS.md",d:"9 phút",goal:"Để Codex luôn làm đúng cách của bạn mà không phải nhắc lại.",
+   key:["AGENTS.md là file hướng dẫn cố định Codex đọc trước khi làm việc.","Hai tầng: file cá nhân trong thư mục ~/.codex/ (áp dụng cho mọi dự án của bạn) và file AGENTS.md trong thư mục dự án (dùng chung cho team).","Chỉ ghi quy tắc quan trọng, ngắn gọn. Khi Codex sai lặp lại một lỗi: thêm quy tắc và nhờ Codex tự cập nhật AGENTS.md.","Trong ChatGPT thường: phần Personalization (Custom instructions, Memory) đóng vai trò tương tự."],
+   prompt:"# AGENTS.md – Jessie (cá nhân)\n- Trả lời tiếng Việt, ngắn, dùng được ngay.\n- Không tự đưa giá, MOQ, thời gian sản xuất, phí ship. Thiếu thì ghi [CẦN XÁC NHẬN].\n- File thiết kế: giữ nguyên artwork, logo, màu, tỉ lệ. Chỉ sửa đúng chỗ được yêu cầu.\n- Không xóa hay ghi đè file gốc; xuất file mới.\n- Xong việc: liệt kê file đã tạo và điểm cần tôi kiểm tra.",
+   check:"Đường dẫn file và tên menu cá nhân hóa có thể đổi theo phiên bản Codex/ChatGPT.",
+   sf:"Tương đương preferences và CLAUDE.md bên Claude. Có thể dùng chung nội dung, chỉ đổi tên file.",
+   ex:"Tạo AGENTS.md cá nhân từ mẫu trên, giao Codex 1 việc nhỏ và kiểm tra nó có làm theo không."},
+  {n:0,t:"Thiết kế cấu trúc Prompt hiệu quả",d:"14 phút",goal:"Viết prompt có cấu trúc rõ để ChatGPT làm đúng ngay lần đầu.",
+   key:["Mục tiêu: kết quả cuối cùng là gì.","Bối cảnh: ai, tình huống, dữ liệu đã có.","Đầu vào: file, số liệu, ví dụ.","Ràng buộc: giọng văn, độ dài, điều không được làm.","Định dạng đầu ra: bảng, tin nhắn, file.","Tiêu chí hoàn thành: “xong là khi…” để AI tự kiểm tra.","Tách các phần bằng tiêu đề hoặc dấu ### để AI không lẫn lộn."],
+   prompt:"### Mục tiêu\nSoạn email trả lời khách nước ngoài hỏi in sticker logo.\n### Bối cảnh\nKhách: [TÊN], công ty [NGÀNH], đã gửi logo, chưa có số lượng.\n### Ràng buộc\nTiếng Anh đơn giản, chuyên nghiệp, dưới 120 chữ. Không đưa giá, không hứa thời gian giao.\n### Đầu ra\n1 email có subject.\n### Xong là khi\nEmail hỏi đủ: kích thước, số lượng, chất liệu, nơi giao.",
+   ex:"Viết lại 2 prompt bạn hay dùng theo khung trên và so sánh kết quả trước/sau."},
+  {n:0,t:"Cách tổ chức folder trong một Project",d:"4 phút",goal:"Sắp xếp thư mục để AI tìm đúng tài liệu, không dùng nhầm bản cũ.",
+   key:["Tách rõ: hướng dẫn, tài liệu nền, đầu vào, đầu ra, mẫu.","Tên file có ngày hoặc phiên bản (vd bang-gia_2026-12.pdf).","Bản cũ chuyển vào thư mục lưu trữ, không để chung.","Không để dữ liệu nhạy cảm (MST, số tài khoản) trong thư mục AI làm việc."],
+   prompt:"sales-b2b/\n  AGENTS.md            (quy tắc)\n  01_tai-lieu-nen/     (bảng giá đã duyệt, quy cách, SOP 8)\n  02_dau-vao/          (brief khách, file khách gửi)\n  03_dau-ra/           (báo giá nháp, tin nhắn nháp)\n  04_mau/              (mẫu tin Zalo, mẫu email)\n  99_luu-tru/          (bản cũ)",
+   sf:"Áp dụng cho kho tài liệu Sales B2B và kho ảnh thành phẩm gửi khách.",
+   ex:"Dựng cây thư mục như trên cho 1 dự án đang làm."},
+  {n:0,t:"Thực hành xây dựng Project",d:"10 phút",goal:"Có 1 Project ChatGPT chạy được cho việc thật.",
+   steps:["Tạo Project mới, đặt tên rõ việc (vd Sales – Tư vấn & báo giá).","Viết instructions: vai trò, quy tắc, định dạng, điều cấm.","Tải lên tài liệu nền đã sắp xếp ở bài trước.","Thử 5 tình huống thật, sửa instructions đến khi ổn."],
+   prompt:"Bạn là trợ lý Sales B2B của Sticker Factory.\n- Chỉ dùng giá trong file bảng giá đã duyệt. Không có thì ghi [CẦN BÁO GIÁ].\n- Không tự đưa MOQ, thời gian sản xuất, phí ship.\n- Nam châm acrylic và nam châm sticker luôn tư vấn cùng nhau.\n- Tin Zalo ngắn; nếu gửi kèm file báo giá thì không nhắc lại giá.",
+   check:"Project trong ChatGPT (trên web) và thư mục dự án trong Codex là hai chỗ khác nhau. Xem đúng nơi bạn đang dùng.",
+   sf:"Có thể dùng lại instructions của Project “Trợ lý Sales B2B” bên Claude.",
+   ex:"Tạo Project trên ChatGPT với instructions mẫu và thử 3 câu hỏi khách."}
+ ]},
+ {id:"g2",part:2,t:"Skills, MCP và Plugins trong ChatGPT",ls:[
+  {n:0,t:"Skills là gì? Cấu trúc của 1 Skill",goal:"Hiểu Skill trong ChatGPT/Codex gồm những gì.",
+   key:["Skill là 1 thư mục có file SKILL.md (bắt buộc có name và description) và các thư mục tùy chọn: scripts/ (code), references/ (tài liệu), assets/ (mẫu, logo).","AI chỉ đọc tên và mô tả của mọi Skill trước; khi việc khớp mới đọc toàn bộ SKILL.md. Vì vậy description phải ghi rõ “dùng khi…”.","Gọi Skill 2 cách: gọi tên trực tiếp (trong Codex gõ $ten-skill) hoặc để AI tự chọn khi việc khớp mô tả."],
+   prompt:"bao-gia-zalo/\n  SKILL.md\n  references/\n    quy-cach-san-pham.md\n  assets/\n    mau-tin-zalo.txt",
+   sf:"Cấu trúc giống Skills bên Claude, nên các Skill đã viết cho Claude có thể chuyển sang với chỉnh sửa nhỏ.",
+   ex:"Vẽ cây thư mục cho Skill đầu tiên bạn muốn có."},
+  {n:0,t:"4 dạng nhiệm vụ thường gặp mà Codex Skills làm tốt",goal:"Nhận ra việc nào nên đóng gói thành Skill.",
+   key:["Chuyển đổi: biến đầu vào thành đầu ra theo mẫu (brief → bảng thông số, Excel → báo cáo).","Chuẩn hóa theo thương hiệu: tài liệu, slide, ảnh đúng màu, font, giọng văn.","Nghiên cứu – tổng hợp: tìm nguồn, tóm tắt, lập bảng so sánh.","Rà soát theo checklist: kiểm file, kiểm hợp đồng, kiểm dữ liệu."],
+   check:"4 dạng này do Jessie tổng hợp từ các bài thực hành của khóa. Đối chiếu lại với video bài học.",
+   sf:"Ví dụ ở Sticker Factory: brief khách → bảng quy cách; báo giá đúng mẫu công ty; báo cáo xu hướng quà tặng; kiểm file in trước sản xuất.",
+   ex:"Xếp 5 việc lặp lại của bạn vào 4 nhóm trên."},
+  {n:0,t:"Cần chuẩn bị gì trước khi sử dụng Codex Skills",goal:"Chuẩn bị đủ để tạo Skill không bị kẹt giữa chừng.",
+   steps:["Cài app Codex hoặc ChatGPT trên máy tính và đăng nhập gói có Codex.","Tạo thư mục làm việc riêng.","Viết quy trình ra giấy: các bước, quy tắc, lỗi hay gặp.","Chuẩn bị 2–3 ví dụ đầu vào và đầu ra mẫu.","Gom file mẫu: logo, template, bảng giá đã duyệt.","Biết Skill cần dùng công cụ nào (Gmail, Drive, web)."],
+   check:"Gói ChatGPT nào có Codex và Skills thay đổi theo thời gian. Kiểm tra trên trang giá của OpenAI.",
+   ex:"Làm checklist chuẩn bị cho Skill “Soạn tin Zalo báo giá”."},
+  {n:0,t:"Thực hành: 4 cách tạo Skills trong Codex",goal:"Tạo được Skill bằng cách phù hợp nhất với mình.",
+   key:["Cách 1: dùng Skill có sẵn skill-creator (trong Codex gõ $skill-creator). Nó hỏi Skill làm gì, khi nào dùng, có cần code không.","Cách 2: tự tạo thư mục và viết SKILL.md bằng tay.","Cách 3: làm xong 1 việc tốt trong thread, nhờ Codex biến cách làm đó thành Skill.","Cách 4: cài Skill có sẵn (kèm Plugin) hoặc chuyển Skill từ Claude sang.","Nơi đặt: thư mục cá nhân ~/.agents/skills (dùng mọi dự án) hoặc .agents/skills trong dự án (dùng chung team)."],
+   check:"4 cách trong video có thể khác cách chia ở đây. Nếu Skill không hiện: kiểm tên file đúng SKILL.md, đúng thư mục và khởi động lại Codex.",
+   ex:"Tạo cùng 1 Skill bằng cách 1 và cách 3, so sánh kết quả."},
+  {n:0,t:"Thực hành: tạo Skill cho nhóm nhiệm vụ chuyển đổi",goal:"Có Skill biến brief khách thành bảng quy cách chuẩn.",
+   prompt:"---\nname: brief-sang-quy-cach\ndescription: Dùng khi có brief, tin nhắn hoặc file khách gửi và cần lập bảng quy cách sản phẩm.\n---\nĐọc đầu vào, lập bảng: Sản phẩm | Kích thước | Số lượng | Chất liệu | Gia công | Hạn giao | Ghi chú.\nThiếu thông tin: ghi [CẦN HỎI KHÁCH] và liệt kê câu hỏi ở cuối.\nKhông tự điền giá, MOQ, thời gian sản xuất.",
+   sf:"Dùng cho brief quà tặng doanh nghiệp nhiều hạng mục (sticker, móc khóa, standee, túi).",
+   ex:"Chạy Skill với 3 brief thật (đã ẩn tên khách), kiểm tra cột “cần hỏi khách”."},
+  {n:0,t:"Thực hành: tạo Skill chuẩn thương hiệu (onbrand)",goal:"Mọi file AI tạo ra đều đúng nhận diện Sticker Factory.",
+   key:["Ghi trong SKILL.md: màu, font, cách đặt logo, bố cục, giọng văn, điều cấm.","Để logo và template trong assets/.","Thêm bước tự kiểm tra trước khi xuất: đúng màu, đúng logo, không méo tỉ lệ."],
+   check:"Mã màu và font chính thức lấy từ team Thiết kế, không để AI đoán.",
+   sf:"Dùng cho báo giá, profile công ty, slide giới thiệu khách doanh nghiệp.",
+   ex:"Gom bộ nhận diện hiện có vào 1 thư mục để làm nền cho Skill."},
+  {n:0,t:"Kiến thức nền tảng về MCP",goal:"Hiểu cách AI kết nối với công cụ bên ngoài.",
+   key:["MCP là chuẩn kết nối giúp AI đọc và thao tác dữ liệu ở ứng dụng khác (Drive, Notion, Figma…).","Skill là cách làm; MCP là “tay” để AI với tới hệ thống. Hai thứ thường dùng cùng nhau.","Chỉ cấp quyền cần thiết. MCP của bên thứ ba phải từ nguồn tin cậy."],
+   sf:"Zalo, AppSheet, MISA hiện chưa có kết nối sẵn cho AI. Cách làm tạm: xuất dữ liệu ra Google Sheets/Drive.",
+   check:"Danh sách kết nối có sẵn thay đổi liên tục.",
+   ex:"Liệt kê 3 công cụ bạn muốn AI đọc được và kiểm tra đã có kết nối chưa."},
+  {n:0,t:"Kiến thức nền tảng về Plugins",goal:"Hiểu Plugin khác Skill và MCP ra sao.",
+   key:["Plugin là gói cài sẵn gồm Skill + kết nối ứng dụng + MCP server.","Cài 1 lần, dùng được ở nhiều thread và trong tác vụ tự động.","Nếu muốn chia sẻ Skill cho người khác, đóng gói thành Plugin sẽ gọn hơn."],
+   ex:"Tìm 2 Plugin có thể giúp việc của team Sales hoặc Thiết kế."},
+  {n:0,t:"Cách truy cập và cài đặt Plugin",goal:"Cài và bật được Plugin đầu tiên.",
+   steps:["Mở trang quản lý Plugin trong app Codex/ChatGPT.","Tìm Plugin cần dùng, đọc mô tả và quyền nó yêu cầu.","Cài, đăng nhập ứng dụng liên quan nếu được hỏi.","Thử 1 việc nhỏ để kiểm tra."],
+   check:"Tên menu và vị trí trang Plugin có thể đổi. Đọc kỹ quyền trước khi cài.",
+   ex:"Cài 1 Plugin và ghi lại các quyền nó yêu cầu."},
+  {n:0,t:"Thực hành dùng nhiều Plugin",goal:"Ghép nhiều Plugin cho 1 việc nhiều bước.",
+   prompt:"Tìm trong Gmail các email khách gửi brief tuần này. Lưu file đính kèm vào thư mục Drive “Brief 2026-12”. Lập bảng trong Google Sheets: khách, sản phẩm, ngày nhận, thông tin còn thiếu. Không trả lời email nào.",
+   sf:"Bước gửi khách luôn để người duyệt.",
+   ex:"Chạy thử chuỗi Gmail → Drive → Sheets với dữ liệu 1 tuần."}
+ ]},
+ {id:"g3",part:2,t:"Scheduled: tác vụ tự động theo lịch",ls:[
+  {n:0,t:"Kiến thức nền tảng về Scheduled",goal:"Biết khi nào nên cho ChatGPT/Codex tự chạy theo lịch.",
+   key:["Tác vụ chạy định kỳ (hằng ngày, hằng tuần) hoặc 1 lần; kết quả đưa vào hộp thư của app để bạn xem.","Có thể gọi Skill trong tác vụ (gõ $ten-skill).","Làm thử thủ công trong thread đến khi đúng ý, rồi mới chuyển thành lịch.","Tác vụ tốt: cụ thể, lặp lại được, dễ kiểm tra."],
+   check:"Nếu chạy trên máy (local): máy phải bật và app phải mở. Kiểm tra cách chạy của tác vụ bạn tạo.",
+   ex:"Chọn 1 việc bạn làm mỗi sáng thứ Hai, viết lời giao việc đủ để tự chạy."},
+  {n:0,t:"Thực hành: tạo Social Trend Research",goal:"Mỗi tuần có báo cáo xu hướng mà không phải tự tìm.",
+   prompt:"Mỗi thứ Hai 8:00: tìm xu hướng quà tặng doanh nghiệp, sticker, merch thương hiệu trên mạng xã hội và tin tức 7 ngày qua. Lập bảng: xu hướng, ví dụ, nguồn (có link và ngày), gợi ý sản phẩm cho Sticker Factory. Tối đa 10 dòng.",
+   sf:"Dùng làm ý tưởng bài đăng fanpage và gợi ý sản phẩm cho mùa Tết.",
+   ex:"Chạy thủ công 1 lần, chỉnh prompt, rồi đặt lịch hằng tuần."},
+  {n:0,t:"Thực hành: tổng hợp file Excel theo yêu cầu",goal:"Tự gộp báo cáo Excel theo lịch.",
+   prompt:"Mỗi thứ Sáu 17:00: gộp các file báo cáo tuần trong thư mục “bao-cao-sales”, thêm cột Tên Sales, tổng số khách mới, số báo giá, số đơn Win theo người. Xuất file mới tong-hop_[ngày].xlsx. Không sửa file gốc. Ghi số dòng trước và sau khi gộp.",
+   sf:"Sales Admin dùng để tổng hợp báo cáo tuần của team.",
+   ex:"Thử với 3 file mẫu trước khi đặt lịch."},
+  {n:0,t:"Thực hành: Skill YouTube Researcher x API Supadata",goal:"Tóm tắt video YouTube tự động qua API lấy transcript.",
+   key:["Supadata là dịch vụ lấy transcript (phụ đề) video qua API.","Skill: nhận link kênh/video → lấy transcript → tóm tắt ý chính → lập bảng.","Kết hợp Scheduled để theo dõi kênh định kỳ."],
+   check:"Cần API key của Supadata. Lưu key trong cài đặt bảo mật, không dán vào chat hay file chia sẻ. Kiểm tra chi phí API trước khi dùng nhiều.",
+   ex:"Tóm tắt 3 video về in ấn hoặc quà tặng doanh nghiệp."},
+  {n:0,t:"Thực hành: xây dựng web app làm đề thi online",goal:"Để Codex tạo trang làm bài kiểm tra nội bộ.",
+   steps:["Chuẩn bị bộ câu hỏi (file Excel hoặc text).","Mô tả web app: số câu, chấm điểm, hiện đáp án sau khi nộp.","Xem bản chạy thử, yêu cầu sửa.","Đăng lên mạng (vd Vercel) để team làm bài."],
+   sf:"Ứng dụng: bài kiểm tra quy cách sản phẩm cho Sales mới, nối với “Bài kiểm tra cuối khóa” ở Phần 1.",
+   ex:"Soạn 10 câu hỏi về sản phẩm Sticker Factory và nhờ Codex dựng trang thi."}
+ ]},
+ {id:"g4",part:2,t:"Dots trong ChatGPT",ls:[
+  {n:0,t:"Giới thiệu Dots",goal:"Hiểu Dots là gì và khác chat thường ở đâu.",
+   key:["Dots là trợ lý AI chạy nền liên tục, có máy tính riêng trên cloud, làm việc hướng tới mục tiêu bạn giao.","Học dần theo phản hồi của bạn: cách làm, tiêu chuẩn chất lượng.","Nhắn với Dot qua ChatGPT (web, điện thoại, máy tính), và theo công bố của OpenAI có cả Slack, Teams, tin nhắn.","Dot có thể chủ động nhắn bạn để báo tiến độ, hỏi hoặc xin quyết định."],
+   check:"Gói được dùng Dots và hạn mức thay đổi nhanh (tháng 12/2026 OpenAI công bố mở rộng cho gói Plus). Việc Dot làm vẫn tính vào hạn mức sử dụng.",
+   ex:"Ghi ra 1 mục tiêu dài hạn bạn muốn giao cho một Dot."},
+  {n:0,t:"Ví dụ sử dụng Dots",goal:"Thấy được Dots áp dụng vào việc thật thế nào.",
+   key:["Theo dõi 1 dự án: nhắc mốc, tổng hợp tiến độ, chuẩn bị báo cáo.","Phát hiện việc bị sót: ví dụ OpenAI nêu một Dot nhận ra chủ nó quên gửi hóa đơn, soạn sẵn và chỉ gửi sau khi được duyệt.","Chuẩn bị nháp nội dung theo phong cách của bạn để bạn duyệt."],
+   sf:"Gợi ý: Dot theo dõi email “Tiến độ xử lý email khách hàng và công nợ”, nhắc khách đang chờ, soạn nháp trả lời. Mọi tin gửi khách và hóa đơn vẫn do người duyệt.",
+   ex:"Viết mô tả công việc cho 1 Dot “Trợ lý chăm sóc khách B2B”."},
+  {n:0,t:"Những lưu ý khi sử dụng Dots",goal:"Dùng Dots an toàn, không để AI tự làm việc rủi ro.",
+   key:["Chọn ứng dụng Dot được truy cập; chỉ cấp quyền cần thiết.","Đặt quy tắc riêng: cho phép, cần duyệt trước, hoặc chặn từng loại hành động.","Theo dõi Dot đang làm gì trong màn hình hoạt động, dừng khi cần.","Kiểm tra cài đặt quyền riêng tư (có cho dùng dữ liệu để cải thiện model không).","Không giao Dot tự gửi giá, MOQ, thời gian giao cho khách."],
+   check:"Tên các mục cài đặt có thể khác theo phiên bản.",
+   ex:"Viết 5 quy tắc “cho phép / cần duyệt / chặn” cho Dot của bạn."}
+ ]},
+ {id:"g5",part:2,t:"Cách sử dụng Agents với ChatGPT",ls:[
+  {n:0,t:"Các khái niệm cần biết trước khi tìm hiểu AI Agent",goal:"Nắm từ vựng cơ bản về agent.",
+   key:["Model (LLM): bộ não xử lý ngôn ngữ.","Công cụ (tools): những gì agent dùng được: web, file, email, app.","Bộ nhớ và ngữ cảnh: thông tin agent có khi làm việc.","Workflow: các bước cố định do người thiết kế. Agent: tự quyết bước tiếp theo.","Trigger: điều kiện kích hoạt (giờ, email mới, file mới)."],
+   ex:"Với 1 việc bạn làm, xác định: công cụ nào, dữ liệu nào, trigger là gì."},
+  {n:0,t:"AI Agent là gì? Tiêu chí để được xem là một AI Agent",goal:"Phân biệt agent thật với chatbot hay workflow cố định.",
+   key:["Có mục tiêu rõ.","Tự lập kế hoạch và chia bước.","Dùng công cụ để hành động.","Làm nhiều bước liên tiếp.","Tự kiểm tra kết quả và điều chỉnh.","Biết khi nào dừng hoặc hỏi người."],
+   ex:"Đánh giá 1 công cụ AI bạn đang dùng theo 6 tiêu chí trên."},
+  {n:0,t:"Single Agent",goal:"Biết khi nào 1 agent là đủ.",
+   key:["1 agent, 1 vai trò, 1 bộ công cụ: dễ làm, dễ kiểm soát.","Đủ cho phần lớn việc văn phòng.","Chỉ chia nhiều agent khi việc quá dài, cần nhiều chuyên môn khác nhau, hoặc cần một bên kiểm tra độc lập."],
+   ex:"Chọn 1 việc và mô tả nó dưới dạng single agent: vai trò, công cụ, đầu ra."},
+  {n:0,t:"Cơ chế chung khi làm việc với các loại Agent: Maker – Checker",goal:"Luôn có bước kiểm tra tách khỏi bước làm.",
+   key:["Maker: làm ra sản phẩm (bản nháp, bảng, file).","Checker: kiểm tra theo checklist, có thể là agent khác hoặc con người.","Checker không nên là chính bên vừa làm, để tránh “tự chấm bài”."],
+   prompt:"Bạn là người kiểm tra. Đối chiếu bản nháp với checklist: 1) đúng tên khách và sản phẩm, 2) không có giá/MOQ/thời gian tự bịa, 3) đúng giọng văn công ty, 4) đủ câu hỏi còn thiếu. Ghi Đạt/Không đạt từng mục và lý do. Không tự sửa bản nháp.",
+   ex:"Chạy prompt Checker cho 3 tin nhắn nháp gửi khách."},
+  {n:0,t:"Nguyên tắc cho các mô hình Agent",goal:"Thiết kế agent an toàn và dễ quản lý.",
+   key:["Bắt đầu đơn giản, mở rộng dần.","Quyền tối thiểu: chỉ cho dùng công cụ cần thiết.","Đầu ra phải kiểm chứng được (có nguồn, có số liệu đối chiếu).","Ghi lại những gì agent đã làm.","Có điểm dừng rõ ràng.","Hành động không đảo ngược được (gửi, xóa, thanh toán) phải có người duyệt."],
+   ex:"Rà 1 agent hoặc tác vụ tự động bạn đang có theo 6 nguyên tắc trên."},
+  {n:0,t:"Cách lựa chọn AI Agent đầu tiên",goal:"Chọn đúng việc để agent đầu tiên thành công.",
+   key:["Việc lặp lại thường xuyên.","Quy tắc rõ, ít ngoại lệ.","Dữ liệu đã số hóa (email, Excel, Drive).","Sai thì ít rủi ro, dễ sửa.","Đo được thời gian tiết kiệm."],
+   ex:"Chấm 5 việc của bạn theo 5 tiêu chí (1–5 điểm), chọn việc điểm cao nhất."},
+  {n:0,t:"Phân tích ví dụ để lựa chọn AI Agent đầu tiên",goal:"Áp tiêu chí vào việc thật ở Sticker Factory.",
+   key:["Nên làm trước: tóm tắt email tiến độ và công nợ mỗi sáng; soạn nháp tin follow-up khách im lặng; báo cáo chăm sóc khách dạng bảng.","Làm sau, có người duyệt: kiểm tra file in trước sản xuất (Maker – Checker).","Không giao cho agent: tự gửi báo giá, tự chốt giá, tự xuất hóa đơn."],
+   sf:"Gợi ý agent đầu tiên cho team Sales: “Tóm tắt email tiến độ mỗi sáng” vì dữ liệu có sẵn trong Gmail và rủi ro thấp.",
+   ex:"Viết 3 dòng lý do chọn agent đầu tiên của bạn."},
+  {n:0,t:"Cách viết Goal cho Agent",goal:"Viết mục tiêu rõ, đo được, có điểm kết thúc.",
+   key:["Cụ thể: làm gì, cho ai.","Đo được: bao nhiêu, đến mức nào.","Phạm vi: dữ liệu nào, khoảng thời gian nào.","Định nghĩa xong: khi nào thì dừng và báo cáo."],
+   prompt:"Goal: Mỗi sáng trước 9:00, liệt kê các khách B2B đang chờ phản hồi quá 24 giờ trong Gmail công việc, kèm việc khách đang chờ và bản nháp trả lời. Xong khi đã có bảng và nháp cho từng khách; không gửi email nào.",
+   ex:"Viết Goal cho agent đầu tiên bạn đã chọn."},
+  {n:0,t:"Cách viết Instructions cho Agent",goal:"Viết hướng dẫn đủ để agent tự làm đúng.",
+   key:["Vai trò và bối cảnh công ty.","Nguồn dữ liệu được dùng.","Các bước làm theo thứ tự.","Quy tắc và điều cấm.","Khi nào phải dừng và hỏi người.","Định dạng báo cáo kết quả."],
+   prompt:"Vai trò: trợ lý chăm sóc khách B2B của Sticker Factory.\nNguồn: Gmail công việc, file “Bảng giá đã duyệt”.\nBước: 1) tìm email khách chưa trả lời, 2) tóm tắt khách cần gì, 3) soạn nháp trả lời.\nQuy tắc: không tự đưa giá/MOQ/thời gian sản xuất; thiếu ghi [CẦN XÁC NHẬN].\nHỏi người khi: khách khiếu nại, đòi giảm giá, đổi hợp đồng.\nBáo cáo: bảng Khách | Đang chờ gì | Trễ bao lâu | Bước tiếp theo.",
+   ex:"Viết Instructions cho agent của bạn theo khung 6 phần."},
+  {n:0,t:"Human-in-the-loop: thiết kế vai trò của con người trong quy trình",goal:"Biết đặt người duyệt ở đúng chỗ.",
+   key:["Duyệt trước: agent chỉ làm nháp, người bấm gửi.","Duyệt sau: agent làm, người kiểm định kỳ.","Duyệt ngoại lệ: agent tự làm việc thường, chuyển người khi gặp trường hợp lạ.","Luôn cần người duyệt: gửi khách, giá, hợp đồng, xóa dữ liệu, thanh toán."],
+   ex:"Vẽ quy trình agent của bạn và đánh dấu điểm người duyệt."},
+  {n:0,t:"Tạo Agent rà soát và thương lượng hợp đồng",goal:"Rà hợp đồng nhanh theo checklist trước khi ký.",
+   key:["Agent đối chiếu hợp đồng với checklist: thanh toán, giao hàng, phạt chậm, nghiệm thu, đổi trả, hóa đơn VAT.","Đánh dấu điều khoản bất lợi và gợi ý cách đề nghị sửa.","Không thay luật sư; quyết định cuối do người có thẩm quyền."],
+   sf:"Dùng cho hợp đồng khung với khách doanh nghiệp và đơn quà tặng số lượng lớn.",
+   check:"Nội dung pháp lý cần người phụ trách hoặc luật sư xác nhận.",
+   ex:"Lập checklist 10 điểm cần rà trong hợp đồng bán hàng B2B."},
+  {n:0,t:"Tạo Agent nghiên cứu và hỗ trợ ra quyết định",goal:"Có báo cáo so sánh phương án để tự quyết.",
+   key:["Agent thu thập nguồn, lập bảng tiêu chí, chấm điểm từng phương án.","Ghi rõ nguồn, ngày và mức độ chắc chắn.","Người ra quyết định, agent chỉ khuyến nghị."],
+   prompt:"So sánh 3 phương án [A/B/C] theo tiêu chí: chi phí, thời gian, chất lượng, rủi ro. Mỗi nhận định ghi nguồn. Kết luận khuyến nghị kèm điều kiện và điều còn chưa chắc.",
+   ex:"Dùng agent so sánh 2 chất liệu hoặc 2 nhà cung cấp phụ kiện."},
+  {n:0,t:"Tạo Agent lập kế hoạch và quản lý dự án",goal:"Chia việc, đặt mốc và theo dõi tiến độ.",
+   key:["Từ mục tiêu → danh sách việc, người phụ trách, mốc thời gian.","Nhắc việc sắp đến hạn, báo việc trễ.","Cập nhật kế hoạch khi phạm vi thay đổi."],
+   sf:"Ví dụ: đơn quà tặng Tết nhiều hạng mục cần phối hợp Sales – Thiết kế – Sản xuất.",
+   ex:"Nhờ agent lập kế hoạch cho 1 đơn hàng đang chạy."},
+  {n:0,t:"Tạo Agent kiểm tra chất lượng thiết kế sáng tạo",goal:"Bắt lỗi file thiết kế trước khi in.",
+   key:["Checklist: kích thước, lề và bleed, độ phân giải, hệ màu, font đã outline, chính tả, đúng logo và màu thương hiệu.","Agent làm vai Checker: chỉ báo lỗi kèm vị trí, không tự sửa artwork.","Designer sửa, agent kiểm lại."],
+   sf:"Giữ nguyên artwork, logo, màu, chữ, tỉ lệ. Agent chỉ báo lỗi, người thiết kế quyết định sửa.",
+   check:"Thông số bleed, độ phân giải, hệ màu theo quy định của xưởng, lấy từ team Thiết kế và Sản xuất.",
+   ex:"Viết checklist kiểm file in cho sticker sheet và chạy thử trên 3 file."}
  ]}
 ];
 let __k=0;CH.forEach(c=>c.ls.forEach(l=>{l.n=++__k}));
@@ -429,10 +615,15 @@ const ICONS={
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/>',
  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
  lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ dots:'<circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/>',
  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/>'
 };
 const ic=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
-const CHIC={c2:"sparkle",c3:"bulb",c4:"chat",c5:"file",c6:"search",c7:"folder",c8:"wand",c9:"film",c10:"bot",c11:"coffee",c12:"code",c13:"star"};
+const CHIC={c2:"sparkle",c3:"bulb",c4:"chat",c5:"file",c6:"search",c7:"folder",c8:"wand",c9:"film",c10:"bot",c11:"coffee",c12:"code",c13:"star",g1:"bulb",g2:"wand",g3:"clock",g4:"dots",g5:"bot"};
+CH.forEach(c=>{if(!c.part)c.part=1});
+const PARTS={1:{t:"Phần 1 · Claude",d:"Làm việc cùng Claude: từ chat, Projects, Skills đến agent và Claude Code."},2:{t:"Phần 2 · ChatGPT",d:"Từ khóa ChatGPT Excellence (Skills Bridge): Codex, Skills, Plugins, Scheduled, Dots và AI Agent. Nội dung tóm tắt theo tên bài và tài liệu chính thức của OpenAI; ô màu vàng là chỗ cần đối chiếu với video."}};
+const chNo=c=>CH.filter(x=>x.part===c.part).indexOf(c)+1;
 const KEY="sf-ai-academy-done";
 let done={};
 try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){done={}}
@@ -454,16 +645,16 @@ function lessonHTML(l){
    <div class="body">${b}</div></details>`;
 }
 function render(){
-  document.getElementById("chapters").innerHTML=CH.map((c,i)=>`
+  document.getElementById("chapters").innerHTML=CH.map((c,i)=>(i===0||CH[i-1].part!==c.part?`<div class="part" id="phan-${c.part}"><span class="pl">${c.part===2?"Mới bổ sung":"Đã có"}</span><h2>${PARTS[c.part].t}</h2><p>${esc(PARTS[c.part].d)}</p></div>`:"")+`
    <section class="chapter" id="${c.id}">
-     <h2><span class="badge">${ic(CHIC[c.id])}</span><span class="cn">Chương ${i+1}</span>${esc(c.t)}</h2>
+     <h2><span class="badge">${ic(CHIC[c.id])}</span><span class="cn">${c.part===2?"Phần 2 · ":""}Chương ${chNo(c)}</span>${esc(c.t)}</h2>
      <div class="meta">${c.ls.length} bài</div>
      ${c.ls.map(lessonHTML).join("")}
    </section>`).join("")+`<p class="empty" id="empty" hidden>Không tìm thấy bài phù hợp.</p>`;
-  document.getElementById("rail").innerHTML=`<a href="#tong-quan"><span>Sơ đồ tổng quan</span></a><div class="lbl">Chương</div>`+
-    CH.map((c,i)=>`<a href="#${c.id}"><span class="n">${ic(CHIC[c.id])}</span><span>${esc(c.t)}</span><span class="c" data-c="${c.id}"></span></a>`).join("")+
+  document.getElementById("rail").innerHTML=`<a href="#tong-quan"><span>Sơ đồ tổng quan</span></a><a href="#doi-chieu"><span>Claude và ChatGPT</span></a>`+
+    CH.map((c,i)=>(i===0||CH[i-1].part!==c.part?`<div class="lbl">${PARTS[c.part].t}</div>`:"")+`<a href="#${c.id}"><span class="n">${ic(CHIC[c.id])}</span><span>${esc(c.t)}</span><span class="c" data-c="${c.id}"></span></a>`).join("")+
     `<div class="lbl">Áp dụng</div><a href="#lo-trinh"><span>Lộ trình 4 tuần</span></a>`;
-  document.getElementById("pick").innerHTML=`<option value="tong-quan">Sơ đồ tổng quan</option>`+CH.map((c,i)=>`<option value="${c.id}">Chương ${i+1}. ${esc(c.t)}</option>`).join("")+`<option value="lo-trinh">Lộ trình 4 tuần</option>`;
+  document.getElementById("pick").innerHTML=`<option value="tong-quan">Sơ đồ tổng quan</option>`+CH.map(c=>`<option value="${c.id}">${c.part===2?"P2 · ":""}Chương ${chNo(c)}. ${esc(c.t)}</option>`).join("")+`<option value="lo-trinh">Lộ trình 4 tuần</option>`;
   progress();
 }
 function progress(){
@@ -497,6 +688,7 @@ document.getElementById("q").addEventListener("input",e=>{
   const q=e.target.value.trim().toLowerCase();let any=false;
   document.querySelectorAll("details.lesson").forEach(d=>{const hit=!q||d.dataset.text.includes(q);d.hidden=!hit;if(hit)any=true;if(q&&hit)d.open=true;if(!q)d.open=false});
   document.querySelectorAll("section.chapter").forEach(s=>{s.hidden=!s.querySelector("details.lesson:not([hidden])")});
+  document.querySelectorAll(".part").forEach(p=>{p.hidden=!!q});
   document.getElementById("empty").hidden=any;
 });
 </script>
