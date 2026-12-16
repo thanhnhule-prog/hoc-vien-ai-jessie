@@ -124,9 +124,126 @@ footer.foot .ico{color:var(--accent);font-size:20px}
   header.top{padding:20px 18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== V2: Jessiai, bài dạng thẻ có tab, hình minh họa ===== */
+.jess{display:block}
+.jess svg{width:100%;height:auto;overflow:visible}
+.mascot-wrap{width:150px;transform:rotate(3deg);animation:bob 4s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+details.lesson{transition:border-color .2s,transform .2s,box-shadow .2s}
+details.lesson:not([open]):hover{transform:translateY(-2px)}
+.v2tag{font-size:11px;font-weight:800;letter-spacing:.05em;color:#fff;background:linear-gradient(90deg,var(--accent-2),var(--accent));padding:2px 8px;border-radius:99px;flex:none}
+.lico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:20px;flex:none}
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 2px}
+.tabs button{font:800 14px var(--f-body);border:2px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:all .2s}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+.tabs button .ico{font-size:16px}
+.panel[hidden]{display:none}
+.panel{display:grid;gap:14px;animation:fadeup .35s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body.v2{padding-left:18px;padding-right:18px;max-width:none}
+/* tóm tắt */
+.tldr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:var(--accent-soft);border-radius:20px;padding:14px 18px}
+.tldr ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.tldr li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.tldr li .ico{color:var(--accent);font-size:20px;margin-top:2px}
+.bubble{position:relative;background:var(--surface);border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:var(--shadow)}
+.donebox{display:flex;gap:10px;align-items:flex-start;background:var(--mint-soft);border-radius:16px;padding:12px 16px}
+.donebox .ico{color:var(--mint);font-size:20px;margin-top:2px}
+details.more{border:2px dashed var(--line);border-radius:16px;padding:10px 14px}
+details.more summary{cursor:pointer;font-weight:800;color:var(--accent);list-style:none;display:flex;gap:6px;align-items:center;min-height:32px}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary{margin-bottom:8px}
+/* các bước */
+.steps2{display:grid;gap:18px;counter-reset:s}
+.st{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px;align-items:start;background:var(--bg);border-radius:20px;padding:14px}
+.st .tx{display:flex;gap:12px;align-items:flex-start}
+.st .no{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font:800 16px var(--f-display);flex:none;box-shadow:0 2px 0 var(--accent-2)}
+.st .tx b{display:block;font-size:16px;margin-bottom:2px}
+.st .tx p{margin:0;color:var(--muted);font-size:15px}
+.st .tx code,.code-i{font-family:var(--f-mono);font-size:13px;background:var(--code);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.tip{display:flex;gap:10px;align-items:flex-end}
+.tip .jess{width:62px;flex:none}
+/* mock UI */
+.mock{border-radius:14px;border:1px solid #e4dfe3;background:#fff;color:#2a2a2e;font:500 12.5px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:visible;box-shadow:0 10px 24px -16px rgba(0,0,0,.35);position:relative}
+.mock .mbar{height:26px;background:#f2f1f4;border-bottom:1px solid #e6e3e8;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:14px 14px 0 0;font-size:11px;color:#777}
+.mock .mbar i{width:9px;height:9px;border-radius:50%;background:#ff6159;display:inline-block}
+.mock .mbar i:nth-child(2){background:#ffbd2e}.mock .mbar i:nth-child(3){background:#28c941}
+.mock .mbar span{margin-left:8px}
+.mcap{font-size:12px;color:var(--muted);margin-top:6px;display:flex;gap:6px;align-items:center}
+.mrow{display:flex;min-height:180px}
+.mside{width:38%;max-width:170px;background:#f7f6f8;border-right:1px solid #ece9ee;padding:8px;display:grid;align-content:start;gap:2px;border-radius:0 0 0 14px}
+.mside .it{padding:5px 8px;border-radius:7px;display:flex;justify-content:space-between;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mside .it.hl{overflow:visible}.mside .it .pin{right:-8px;top:-9px}
+.mside .grp{font-size:10.5px;color:#999;margin:8px 8px 2px;text-transform:uppercase;letter-spacing:.04em}
+.mmain{flex:1;padding:12px;display:grid;align-content:center;gap:10px;min-width:0}
+.mtitle{font-size:16px;font-weight:700;text-align:center;color:#222}
+.mcomp{border:1px solid #ddd;border-radius:14px;padding:10px 12px;background:#fff;display:grid;gap:8px;box-shadow:0 4px 14px -10px rgba(0,0,0,.4)}
+.mcomp .txt{color:#333;white-space:pre-wrap;font-size:12px;max-height:120px;overflow:hidden}
+.mcomp .ph{color:#aaa}
+.mcomp .row{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#777;font-size:11px}
+.mcomp .send{width:24px;height:24px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:13px}
+.chip{border:1px solid #e3e3e3;border-radius:99px;padding:2px 8px;font-size:11px;color:#555;background:#fafafa}
+.mset{display:flex;min-height:170px}
+.mset .l{width:34%;border-right:1px solid #eee;padding:8px;display:grid;align-content:start;gap:2px;background:#fafafa;border-radius:0 0 0 14px}
+.mset .l .it{padding:6px 8px;border-radius:7px}
+.mset .l .on{background:#ececef;font-weight:700}
+.mset .r{flex:1;padding:12px;display:grid;align-content:start;gap:8px}
+.mset h5{margin:0;font-size:13px}
+.mfield{border:1px solid #ddd;border-radius:8px;padding:8px;min-height:54px;color:#444;white-space:pre-wrap;font-size:11.5px;background:#fff}
+.mbtn{justify-self:end;background:#111;color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:12px}
+.mbtn.light{background:#fff;color:#111;border:1px solid #ccc}
+.mexp .tool{display:flex;gap:14px;padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;color:#333;position:relative}
+.mexp .addr{margin:6px 10px;border:1px solid #ddd;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#444;background:#fafafa}
+.mexp .files{padding:4px 10px 12px;display:grid;gap:2px}
+.mexp .f{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:6px}
+.fi{width:16px;height:13px;border-radius:2px;background:#f6c344;flex:none;position:relative}
+.fi.doc{background:#fff;border:1px solid #9aa;width:12px;height:15px}
+.fi.xls{background:#1f9d55;width:12px;height:15px}
+.mmenu{position:absolute;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);padding:4px;display:grid;min-width:150px;z-index:2;font-size:12px}
+.mmenu .it{padding:5px 10px;border-radius:5px;white-space:nowrap}
+.mdlg{margin:14px auto;width:86%;border:1px solid #ccc;border-radius:10px;background:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);padding:12px;display:grid;gap:10px}
+.mdlg .bt{display:flex;gap:8px;justify-content:flex-end}
+.mnote{padding:10px 12px;font-family:Consolas,ui-monospace,monospace;font-size:11.5px;white-space:pre-wrap;color:#222;min-height:120px}
+.mchat{padding:12px;display:grid;gap:8px}
+.mchat .u{justify-self:end;background:#f0eff3;border-radius:14px 14px 4px 14px;padding:7px 10px;max-width:85%;white-space:pre-wrap}
+.mchat .a{justify-self:start;max-width:92%;white-space:pre-wrap}
+.mcard{border:1px solid #e3e0e5;border-radius:12px;padding:10px;display:grid;gap:4px;background:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+.mgrid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mfn{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;padding:16px 10px;font:700 12.5px ui-monospace,monospace}
+.mfn span{padding:6px 7px;border-radius:7px;color:#fff}
+.mfn small{display:block;font:600 9.5px system-ui;opacity:.9}
+.hl{position:relative;outline:2.5px solid #ff3d7f;outline-offset:2px;border-radius:7px;background:#fff0f5 !important;animation:hlp 1.8s ease-in-out infinite}
+@keyframes hlp{50%{outline-color:#ff9cc0}}
+.pin{position:absolute;top:-11px;right:-11px;width:22px;height:22px;border-radius:50%;background:#ff3d7f;color:#fff;font:800 12px system-ui;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
+.arrow{color:#ff3d7f;font-weight:900}
+.mbtn.hl{background:#111 !important;color:#fff}
+.mock .mmenu .it.hl{background:#fff0f5 !important}
+/* bắt đầu từ đây */
+.start{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;background:var(--surface);border-radius:28px;padding:20px 22px;box-shadow:var(--shadow)}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{background:var(--bg);border-radius:18px;padding:12px;display:grid;gap:4px;text-decoration:none;color:var(--ink);border:2px solid transparent;transition:all .2s}
+.day:hover{border-color:var(--accent-2);transform:translateY(-3px) rotate(-1deg)}
+.day .d{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+.day b{font-family:var(--f-display);font-size:16px;line-height:1.25}
+.day span{font-size:13px;color:var(--muted)}
+.day .ico{font-size:22px;color:var(--accent)}
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);display:flex;gap:12px;align-items:center;background:var(--surface);color:var(--ink);padding:10px 18px 10px 10px;border-radius:22px;box-shadow:0 14px 40px -12px rgba(208,52,107,.55);z-index:50;transition:transform .45s cubic-bezier(.2,1.4,.4,1);font-weight:800;width:max-content;max-width:min(460px,calc(100vw - 32px))}
+.toast.show{transform:translate(-50%,0)}
+.toast .jess{width:58px;flex:none}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:49}
+.chapter-badge{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:800;color:#fff;background:var(--mint);padding:3px 10px;border-radius:99px}
+@media (max-width:980px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.st{grid-template-columns:minmax(0,1fr)}.start{grid-template-columns:minmax(0,1fr)}.start .jess{width:110px;justify-self:center}.tldr{grid-template-columns:64px minmax(0,1fr)}}
+@media (max-width:560px){.mascot-wrap{width:96px;justify-self:end;order:-1;margin-bottom:-24px}.days{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hl{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="die" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#ffffff" result="w"/><feComposite in="w" in2="d" operator="in" result="o"/><feGaussianBlur in="d" stdDeviation="2.2" result="b"/><feOffset in="b" dy="2.5" result="bo"/><feFlood flood-color="#d0346b" flood-opacity=".35"/><feComposite in2="bo" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 
 
 <div class="wrap">
@@ -135,16 +252,7 @@ footer.foot .ico{color:var(--accent);font-size:20px}
     <div class="eyebrow"><i data-ic="heart"></i>Góc học AI của Jessie Như</div>
     <h1>Học Viện AI <em>của Jessie</em>: Làm việc cùng Claude &amp; ChatGPT</h1>
     <p class="sub">Phần 1: Claude. Phần 2: ChatGPT, Codex và Dots. Giáo trình nội bộ giúp các team Sales, Sales Admin và Thiết kế dùng AI vào việc hằng ngày: tư vấn khách, báo giá, đọc brief, xử lý Excel, chăm sóc khách và tự động hóa việc lặp lại. Mỗi bài gồm: mục tiêu, ý chính, các bước làm, mẫu dùng thử, cách áp dụng và bài tập.</p>
-    </div><svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
-  <path d="M60 8c18 0 30 6 38 16s14 22 13 37-6 27-16 36-23 15-37 14-26-5-35-15S8 72 9 58s6-27 16-36S42 8 60 8z" fill="#fff" stroke="#f7c4d6" stroke-width="2"/>
-  <path d="M60 16c15 0 25 5 32 13s11 19 10 31-5 22-13 29-19 12-30 11-21-4-28-12-12-19-11-31 5-21 13-29 16-12 27-12z" fill="#ff8fb3"/>
-  <path d="M92 86c6-2 11 1 12 6-5 6-11 10-17 12 1-7 1-15 5-18z" fill="#ffd1e0" stroke="#f7c4d6" stroke-width="1.5"/>
-  <ellipse cx="46" cy="58" rx="5" ry="6.5" fill="#3b1d2a"/><ellipse cx="74" cy="58" rx="5" ry="6.5" fill="#3b1d2a"/>
-  <circle cx="48" cy="55.5" r="1.8" fill="#fff"/><circle cx="76" cy="55.5" r="1.8" fill="#fff"/>
-  <ellipse cx="37" cy="70" rx="6" ry="3.5" fill="#ff5c93" opacity=".55"/><ellipse cx="83" cy="70" rx="6" ry="3.5" fill="#ff5c93" opacity=".55"/>
-  <path d="M53 70c3 4 11 4 14 0" fill="none" stroke="#3b1d2a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M60 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fff"/>
-</svg></div>
+    </div><div class="mascot-wrap" data-jess="wave" title="Jessiai"></div></div>
     <div class="note"><i data-ic="shield"></i><div><b>Nguyên tắc chung:</b> AI chỉ soạn nháp, người gửi khách là bạn. Không đưa mật khẩu, số tài khoản, CCCD vào AI. Không để AI tự đưa giá, MOQ, thời gian sản xuất, phí ship. Ô màu vàng trong bài là chỗ cần kiểm tra lại vì tính năng của Claude có thể thay đổi.</div></div>
     <div class="toolbar">
       <div class="search"><i data-ic="search"></i><input id="q" type="search" placeholder="Tìm bài học: prompt, Excel, Skills, Codex, Dots…" aria-label="Tìm bài học"></div>
@@ -156,6 +264,15 @@ footer.foot .ico{color:var(--accent);font-size:20px}
     <nav class="rail" id="rail" aria-label="Các chương"></nav>
     <main>
       <div class="picker"><select id="pick" aria-label="Chuyển tới chương"></select></div>
+
+      <section class="start reveal" id="bat-dau">
+        <div data-jess="point"></div>
+        <div style="display:grid;gap:12px;min-width:0">
+          <h2 style="font-size:24px;font-weight:800">Bắt đầu từ đây: 5 ngày đầu tiên</h2>
+          <p class="sub" style="margin:0">Chào bạn, mình là <b>Jessiai</b>! Mỗi ngày 15–20 phút, làm theo thứ tự. Bấm vào từng ngày để mở bài có hướng dẫn từng bước kèm hình.</p>
+          <div class="days" id="days"></div>
+        </div>
+      </section>
 
       <section class="ov" id="tong-quan">
         <h2><span class="badge" data-ic="map"></span>Sơ đồ: 5 cấp độ dùng AI (Phần 1 · Claude)</h2>
@@ -680,7 +797,190 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const list=(a,tag="ul")=>`<${tag}>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</${tag}>`;
 
+const LBYN={};CH.forEach(c=>c.ls.forEach(l=>{LBYN[l.n]=l}));
+/* ===== V2: Jessiai + bài dạng thẻ có tab + hình minh họa ===== */
+function jess(pose){
+  pose=pose||"wave";
+  const skin="#ffe3d2",hair="#3a2420",top="#ff8fb3",dark="#2b1a1a";
+  const arm=(x1,y1,x2,y2,hx,hy)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${top}" stroke-width="11" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="6.2" fill="${skin}"/>`;
+  let arms="",eyes,mouth,extra="";
+  const eyeN=`<ellipse cx="49" cy="60" rx="3.8" ry="4.8" fill="${dark}"/><ellipse cx="71" cy="60" rx="3.8" ry="4.8" fill="${dark}"/><circle cx="50.3" cy="58.2" r="1.5" fill="#fff"/><circle cx="72.3" cy="58.2" r="1.5" fill="#fff"/>`;
+  eyes=eyeN;mouth=`<path d="M54 72 Q60 78 66 72" fill="none" stroke="#b3264f" stroke-width="2.4" stroke-linecap="round"/>`;
+  const leftDown=arm(36,108,28,130,26,135);
+  if(pose==="wave"){arms=leftDown+arm(84,106,100,84,103,77);extra=`<path d="M110 66 q4 -4 8 0 M112 60 q5 -5 10 0" fill="none" stroke="${top}" stroke-width="2.2" stroke-linecap="round"/>`;mouth=`<path d="M53 70 Q60 81 67 70 Z" fill="#c2185b"/>`}
+  if(pose==="point"){arms=leftDown+arm(84,108,106,102,112,101)+`<path d="M116 100 l8 -1" stroke="${skin}" stroke-width="4" stroke-linecap="round"/>`;mouth=`<path d="M53 70 Q60 80 67 70 Z" fill="#c2185b"/>`}
+  if(pose==="think"){arms=leftDown+arm(84,110,74,96,70,88);eyes=`<ellipse cx="51" cy="58" rx="3.8" ry="4.8" fill="${dark}"/><ellipse cx="73" cy="58" rx="3.8" ry="4.8" fill="${dark}"/><circle cx="52.5" cy="56" r="1.5" fill="#fff"/><circle cx="74.5" cy="56" r="1.5" fill="#fff"/>`;mouth=`<path d="M56 74 h8" stroke="#b3264f" stroke-width="2.4" stroke-linecap="round"/>`;extra=`<g transform="translate(96 18)"><circle r="13" fill="#fff" stroke="${top}" stroke-width="2"/><text y="6" text-anchor="middle" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="18" fill="#d0346b">?</text></g><circle cx="88" cy="36" r="3" fill="#fff" stroke="${top}" stroke-width="1.5"/>`}
+  if(pose==="warn"){arms=leftDown+arm(84,106,98,86,100,80);eyes=`<ellipse cx="49" cy="60" rx="4.4" ry="5.6" fill="${dark}"/><ellipse cx="71" cy="60" rx="4.4" ry="5.6" fill="${dark}"/><circle cx="50.6" cy="58" r="1.7" fill="#fff"/><circle cx="72.6" cy="58" r="1.7" fill="#fff"/>`;mouth=`<ellipse cx="60" cy="74" rx="3.4" ry="3" fill="#c2185b"/>`;extra=`<g transform="translate(103 52) rotate(8)"><rect x="-11" y="-16" width="22" height="26" rx="5" fill="#ffd34d" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="20" fill="#7a4a00">!</text></g>`}
+  if(pose==="celebrate"){arms=arm(36,106,22,82,19,76)+arm(84,106,98,82,101,76);eyes=`<path d="M45 61 q4 -6 8 0 M67 61 q4 -6 8 0" fill="none" stroke="${dark}" stroke-width="2.8" stroke-linecap="round"/>`;mouth=`<path d="M52 69 Q60 83 68 69 Z" fill="#c2185b"/>`;extra=`<g fill="#ffd34d"><path d="M10 50l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><path d="M112 40l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z"/></g><circle cx="20" cy="34" r="3" fill="#7fd8c2"/><circle cx="108" cy="22" r="3" fill="#ff5c93"/><rect x="2" y="80" width="6" height="3" rx="1.5" fill="#ff5c93" transform="rotate(30 5 81)"/>`}
+  return `<span class="jess"><svg viewBox="-6 0 136 156" role="img" aria-label="Jessiai"><g filter="url(#die)">
+  <path d="M27 52 C24 16 96 16 93 52 L97 100 C90 110 30 110 23 100 Z" fill="${hair}"/>
+  <rect x="54" y="80" width="12" height="16" rx="5" fill="${skin}"/>
+  <path d="M33 106 C33 92 87 92 87 106 L91 148 L29 148 Z" fill="${top}"/>
+  <path d="M51 95 L60 107 L69 95" fill="#fff"/>
+  <g transform="translate(60 124)"><rect x="-11" y="-8" width="22" height="16" rx="5" fill="#fff"/><text y="4.5" text-anchor="middle" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="11" fill="#d0346b">AI</text></g>
+  ${arms}
+  <ellipse cx="60" cy="57" rx="27" ry="29" fill="${skin}"/>
+  <path d="M32 54 C33 29 51 22 62 25 C76 23 90 32 88 54 C82 43 73 37 63 40 C55 45 44 46 32 54Z" fill="${hair}"/>
+  <path d="M84 34l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="#ffd34d" stroke="#fff" stroke-width="1.2"/>
+  ${eyes}<ellipse cx="42" cy="69" rx="5.5" ry="3.2" fill="#ff8fb3" opacity=".6"/><ellipse cx="78" cy="69" rx="5.5" ry="3.2" fill="#ff8fb3" opacity=".6"/>${mouth}
+  </g>${extra}</svg></span>`;
+}
+/* --- khung minh họa giao diện --- */
+const PIN=n=>n?`<span class="pin">${n}</span>`:"";
+const IT=(label,n,cls="")=>`<div class="it${n?" hl":""} ${cls}">${label}${PIN(n)}</div>`;
+const CAP=`<div class="mcap">${'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'}Hình minh họa, giao diện thật có thể khác một chút</div>`;
+function mWin(title,inner){return `<div><div class="mock"><div class="mbar"><i></i><i></i><i></i><span>${title}</span></div>${inner}</div>${CAP}</div>`}
+function mApp(o){o=o||{};const h=o.hl||{};
+  const side=IT("✎ New chat",h.new)+IT("⌕ Search",h.search)+IT("◷ Scheduled",h.sched)+IT("⧉ Plugins",h.plugins)+
+   `<div class="grp">Projects</div>`+IT("＋ Thêm project",h.addproj)+IT(`<span>▸ SALES_B2B</span><span>⋯</span>`,h.p0)+IT("▸ Bao_cao_doanh_thu")+IT("▸ Dao_tao_noi_bo")+
+   `<div style="flex:1"></div>`+IT("◉ Jessie Như · Settings",h.settings);
+  return mWin(o.title||"ChatGPT Work",`<div class="mrow"><div class="mside">${side}</div><div class="mmain" style="position:relative">${o.main||`<div class="mtitle">What should we get done?</div>`+mComp("",{})}${o.menu||""}</div></div>`)}
+function mComp(text,o){o=o||{};
+  return `<div class="mcomp${o.n?" hl":""}">${PIN(o.n)}<div class="txt">${text?esc(text):'<span class="ph">Hỏi bất kỳ điều gì…</span>'}</div><div class="row"><span><span class="chip${o.chip?" hl":""}" style="position:relative">✋ Ask for approval ▾${PIN(o.chip)}</span>${o.proj?` <span class="chip">▤ ${o.proj}</span>`:""}</span><span class="send">↑</span></div></div>`}
+function mSettings(active,right,n){const L=["General","Notifications","Personalization","Apps","Data controls","Security"];
+  return mWin("Settings",`<div class="mset"><div class="l">${L.map(x=>x===active?IT(x,n,"on"):`<div class="it">${x}</div>`).join("")}</div><div class="r">${right}</div></div>`)}
+function mField(label,text,n,save){return `<h5>${label}</h5><div class="mfield${n?" hl":""}" style="position:relative">${PIN(n)}${esc(text)}</div>${save?`<span class="mbtn${save>1?" hl":""}" style="position:relative">Save${save>1?PIN(save):""}</span>`:""}`}
+function mExplorer(o){o=o||{};
+  const files=(o.files||[]).map(f=>`<div class="f${f.n?" hl":""}" style="position:relative"><span class="fi ${f.t||""}"></span>${esc(f.name)}${PIN(f.n)}</div>`).join("");
+  const tool=["＋ New","✂","⧉","⇅ Sort","☰ View","⋯"].map(x=>x==="☰ View"&&o.view?`<span class="hl" style="position:relative;padding:0 4px">${x}${PIN(o.view)}</span>`:`<span>${x}</span>`).join("");
+  return mWin("File Explorer",`<div class="mexp" style="position:relative"><div class="tool">${tool}</div><div class="addr">${esc(o.path||"")}</div><div class="files">${files}</div>${o.menu||""}</div>`)}
+function mMenu(items,pos){return `<div class="mmenu" style="${pos}">${items.map(i=>typeof i==="string"?`<div class="it">${i}</div>`:IT(i[0],i[1])).join("")}</div>`}
+function mDialog(text,btns){return mWin("Rename",`<div style="padding:6px 0 14px"><div class="mdlg"><div>⚠ ${esc(text)}</div><div class="bt">${btns.map(b=>typeof b==="string"?`<span class="mbtn light">${b}</span>`:`<span class="mbtn hl" style="position:relative">${b[0]}${PIN(b[1])}</span>`).join("")}</div></div></div>`)}
+function mNote(title,text,n){return mWin(title+" – Notepad",`<div class="mnote${n?" hl":""}" style="position:relative;margin:6px">${PIN(n)}${esc(text)}</div>`)}
+function mChat(msgs,title){return mWin(title||"ChatGPT Work",`<div class="mchat">${msgs.map(m=>`<div class="${m.r}${m.n?" hl":""}" style="position:relative">${PIN(m.n)}${esc(m.t)}</div>`).join("")}</div>`)}
+function mCards(cards,cols){return mWin(cards.title||"Tóm tắt",`<div class="mgrid${cols===3?" mgrid3":""}">${cards.map(c=>`<div class="mcard${c.n?" hl":""}" style="position:relative${c.bg?";background:"+c.bg:""}">${PIN(c.n)}<b>${esc(c.h)}</b><span style="color:#666">${esc(c.p)}</span></div>`).join("")}</div>`)}
+function mFilename(parts){const C=["#d0346b","#7a4dd6","#2f8f7a","#d98a00","#2c6ecb"];
+  return mWin("Công thức đặt tên file",`<div class="mfn">${parts.map((p,i)=>p.ext?`<span style="color:#333;padding:6px 2px">${p.v}</span>`:`<span style="background:${C[i%5]}">${esc(p.v)}<small>${esc(p.l)}</small></span>${i<parts.length-2?'<span style="color:#999;padding:6px 0">_</span>':""}`).join("")}</div>`)}
+
+/* --- nội dung 11 bài thử --- */
+const V2={
+"Phân biệt Token, Context Window và Thread Context":{ic:"chat",
+ tldr:["Mỗi việc mở 1 cuộc chat (thread) riêng.","Chat càng dài, AI càng dễ quên yêu cầu ban đầu.","Sắp dài thì xin “bản bàn giao” rồi mở chat mới."],
+ tip:"Thấy AI bắt đầu làm sai quy tắc đã dặn, đó là lúc nên mở chat mới!",
+ steps:[
+  {b:"Bấm New chat cho mỗi việc mới",p:"Đừng hỏi việc báo giá trong chat đang làm báo cáo.",m:()=>mApp({hl:{new:1}})},
+  {b:"Dặn AI dùng đúng nguồn ngay câu đầu",p:"Chỉ cho dùng Input và Templates, không dùng Archive.",m:()=>mApp({main:`<div class="mtitle">What should we get done?</div>`+mComp("Chỉ sử dụng các file trong folder Input và file mẫu trong folder Templates. Không dùng file trong Archive. Nếu thiếu thông tin, hãy hỏi lại trước khi tự suy đoán.",{n:2})})},
+  {b:"Làm từng lượt nhỏ, duyệt rồi mới làm tiếp",p:"Tóm tắt → bạn duyệt → tạo sản phẩm → AI tự review.",m:()=>mChat([{r:"u",t:"Đọc file trong Input, tóm tắt ý chính. Chỉ trả bản tóm tắt ngắn, chưa làm báo giá."},{r:"a",t:"Tóm tắt brief khách Katinat:\n• 3 sản phẩm: sticker ly, tem niêm phong, móc khóa\n• Thiếu: số lượng móc khóa, hạn giao\nBạn duyệt để mình làm bước tiếp nhé?",n:3}])},
+  {b:"Chat dài: xin bản bàn giao, dán sang chat mới",p:"Copy kết quả AI trả về, bấm New chat và dán vào.",m:()=>mChat([{r:"u",t:"Hãy tóm tắt bối cảnh hiện tại, các file đã dùng, kết quả đã tạo, các quyết định đã thống nhất và bước tiếp theo.",n:4},{r:"a",t:"BẢN BÀN GIAO\nMục tiêu: báo giá quà Tết cho khách A\nFile: brief_khachA.pdf, bang-gia_2026-12.pdf\nĐã chốt: sticker sheet A5, 500 tấm\nBước tiếp: [CẦN XÁC NHẬN] hạn giao"}])}],
+ done:"Bạn có bản bàn giao dán sang chat mới, và AI làm tiếp đúng việc mà không cần giải thích lại."},
+"Thiết lập cá nhân hóa trong Codex: Personal / AGENTS.md":{ic:"pencil",
+ tldr:["Ghi cách làm việc 1 lần, dùng cho mọi lần sau.","Ưu tiên của riêng bạn → Personalization trong Settings.","Quy tắc của 1 dự án → file AGENTS.md trong folder dự án."],
+ tip:"Mỗi lần AI lặp lại 1 lỗi, thêm 1 dòng quy tắc ngắn là đủ.",
+ steps:[
+  {b:"Mở Settings",p:"Bấm vào tên của bạn ở góc dưới bên trái.",m:()=>mApp({hl:{settings:1}})},
+  {b:"Chọn Personalization",p:"Cột bên trái của cửa sổ Settings.",m:()=>mSettings("Personalization",mField("Custom instructions","",0,1),2)},
+  {b:"Dán bản mẫu cá nhân, bấm Save",p:"Mẫu có sẵn ở tab Prompt.",m:()=>mSettings("Personalization",mField("Custom instructions","Trả lời tiếng Việt, ngắn, dùng được ngay.\nKhông tự đưa giá, MOQ, thời gian sản xuất. Thiếu ghi [CẦN XÁC NHẬN].\nKhông xóa hay ghi đè file gốc.",3,4))},
+  {b:"Mở chat mới để kiểm tra",p:"Hỏi AI đang áp dụng nguyên tắc nào cho bạn.",m:()=>mChat([{r:"u",t:"Trước khi bắt đầu, hãy tóm tắt các nguyên tắc làm việc bạn đang áp dụng cho tôi.",n:5},{r:"a",t:"Mình đang áp dụng: trả lời tiếng Việt ngắn gọn; không tự đưa giá, MOQ, thời gian sản xuất; không ghi đè file gốc…"}])}],
+ done:"AI tóm tắt lại đúng các quy tắc bạn vừa dán."},
+"Thiết kế cấu trúc Prompt hiệu quả":{ic:"clip",
+ tldr:["Prompt tốt có 6 phần: Vai trò · Bối cảnh · Nhiệm vụ · Nguồn dữ liệu · Định dạng · Tiêu chí chất lượng.","Việc lớn: bảo AI lập kế hoạch trước, bạn duyệt rồi mới làm.","Luôn nói rõ: được dùng file nào, không được đụng file nào."],
+ tip:"Không cần thuộc lòng: copy khung ở tab Prompt rồi điền vào chỗ [ ] là xong.",
+ steps:[
+  {b:"Nhìn 6 khối của một prompt",p:"Mỗi khối trả lời 1 câu hỏi.",m:()=>mCards([{h:"1 · Vai trò",p:"AI nhìn việc bằng góc chuyên môn nào?",bg:"#ffe9f1"},{h:"2 · Bối cảnh",p:"Vì sao làm, cho ai, dùng ở đâu?",bg:"#efe7ff"},{h:"3 · Nhiệm vụ",p:"Cụ thể làm gì, theo thứ tự nào?",bg:"#e3f6ef"},{h:"4 · Nguồn dữ liệu",p:"Được đọc file nào, cấm phần nào?",bg:"#fff3dc"},{h:"5 · Định dạng",p:"Kết quả trông ra sao, lưu ở đâu?",bg:"#e6f0ff"},{h:"6 · Tiêu chí",p:"Thế nào là đạt?",bg:"#ffe9f1"}],3)},
+  {b:"Copy khung ở tab Prompt, điền chỗ [ ]",p:"Dán vào ô chat của project.",m:()=>mApp({main:mComp("### 1. Vai trò\nHãy đóng vai chuyên viên phân tích dữ liệu bán hàng B2B.\n### 2. Bối cảnh\nBáo cáo gửi BOD, cần ngắn, tập trung vào hành động.\n### 3. Nhiệm vụ …\n### 4. Nguồn dữ liệu …",{n:2})})},
+  {b:"Thêm câu “lập kế hoạch trước”",p:"AI chưa tạo hay sửa file cho đến khi bạn đồng ý.",m:()=>mApp({main:mComp("Trước tiên, hãy lập kế hoạch xử lý nhiệm vụ này. Chưa tạo hoặc chỉnh sửa file.",{n:3})})},
+  {b:"Duyệt kế hoạch rồi cho làm tiếp",p:"Sửa ngay ở bước này rẻ hơn sửa bản cuối.",m:()=>mChat([{r:"a",t:"Kế hoạch:\n1. Đọc file đơn hàng tháng 11\n2. Tóm tắt nhóm sản phẩm\n3. Đề xuất cấu trúc báo cáo\nBạn duyệt nhé?"},{r:"u",t:"Đồng ý. Thêm phần top 10 khách rồi làm tiếp.",n:4}])}],
+ done:"Kết quả đúng định dạng bạn yêu cầu ngay lần đầu, không phải sửa đi sửa lại."},
+"Cách tổ chức folder trong một Project":{ic:"folder",
+ tldr:["5 folder: Input → Working → Output → Templates → References (+ Archive cho bản cũ).","Tên file = Mã dự án_Tên_Phiên bản_Trạng thái_Ngày.","AI tìm đúng file, không dùng nhầm bản cũ."],
+ tip:"Đặt tên file chuẩn từ đầu thì sau này tìm lại chỉ mất 5 giây.",
+ steps:[
+  {b:"Tạo folder dự án và 6 folder con",p:"Chuột phải → New → Folder, đặt tên như hình.",m:()=>mExplorer({path:"Documents › SALES_B2B",files:[{name:"Input",n:1},{name:"Working"},{name:"Output"},{name:"Templates"},{name:"References"},{name:"Archive"}]})},
+  {b:"Hiểu vai trò từng folder",p:"Mỗi folder một việc, không trộn lẫn.",m:()=>mCards([{h:"Input",p:"Tài liệu gốc: brief, file khách gửi"},{h:"Working",p:"Bản nháp, phân tích đang làm"},{h:"Output",p:"Bản cuối đã duyệt, gửi được"},{h:"Templates",p:"Mẫu báo giá, mẫu tin Zalo"},{h:"References",p:"Bảng giá đã duyệt, SOP 8"},{h:"Archive",p:"Bản cũ, AI không dùng"}],3)},
+  {b:"Đặt tên file theo công thức 5 phần",p:"Ví dụ cho báo cáo doanh thu tháng 12.",m:()=>mFilename([{v:"BCDT-T12",l:"Mã dự án"},{v:"Don-hang",l:"Tên tài liệu"},{v:"v01",l:"Phiên bản"},{v:"Raw",l:"Trạng thái"},{v:"2026-12-31",l:"Ngày"},{v:".xlsx",ext:1}])},
+  {b:"Bỏ file vào đúng folder",p:"File khách gửi vào Input, mẫu vào Templates, bảng giá vào References.",m:()=>mExplorer({path:"Documents › SALES_B2B › Input",files:[{name:"KATINAT_Brief-qua-Tet_v01_Raw_2026-12-10.pdf",t:"doc",n:4},{name:"KATINAT_Logo_v01_Raw_2026-12-10.ai",t:"doc"}]})}],
+ done:"Mở folder là biết ngay file nào gốc, file nào đang làm, file nào là bản cuối."},
+"Thực hành xây dựng Project":{ic:"bot",
+ tldr:["Đưa folder dự án vào Projects của ChatGPT Work.","Nhờ AI đề xuất nội dung AGENTS.md, bạn duyệt.","Đồng ý thì AI tạo file; mở chat mới để thử."],
+ tip:"Bật “Ask for approval” khi mới làm, AI sẽ hỏi trước mỗi lần tạo hay sửa file.",
+ steps:[
+  {b:"Thêm folder vào Projects",p:"Thanh bên trái → Thêm project → chọn folder SALES_B2B.",m:()=>mApp({hl:{addproj:1}})},
+  {b:"Chọn project, dán prompt tạo AGENTS.md",p:"Prompt có sẵn ở tab Prompt.",m:()=>mApp({main:mComp("Hãy tạo một file AGENTS.md cho folder này. Nội dung cần hướng dẫn cách làm việc trong project Sales B2B, gồm: mục tiêu, vai trò các folder Input, Working, Output, Templates, References, Archive… Trước khi tạo file, hãy đề xuất nội dung để tôi duyệt.",{n:2,proj:"SALES_B2B"})})},
+  {b:"Giữ chế độ Ask for approval",p:"Bấm vào nút bên dưới ô chat để kiểm tra.",m:()=>mApp({main:mComp("",{chip:3,proj:"SALES_B2B"}),menu:mMenu([["✋ Ask for approval ✓",0],"⚡ Auto"],"right:16px;bottom:18px")})},
+  {b:"Đọc bản đề xuất, sửa rồi đồng ý",p:"Thêm quy tắc riêng của Sticker Factory trước khi cho tạo file.",m:()=>mChat([{r:"a",t:"Đề xuất AGENTS.md:\n# Mục tiêu: tư vấn và báo giá B2B\n## Folder: Input = brief khách…\nBạn duyệt để mình tạo file?"},{r:"u",t:"Thêm: không tự đưa giá, MOQ, thời gian sản xuất. Rồi tạo file.",n:4}])},
+  {b:"Kiểm tra file đã nằm ở thư mục gốc",p:"Mở chat mới trong project để thử.",m:()=>mExplorer({path:"Documents › SALES_B2B",files:[{name:"Input"},{name:"Working"},{name:"Output"},{name:"Templates"},{name:"References"},{name:"Archive"},{name:"AGENTS.md",t:"doc",n:5}]})}],
+ done:"Thư mục gốc có file AGENTS.md và chat mới tự nhắc đúng quy tắc của project."},
+"Instruction nền khác prompt thế nào":{ic:"list",
+ tldr:["Instruction nền = cách làm việc, ghi 1 lần dùng lâu dài.","Prompt = việc cụ thể của lần này.","Câu nào bạn nhắc từ 3 lần trở lên → đưa vào instruction nền."],
+ tip:"Prompt hằng ngày sẽ ngắn đi rất nhiều khi quy tắc chung đã nằm sẵn.",
+ steps:[
+  {b:"So sánh 2 loại",p:"Một cái là luật chơi, một cái là việc hôm nay.",m:()=>mCards([{h:"Instruction nền · ghi 1 lần",p:"“Không tự đưa giá, MOQ, thời gian sản xuất. Thiếu ghi [CẦN XÁC NHẬN].”",bg:"#e3f6ef"},{h:"Prompt · mỗi lần giao việc",p:"“Soạn tin Zalo follow-up khách quán cà phê đã nhận báo giá hôm qua.”",bg:"#ffe9f1"}])},
+  {b:"Liệt kê câu bạn hay dặn AI",p:"Đánh dấu câu nào lặp lại.",m:()=>mNote("cau-hay-dan.txt","✔ Trả lời ngắn, tiếng Việt\n✔ Không tự đưa giá\n✔ Tin Zalo không nhắc giá khi có file\n  Viết bài về sticker ly (chỉ 1 lần)\n✔ Không xóa file gốc",2)},
+  {b:"Chuyển câu lặp lại vào instruction nền",p:"Personalization hoặc AGENTS.md, xem bài tiếp theo.",m:()=>mSettings("Personalization",mField("Custom instructions","Trả lời ngắn, tiếng Việt.\nKhông tự đưa giá.\nTin Zalo không nhắc giá khi có file báo giá.",3,1))}],
+ done:"Prompt hằng ngày của bạn ngắn hơn, vì quy tắc chung đã có sẵn."},
+"Chọn giữa Personalization và AGENTS.md":{ic:"users",
+ tldr:["Cho riêng bạn, ở mọi project → Personalization.","Cho cả team, trong 1 project → AGENTS.md.","Phân vân thì tự hỏi: ai cần quy tắc này?"],
+ tip:"Mỗi quy tắc chỉ nên nằm ở 1 chỗ để không bị mâu thuẫn.",
+ steps:[
+  {b:"Hỏi: quy tắc này dành cho ai?",p:"Câu trả lời quyết định nơi lưu.",m:()=>mCards([{h:"Chỉ mình tôi, mọi dự án",p:"→ Settings › Personalization",bg:"#ffe9f1"},{h:"Bất kỳ ai mở project này",p:"→ file AGENTS.md trong folder",bg:"#e3f6ef"}])},
+  {b:"Xem ví dụ đặt đúng chỗ",p:"",m:()=>mCards([{h:"Personalization",p:"Trả lời ngắn, có ví dụ thực tế"},{h:"Personalization",p:"Tôi là Sales Manager, viết cho khách thân thiện"},{h:"AGENTS.md",p:"Chỉ dùng giá trong References/"},{h:"AGENTS.md",p:"Bản nháp lưu Working/, bản cuối lưu Output/"}])}],
+ done:"Bạn biết rõ mỗi quy tắc của mình nằm ở đâu."},
+"Thực hành 1: thiết lập Personalization":{ic:"sparkle",
+ tldr:["Chọn 1 mẫu instruction gần với việc của bạn.","Nhờ ChatGPT chỉnh cho sát, rồi dán vào Settings › Personalization.","Mở chat mới để kiểm tra."],
+ tip:"Đọc lại bản AI chỉnh như đang duyệt hướng dẫn cho nhân viên mới. Bạn là người duyệt cuối.",
+ steps:[
+  {b:"Chọn mẫu gần với việc của bạn",p:"6 nhóm có sẵn ở bài “Bộ instruction mẫu”.",m:()=>mCards([{h:"Đào tạo",p:""},{h:"Marketing",p:""},{h:"Sales / Kinh doanh",p:"Mẫu Sticker Factory",n:1},{h:"Content",p:""},{h:"HR",p:""},{h:"Vận hành",p:""}],3)},
+  {b:"Nhờ ChatGPT chỉnh mẫu cho sát việc",p:"Dùng prompt ở tab Prompt, điền chỗ [ ].",m:()=>mApp({main:mComp("Hãy chỉnh instruction mẫu dưới đây cho sát công việc thật của tôi.\nLĩnh vực: in sticker, tem nhãn, quà tặng thương hiệu\nViệc tôi hay làm: tư vấn, báo giá, chăm sóc khách B2B…",{n:2})})},
+  {b:"Mở Settings › Personalization",p:"Tên của bạn góc dưới trái → Settings.",m:()=>mSettings("Personalization",mField("Custom instructions","",0,1),3)},
+  {b:"Dán vào Custom instructions, bấm Save",p:"Nếu giao diện tự lưu, kiểm tra nội dung đã hiện trong ô.",m:()=>mSettings("Personalization",mField("Custom instructions","Khi hỗ trợ tôi trong công việc sales B2B tại Sticker Factory, hãy ưu tiên tính thực tế và bước hành động tiếp theo…",4,5))},
+  {b:"Chat mới, gửi câu kiểm tra",p:"Xem AI có nêu đúng nguyên tắc không.",m:()=>mChat([{r:"u",t:"Trước khi bắt đầu, hãy tóm tắt các nguyên tắc bạn đang áp dụng cho tôi, rồi cho biết cần thêm thông tin gì để soạn báo giá sticker sheet cho khách mới.",n:6},{r:"a",t:"Nguyên tắc: tách dữ kiện và giả định, không tự đưa giá/MOQ…\nMình cần: kích thước, số lượng, chất liệu, hạn giao."}])}],
+ done:"AI nêu đúng nguyên tắc của bạn và chỉ hỏi những thông tin còn thiếu."},
+"Thực hành 2: tạo AGENTS.md cho một project":{ic:"file",
+ tldr:["Tạo file AGENTS.md ở thư mục gốc của project.","Cẩn thận: Windows hay ẩn đuôi .txt.","Lưu xong phải mở chat mới thì AI mới đọc."],
+ tip:"Lỗi hay gặp nhất: file thật ra tên là AGENTS.md.txt. Bật hiện đuôi file trước nhé!",
+ steps:[
+  {b:"Mở đúng thư mục project",p:"Dấu ⋯ cạnh tên project → Open in Explorer.",m:()=>mApp({hl:{p0:1},menu:mMenu([["Open in Explorer",1],"Rename","Remove"],"left:4px;top:118px")})},
+  {b:"Bật hiện đuôi file",p:"View → Show → tick File name extensions.",m:()=>mExplorer({path:"Documents › SALES_B2B",view:2,files:[{name:"Input"},{name:"Output"},{name:"README.md",t:"doc"}],menu:mMenu(["Show ›",["✓ File name extensions",2],"Hidden items"],"left:150px;top:30px")})},
+  {b:"Tạo file văn bản mới",p:"Chuột phải chỗ trống → New → Text Document.",m:()=>mExplorer({path:"Documents › SALES_B2B",files:[{name:"Input"},{name:"Output"},{name:"README.md",t:"doc"}],menu:mMenu(["View ›","Sort by ›",["New › Text Document",3],"Properties"],"left:90px;top:70px")})},
+  {b:"Đổi tên thành AGENTS.md, chọn Yes",p:"Windows hỏi đổi đuôi file thì chọn Yes.",m:()=>mDialog("If you change a file name extension, the file might become unusable. Are you sure you want to change it?",[["Yes",4],"No"])},
+  {b:"Dán quy tắc rồi Ctrl + S",p:"Mẫu cho project Sales B2B ở tab Prompt.",m:()=>mNote("AGENTS.md","# Quy ước làm việc – Sales B2B\n- Tóm tắt mục tiêu và file sẽ dùng trước khi làm.\n- Chỉ dùng giá trong References/.\n- Không sửa, xóa file khi chưa nêu rõ file nào.\n- Xong việc: tóm tắt thay đổi và cách kiểm tra.",5)},
+  {b:"Quay lại ChatGPT Work, mở chat mới để thử",p:"Chat cũ đang mở sẽ không thấy file mới.",m:()=>mApp({hl:{new:6}})}],
+ done:"File hiện đúng tên AGENTS.md (không có .txt) và AI tóm tắt đúng quy tắc trong chat mới."},
+"Checklist tự kiểm tra trước khi dùng lâu dài":{ic:"check",
+ tldr:["Rà instruction bằng 5 câu hỏi.","Giữ ngắn, cụ thể, đặt đúng chỗ.","AI lặp lỗi nào → thêm 1 quy tắc cho lỗi đó."],
+ tip:"Instruction ngắn mà rõ hiệu quả hơn bản dài mà chung chung.",
+ steps:[
+  {b:"Tick từng câu hỏi",p:"Câu nào chưa đạt thì sửa dòng tương ứng.",m:()=>mNote("checklist.txt","☐ Dòng này dùng cho nhiều việc? (không thì chuyển sang prompt)\n☐ Nhìn kết quả có kiểm tra được không?\n☐ Đúng chỗ: cá nhân hay project?\n☐ AI có đang lặp lại 1 lỗi?\n☐ Có dòng nào thừa, quá dài?",1)},
+  {b:"Gạch bỏ dòng không cần",p:"Đổi câu chung chung thành tiêu chuẩn cụ thể.",m:()=>mCards([{h:"Trước",p:"“Viết hay, chuyên nghiệp.”",bg:"#ffe9f1"},{h:"Sau",p:"“Tin Zalo dưới 60 chữ, có 1 câu hỏi chốt, không emoji.”",bg:"#e3f6ef",n:2}])}],
+ done:"Mỗi dòng instruction đều nhìn thấy được trong kết quả AI trả về."},
+"Bộ instruction mẫu theo nhóm công việc":{ic:"star",
+ tldr:["6 nhóm: Đào tạo, Marketing, Sales, Content, HR, Vận hành.","Chọn 1 mẫu, chỉnh cho sát việc của bạn.","Team Sales dùng ngay mẫu Sticker Factory ở tab Prompt."],
+ tip:"Mỗi bạn trong team nên có 1 instruction được quản lý duyệt.",
+ steps:[
+  {b:"Chọn nhóm việc của bạn",p:"Đọc trọng tâm của từng nhóm ở phần “Đọc thêm”.",m:()=>mCards([{h:"Đào tạo",p:"Dễ hiểu, có ví dụ, bài tập"},{h:"Marketing",p:"Mục tiêu, insight, CTA"},{h:"Sales",p:"Dữ kiện · giả định · rủi ro · bước tiếp",n:1},{h:"Content",p:"Giữ giọng riêng, nhiều hook"},{h:"HR",p:"Rõ ràng, tôn trọng, bảo mật"},{h:"Vận hành",p:"Người phụ trách, hạn, điểm kiểm soát"}],3)},
+  {b:"Copy mẫu ở tab Prompt",p:"Mẫu Sales đã viết riêng cho Sticker Factory.",m:()=>mApp({main:mComp("Khi hỗ trợ tôi trong công việc sales B2B và phát triển kinh doanh tại Sticker Factory…",{n:2})})},
+  {b:"Chỉnh theo bài Thực hành 1, gửi quản lý duyệt",p:"Duyệt xong mới dán vào Personalization.",m:()=>mChat([{r:"u",t:"Gửi chị Như duyệt instruction của em nhé.",n:3},{r:"a",t:"✓ Đã duyệt. Thêm dòng: nam châm acrylic và nam châm sticker luôn tư vấn cùng nhau."}],"Zalo nhóm Sales (minh họa)")}],
+ done:"Mỗi bạn có 1 instruction riêng đã được quản lý duyệt."}
+};
+const v2Text=v=>(v.tldr.join(" ")+" "+v.steps.map(s=>s.b+" "+s.p).join(" ")).toLowerCase();
+function lessonV2HTML(l,v){
+  const k=l.n,tabs=[["t","bulb","Tóm tắt"],["s","steps","Làm từng bước"]];
+  if(l.prompt)tabs.push(["p","clip","Prompt dùng ngay"]);
+  if(l.sf)tabs.push(["f","heart","Áp dụng ở SF"]);
+  const more=(l.key||l.check)?`<details class="more"><summary>${ic("list")}Đọc thêm</summary>${l.key?list(l.key):""}${l.check?`<div class="check" style="margin-top:10px">${ic("alert")}<div><b>Cần kiểm tra:</b> ${esc(l.check)}</div></div>`:""}</details>`:"";
+  const doneBox=`<div class="donebox">${ic("check")}<div><b>Xong khi:</b> ${esc(v.done)}</div></div>`;
+  let p=`<div class="panel" data-p="t"><div class="tldr">${jess("point")}<ul>${v.tldr.map(x=>`<li>${ic("sparkle")}<span>${esc(x)}</span></li>`).join("")}</ul></div>
+    <div class="tip">${jess("think")}<div class="bubble">${esc(v.tip)}</div></div>${doneBox}${more}</div>`;
+  p+=`<div class="panel" data-p="s" hidden><div class="steps2">${v.steps.map((s,i)=>`<div class="st"><div class="tx"><span class="no">${i+1}</span><div><b>${esc(s.b)}</b>${s.p?`<p>${esc(s.p)}</p>`:""}</div></div><div class="mk" data-k="${k}" data-i="${i}"></div></div>`).join("")}</div>${doneBox}</div>`;
+  if(l.prompt)p+=`<div class="panel" data-p="p" hidden><pre><button class="copy" type="button">${ic("clip")}<span>Sao chép</span></button>${esc(l.prompt)}</pre><div class="tip">${jess("point")}<div class="bubble">Bấm “Sao chép”, dán vào ô chat rồi thay các chỗ trong [ ].</div></div></div>`;
+  if(l.sf)p+=`<div class="panel" data-p="f" hidden><div class="sf"><h3>${ic("heart")}Áp dụng ở Sticker Factory</h3><p>${esc(l.sf)}</p></div><div><h3 style="display:flex;gap:6px;align-items:center;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px">${ic("pencil")}Bài tập</h3><p style="margin:0">${esc(l.ex)}</p></div>${l.check?`<div class="check">${jess("warn").replace('class="jess"','class="jess" style="width:46px;flex:none"')}<div><b>Cần kiểm tra:</b> ${esc(l.check)}</div></div>`:""}</div>`;
+  return `<details class="lesson" id="bai-${k}" data-v2="1" data-text="${esc((l.t+" "+l.goal+" "+v2Text(v)+" "+(l.prompt||"")+" "+(l.sf||"")).toLowerCase())}">
+   <summary><span class="num">${String(k).padStart(2,"0")}</span><span class="lico">${ic(v.ic)}</span><span class="tt">${esc(l.t)}</span><span class="v2tag">Mới</span>${done[k]?'<span class="done">'+ic("check")+'Đã học</span>':""}<span class="chev">${ic("chev")}</span></summary>
+   <div class="body v2"><div class="tabs" role="tablist">${tabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${i?"false":"true"}" data-t="${t[0]}">${ic(t[1])}${t[2]}</button>`).join("")}</div>${p}
+   <label class="mark" for="done-${k}"><input type="checkbox" id="done-${k}" data-n="${k}" ${done[k]?"checked":""}> Đã học bài này</label></div></details>`;
+}
+/* vẽ hình khi mở bài (đỡ nặng trang) */
+function fillMocks(d){d.querySelectorAll(".mk:empty").forEach(m=>{const l=LBYN[m.dataset.k];const v=V2[l.t];m.innerHTML=v.steps[+m.dataset.i].m()})}
+/* hiệu ứng */
+function toast(msg,pose){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.innerHTML=jess(pose||"celebrate")+`<span>${esc(msg)}</span>`;requestAnimationFrame(()=>t.classList.add("show"));clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let c=document.getElementById("confetti");if(!c){c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c)}
+  const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=["#ff8fb3","#d0346b","#ffd34d","#7fd8c2","#a98cff"];
+  const ps=Array.from({length:110},()=>({x:W/2+(Math.random()-.5)*120,y:H*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*15-6,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let f=0;(function run(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(run);else x.clearRect(0,0,W,H)})()}
+
 function lessonHTML(l){
+  if(V2[l.t]) return lessonV2HTML(l,V2[l.t]);
   let b=`<div><h3>${ic("target")}Mục tiêu</h3><p class="goal">${esc(l.goal)}</p></div>`;
   if(l.key) b+=`<div><h3>${ic("list")}Ý chính</h3>${list(l.key)}</div>`;
   if(l.steps) b+=`<div><h3>${ic("steps")}Các bước làm</h3>${list(l.steps,"ol")}</div>`;
@@ -700,10 +1000,10 @@ function render(){
      <div class="meta">${c.ls.length} bài</div>
      ${c.ls.map(lessonHTML).join("")}
    </section>`).join("")+`<p class="empty" id="empty" hidden>Không tìm thấy bài phù hợp.</p>`;
-  document.getElementById("rail").innerHTML=`<a href="#tong-quan"><span>Sơ đồ tổng quan</span></a><a href="#doi-chieu"><span>Claude và ChatGPT</span></a>`+
+  document.getElementById("rail").innerHTML=`<a href="#bat-dau"><span>⭐ Bắt đầu từ đây</span></a><a href="#tong-quan"><span>Sơ đồ tổng quan</span></a><a href="#doi-chieu"><span>Claude và ChatGPT</span></a>`+
     CH.map((c,i)=>(i===0||CH[i-1].part!==c.part?`<div class="lbl">${PARTS[c.part].t}</div>`:"")+`<a href="#${c.id}"><span class="n">${ic(CHIC[c.id])}</span><span>${esc(c.t)}</span><span class="c" data-c="${c.id}"></span></a>`).join("")+
     `<div class="lbl">Áp dụng</div><a href="#lo-trinh"><span>Lộ trình 4 tuần</span></a>`;
-  document.getElementById("pick").innerHTML=`<option value="tong-quan">Sơ đồ tổng quan</option>`+CH.map(c=>`<option value="${c.id}">${c.part===2?"P2 · ":""}Chương ${chNo(c)}. ${esc(c.t)}</option>`).join("")+`<option value="lo-trinh">Lộ trình 4 tuần</option>`;
+  document.getElementById("pick").innerHTML=`<option value="bat-dau">Bắt đầu từ đây</option><option value="tong-quan">Sơ đồ tổng quan</option>`+CH.map(c=>`<option value="${c.id}">${c.part===2?"P2 · ":""}Chương ${chNo(c)}. ${esc(c.t)}</option>`).join("")+`<option value="lo-trinh">Lộ trình 4 tuần</option>`;
   progress();
 }
 function progress(){
@@ -713,6 +1013,26 @@ function progress(){
   CH.forEach(c=>{const d=c.ls.filter(l=>done[l.n]).length;const el=document.querySelector(`[data-c="${c.id}"]`);if(el)el.textContent=`${d}/${c.ls.length}`});
 }
 render();
+
+/* ===== V2 init ===== */
+document.querySelectorAll("[data-jess]").forEach(e=>{e.innerHTML=jess(e.dataset.jess);e.classList.add("jess-host")});
+const DAYS=[["Ngày 1","sparkle","Cài đặt và cá nhân hóa","Thực hành 1: thiết lập Personalization"],["Ngày 2","chat","Hiểu cách AI nhớ","Phân biệt Token, Context Window và Thread Context"],["Ngày 3","folder","Tạo folder dự án","Cách tổ chức folder trong một Project"],["Ngày 4","clip","Viết prompt 6 phần","Thiết kế cấu trúc Prompt hiệu quả"],["Ngày 5","bot","Tạo AGENTS.md","Thực hành xây dựng Project"]];
+document.getElementById("days").innerHTML=DAYS.map(d=>{const l=Object.values(LBYN).find(x=>x.t===d[3]);return `<a class="day" href="#bai-${l.n}" data-open="bai-${l.n}">${ic(d[1])}<span class="d">${d[0]}</span><b>${esc(d[2])}</b><span>Bài ${l.n}</span></a>`}).join("");
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-open]");if(a){const d=document.getElementById(a.dataset.open);if(d){d.open=true;fillMocks(d);const sb=d.querySelector('[data-t="s"]');if(sb)sb.click()}}
+  const b=e.target.closest(".tabs button");if(b){const body=b.closest(".body");body.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));body.querySelectorAll(".panel").forEach(pn=>pn.hidden=pn.dataset.p!==b.dataset.t);if(b.dataset.t==="s")fillMocks(b.closest("details"))}
+});
+document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details.lesson[data-v2]")&&e.target.open)fillMocks(e.target)},true);
+document.addEventListener("change",e=>{const t=e.target;if(!t.matches("input[data-n]")||!t.checked)return;
+  const l=LBYN[t.dataset.n];confetti();const ch=CH.find(c=>c.ls.includes(l));
+  if(ch&&ch.ls.every(x=>done[x.n])){toast("Hoàn thành chương “"+ch.t+"”! Bạn nhận huy hiệu chương 🏅","celebrate");markBadges()}else toast("Giỏi quá! Xong bài “"+l.t+"”","celebrate")});
+function markBadges(){CH.forEach(c=>{const h=document.querySelector("#"+c.id+" > h2");if(!h)return;const has=h.querySelector(".chapter-badge");const full=c.ls.every(x=>done[x.n]);if(full&&!has)h.insertAdjacentHTML("beforeend",`<span class="chapter-badge">${ic("star")}Hoàn thành</span>`);if(!full&&has)has.remove()})}
+markBadges();
+document.addEventListener("change",e=>{if(e.target.matches("input[data-n]")&&!e.target.checked)markBadges()});
+(function(){const els=document.querySelectorAll("section.chapter,section.ov,.part");els.forEach(x=>x.classList.add("reveal"));
+  if(!("IntersectionObserver" in window)){els.forEach(x=>x.classList.add("in"));document.getElementById("bat-dau").classList.add("in");return}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".reveal").forEach(x=>io.observe(x))})();
 document.querySelectorAll("[data-ic]").forEach(e=>e.insertAdjacentHTML("afterbegin",ic(e.dataset.ic)));
 document.addEventListener("change",e=>{
   const t=e.target;
