@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wiki: Hướng dẫn dùng Claude cho team Sales · Học Viện AI</title>
+<meta name="description" content="Wiki hướng dẫn team Sales Sticker Factory dùng Claude: so sánh với ChatGPT, chuyển bộ nhớ, bài thực hành.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7fa;--surface:#fff;--ink:#35192a;--muted:#6f4a5c;--line:#f3d3e0;--accent:#c2285f;--accent-soft:#ffe6ef;--claude:#b8501f;--claude-soft:#fdebdf;--warn:#8a5300;--warn-soft:#fff3d9;--code:#fff2f6;--shadow:0 1px 0 #f0c8d8,0 8px 24px -12px rgba(160,40,90,.25);--r:18px;--f-d:"Baloo 2","Nunito",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;--f-m:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f-b)}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,247,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.15}
+.brand b{font:800 20px var(--f-d)}.brand small{color:var(--muted);font-size:12.5px}
+.back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.menu{display:none;min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800;color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;display:grid;grid-template-columns:270px 1fr;gap:28px;padding:20px 16px 60px}
+.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;display:flex;flex-direction:column;gap:2px;padding-right:6px}
+.side a{display:block;text-decoration:none;color:var(--muted);padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.35}
+.side a.l2{color:var(--ink);font-weight:800;margin-top:8px}.side a.l3{padding-left:22px}
+.side a:hover,.side a.on{background:var(--accent-soft);color:var(--accent)}
+main{min-width:0}
+.hero{background:linear-gradient(135deg,#fff,#ffe6ef);border:1px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero .tag{display:inline-block;background:var(--claude-soft);color:var(--claude);font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px}
+.hero h1{font:800 clamp(26px,4vw,36px)/1.15 var(--f-d);margin:10px 0 6px}
+.hero p{margin:0;color:var(--muted)}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 26px 26px;box-shadow:var(--shadow)}
+.doc h2{font:800 26px/1.2 var(--f-d);margin:34px 0 10px;padding-top:18px;border-top:2px dashed var(--line);color:var(--accent)}
+.doc h2:first-child{border-top:0;margin-top:14px}
+.doc h3{font:800 20px/1.25 var(--f-d);margin:26px 0 8px}
+.doc h4{font-size:15px;text-transform:uppercase;letter-spacing:.03em;color:var(--claude);margin:20px 0 6px}
+.doc p,.doc li{max-width:75ch}
+.doc blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft)}tr:last-child td{border-bottom:0}
+code{font-family:var(--f-m);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:6px}
+.pre{position:relative;margin:12px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px;padding-top:40px;overflow-x:auto;white-space:pre-wrap;font-size:14px;line-height:1.6}
+pre code{background:none;padding:0}
+.cp{position:absolute;top:8px;right:8px;min-height:32px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;font:700 13px var(--f-b);color:var(--accent);cursor:pointer}
+mark.need{background:var(--warn-soft);color:var(--warn);font-weight:800;border-radius:6px;padding:0 4px}
+footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.menu{display:inline-block}
+.side{display:none;position:fixed;inset:64px 0 0 0;max-height:none;background:var(--bg);z-index:30;padding:14px 16px}
+.side.open{display:flex}.doc{padding:4px 16px 20px}.back span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<button class="menu" id="mb" aria-controls="side" aria-expanded="false">☰ Mục lục</button>
+<a class="brand" href="index.html"><b>Học Viện AI</b><small>Wiki Claude · team Sales</small></a>
+<a class="back" href="index.html">← <span>Về Học Viện</span></a>
+</div></header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Mục lục"><a class="l2" href="#gioi-thieu">Giới thiệu</a><a class="l3" href="#5-ieu-ai-khong-uoc-lam-quy-inh-cong-ty">5 điều AI không được làm (quy định công ty)</a><a class="l2" href="#claude-va-chatgpt-khac-nhau-the-nao">Claude và ChatGPT: khác nhau thế nào</a><a class="l3" href="#viec-nao-dung-cong-cu-nao">Việc nào dùng công cụ nào</a><a class="l3" href="#cung-mot-viec-ten-menu-o-hai-ben">Cùng một việc, tên menu ở hai bên</a><a class="l3" href="#loi-hay-gap">Lỗi hay gặp</a><a class="l2" href="#chuyen-bo-nho-va-thong-tin-tu-chatgpt-sang-claude">Chuyển bộ nhớ và thông tin từ ChatGPT sang Claude</a><a class="l3" href="#chuyen-uoc-nhung-gi">Chuyển được những gì</a><a class="l3" href="#truoc-khi-lam-loc-thong-tin">Trước khi làm: lọc thông tin</a><a class="l3" href="#buoc-1-nhap-bo-nho-tu-chatgpt">Bước 1. Nhập bộ nhớ từ ChatGPT</a><a class="l3" href="#buoc-2-chuyen-custom-instructions">Bước 2. Chuyển Custom instructions</a><a class="l3" href="#buoc-3-chuyen-project">Bước 3. Chuyển Project</a><a class="l3" href="#buoc-4-chuyen-cac-cuoc-chat-quan-trong">Bước 4. Chuyển các cuộc chat quan trọng</a><a class="l3" href="#ket-qua-ung-trong-the-nao">Kết quả đúng trông thế nào</a><a class="l2" href="#phan-1-nen-tang-tren-claude">Phần 1 · Nền tảng trên Claude</a><a class="l3" href="#11-tao-tai-khoan-va-lam-quen-giao-dien">1.1 Tạo tài khoản và làm quen giao diện</a><a class="l3" href="#12-settings-e-claude-hieu-minh">1.2 Settings để Claude hiểu mình</a><a class="l3" href="#13-cach-giao-viec-cho-claude-cau-lenh-6-phan">1.3 Cách giao việc cho Claude: câu lệnh 6 phần</a><a class="l3" href="#14-gui-file-cho-claude-excel-pdf-hinh-anh">1.4 Gửi file cho Claude: Excel, PDF, hình ảnh</a><a class="l3" href="#15-projects-cho-lam-viec-rieng-cho-viec-lap-lai">1.5 Projects: chỗ làm việc riêng cho việc lặp lại</a><a class="l3" href="#16-kiem-tra-ket-qua-5-loi-hay-gap">1.6 Kiểm tra kết quả: 5 lỗi hay gặp</a><a class="l2" href="#phan-2-thuc-hanh-sales-tren-claude">Phần 2 · Thực hành Sales trên Claude</a><a class="l3" href="#21-tu-van-va-tra-loi-khach-tren-zalo-email">2.1 Tư vấn và trả lời khách trên Zalo, email</a><a class="l3" href="#22-follow-up-va-bao-cao-cham-soc-khach">2.2 Follow-up và báo cáo chăm sóc khách</a><a class="l3" href="#23-sales-admin-tong-hop-excel-lead-cong-no">2.3 Sales Admin: tổng hợp Excel, lead, công nợ</a><a class="l2" href="#phan-3-nang-cao-tren-claude">Phần 3 · Nâng cao trên Claude</a><a class="l3" href="#31-skills-ong-goi-quy-trinh-lap-lai">3.1 Skills: đóng gói quy trình lặp lại</a><a class="l3" href="#32-ket-noi-gmail-drive-lich">3.2 Kết nối Gmail, Drive, lịch</a><a class="l3" href="#33-tac-vu-tu-chay-theo-lich">3.3 Tác vụ tự chạy theo lịch</a><a class="l2" href="#quy-tac-bao-mat">Quy tắc bảo mật</a><a class="l2" href="#tu-ien-thuat-ngu">Từ điển thuật ngữ</a></nav>
+<main>
+<div class="hero"><span class="tag">Wiki · Claude</span><h1>Wiki: Hướng dẫn dùng Claude cho team Sales</h1><p>Dành cho Sales và Sales Admin. Tên menu, nút ghi theo giao diện tiếng Anh của app Claude (12/2026).</p></div>
+<article class="doc"><h2 id="gioi-thieu">Giới thiệu</h2>
+<p>Wiki này hướng dẫn team <strong>Sales và Sales Admin</strong> dùng <strong>Claude</strong> (tài khoản công ty, tổ chức Stickerfactory) vào việc thật hằng ngày: trả lời khách, follow-up, báo cáo, tổng hợp Excel. Công cụ chính của team Sales là Claude; ChatGPT chỉ dùng khi cần tạo hình.</p>
+<p><strong>Đọc theo thứ tự:</strong></p>
+<ol>
+<li>Claude và ChatGPT khác nhau thế nào (đọc 1 lần).</li>
+<li>Chuyển bộ nhớ từ ChatGPT sang Claude (ai đã dùng ChatGPT lâu thì làm 1 lần).</li>
+<li>Phần 1 · Nền tảng: 6 bài, khoảng 1 buổi.</li>
+<li>Phần 2 · Thực hành Sales: làm với việc thật trong tuần.</li>
+<li>Phần 3 · Nâng cao: khi đã quen tay.</li>
+</ol>
+<p><strong>Mỗi bài gồm:</strong> Việc này giúp gì → Cần chuẩn bị → Làm từng bước → Câu lệnh mẫu → Kết quả đúng trông thế nào → Lỗi hay gặp → Bài tập. Chỗ ghi <strong><mark class="need">[CẦN XÁC NHẬN]</mark></strong> là thông tin phải hỏi người phụ trách trước khi dùng.</p>
+<h3 id="5-ieu-ai-khong-uoc-lam-quy-inh-cong-ty">5 điều AI không được làm (quy định công ty)</h3>
+<p>Hãy coi Claude như một <strong>trợ lý mới vào làm</strong>: đọc nhanh, viết nhanh, nhưng chưa biết gì về công ty và đôi khi tự tin nói sai.</p>
+<ol>
+<li><strong>Không tự đưa giá, MOQ, thời gian sản xuất, phí ship.</strong> Giá chỉ lấy từ bảng giá đã duyệt hoặc AppSheet.</li>
+<li><strong>Không tự gửi cho khách.</strong> Claude soạn nháp, bạn đọc lại và bạn gửi.</li>
+<li><strong>Không đưa thông tin nhạy cảm vào:</strong> mật khẩu, số tài khoản, CCCD, hợp đồng có điều khoản bảo mật.</li>
+<li><strong>Không sửa artwork của khách</strong> khi chưa được yêu cầu. Logo, màu, chữ, tỉ lệ giữ nguyên.</li>
+<li><strong>Không hứa thay công ty:</strong> giảm giá, ưu đãi, chứng nhận, tiến độ giao.</li>
+</ol>
+<p>Khi thiếu thông tin, dặn Claude ghi <strong><mark class="need">[CẦN XÁC NHẬN]</mark></strong> vào đúng chỗ thay vì tự điền:</p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Chào anh, em gửi anh thông tin sticker sheet A5, 500 tấm.
+Thời gian sản xuất: <mark class="need">[CẦN XÁC NHẬN]</mark>
+</code></pre></div>
+<h2 id="claude-va-chatgpt-khac-nhau-the-nao">Claude và ChatGPT: khác nhau thế nào</h2>
+<p>Cả hai làm được phần lớn việc văn phòng. Quy tắc công ty: <strong>mỗi phòng có 1 công cụ chính</strong>. Team Sales và Sales Admin dùng <strong>Claude</strong>, vì việc chính là viết, đọc và phân tích.</p>
+<h3 id="viec-nao-dung-cong-cu-nao">Việc nào dùng công cụ nào</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Nên dùng</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soạn tin trả lời khách, email, proposal</td>
+<td>Claude</td>
+<td>Văn tiếng Việt tự nhiên, giữ giọng theo mẫu tốt</td>
+</tr>
+<tr>
+<td>Đọc brief, hợp đồng, PDF dài</td>
+<td>Claude</td>
+<td>Đọc tài liệu dài và tóm tắt chắc tay</td>
+</tr>
+<tr>
+<td>Tổng hợp Excel, lead, công nợ, báo cáo</td>
+<td>Claude</td>
+<td>Công cụ chính của Sales</td>
+</tr>
+<tr>
+<td>Tạo hình minh họa, ý tưởng hình ảnh</td>
+<td>ChatGPT</td>
+<td>Tạo được ảnh ngay trong chat; Claude không tạo ảnh</td>
+</tr>
+<tr>
+<td>Trợ lý chạy nền, tự nhắc việc</td>
+<td>ChatGPT (Dot tên Sun)</td>
+<td>Tính năng riêng của ChatGPT</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cung-mot-viec-ten-menu-o-hai-ben">Cùng một việc, tên menu ở hai bên</h3>
+<p>Tên ghi theo giao diện tiếng Anh (English) trên tài khoản công ty (12/2026).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Việc cần làm</th>
+<th>Trên Claude (tổ chức Stickerfactory)</th>
+<th>Trên ChatGPT Business</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chỗ làm việc riêng cho việc lặp lại</td>
+<td><strong>Projects</strong></td>
+<td><strong>Projects</strong></td>
+</tr>
+<tr>
+<td>Đóng gói quy trình thành trợ lý dùng lại</td>
+<td><strong>Plugins → tab Skills → Add</strong>; gõ “/” để gọi</td>
+<td><strong>Plugins → thẻ Skills → Add</strong>; gõ “@” để gọi</td>
+</tr>
+<tr>
+<td>Kết nối Gmail, Drive, lịch</td>
+<td><strong>Plugins → thẻ Connectors</strong></td>
+<td><strong>Plugins → tab Plugins</strong></td>
+</tr>
+<tr>
+<td>Chạy việc theo giờ cố định</td>
+<td><strong>Scheduled tasks</strong></td>
+<td><strong>More → Scheduled</strong></td>
+</tr>
+<tr>
+<td>Cài đặt để AI hiểu mình</td>
+<td><strong>Settings</strong> (bấm tên ở góc dưới trái)</td>
+<td><strong>Settings → Personalization</strong></td>
+</tr>
+<tr>
+<td>Tạo hình</td>
+<td>Hạn chế</td>
+<td><strong>More → Images</strong></td>
+</tr>
+<tr>
+<td>Ghi chú cuộc họp</td>
+<td><strong>Meetings</strong> (Beta)</td>
+<td>Chưa thấy trên menu</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="loi-hay-gap">Lỗi hay gặp</h3>
+<ul>
+<li><strong>Hỏi cùng một việc ở cả hai rồi bối rối vì mỗi bên trả lời một kiểu:</strong> chọn Claude và ở lại.</li>
+<li><strong>Để tài liệu của team ở hai nơi:</strong> bảng giá, mẫu tin nhắn chỉ để trong Project trên Claude.</li>
+</ul>
+<h2 id="chuyen-bo-nho-va-thong-tin-tu-chatgpt-sang-claude">Chuyển bộ nhớ và thông tin từ ChatGPT sang Claude</h2>
+<p>Dành cho ai đã dùng ChatGPT một thời gian và không muốn dặn lại từ đầu. Làm 1 lần, khoảng 15–30 phút.</p>
+<h3 id="chuyen-uoc-nhung-gi">Chuyển được những gì</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Thứ cần chuyển</th>
+<th>Cách chuyển</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bộ nhớ (những gì ChatGPT đã biết về bạn)</td>
+<td>Công cụ nhập bộ nhớ có sẵn trong Claude (Bước 1)</td>
+</tr>
+<tr>
+<td>Custom instructions (cách bạn muốn AI trả lời)</td>
+<td>Chép tay sang Settings của Claude (Bước 2)</td>
+</tr>
+<tr>
+<td>Project: hướng dẫn và file</td>
+<td>Tạo lại Project trên Claude (Bước 3)</td>
+</tr>
+<tr>
+<td>Các cuộc chat quan trọng</td>
+<td>Không chuyển tự động; nhờ ChatGPT tóm tắt rồi đưa sang (Bước 4)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="truoc-khi-lam-loc-thong-tin">Trước khi làm: lọc thông tin</h3>
+<p>Không mang sang Claude: số điện thoại, địa chỉ khách, giá riêng từng khách, số tài khoản, mật khẩu, chuyện cá nhân không liên quan công việc. Đọc kỹ bản xuất và xóa các dòng này trước khi dán.</p>
+<h3 id="buoc-1-nhap-bo-nho-tu-chatgpt">Bước 1. Nhập bộ nhớ từ ChatGPT</h3>
+<p>Claude có sẵn công cụ nhập bộ nhớ từ AI khác, dùng được trên gói Team và Enterprise, trên web và ứng dụng Claude trên máy tính.</p>
+<ol>
+<li>Trên ChatGPT: vào <strong>Settings → Personalization</strong>, kiểm tra <strong>Memory</strong> đang bật (nếu tắt thì ChatGPT không có bộ nhớ để xuất).</li>
+<li>Trên Claude: bấm tên ở góc dưới trái → <strong>Settings</strong> → Your Claude (bản cũ: Memory) → bấm <strong>Import</strong>.</li>
+<li>Claude hiện sẵn một câu lệnh và ô để dán kết quả. Bấm nút chép câu lệnh đó.</li>
+<li>Sang ChatGPT, mở chat mới, dán câu lệnh và gửi. ChatGPT trả về một khung chứa danh sách những gì nó đã ghi nhớ về bạn.</li>
+<li>Đọc và xóa các dòng nhạy cảm (xem mục lọc thông tin ở trên).</li>
+<li>Chép phần còn lại, quay về Claude, dán vào ô và bấm <strong>Add to memory</strong> (thêm vào bộ nhớ).</li>
+<li>Kiểm tra: Claude cập nhật bộ nhớ sau ít phút. Mở chat mới và hỏi: “Bạn biết gì về tôi và công việc của tôi?”</li>
+</ol>
+<p><strong>Lưu ý:</strong> Claude có thể bỏ qua chi tiết cá nhân không liên quan công việc. Nếu không thấy nút nhập, có thể tổ chức đang tắt tính năng bộ nhớ: hỏi người quản trị tài khoản. Bạn luôn xem và sửa được bộ nhớ của Claude trong Settings.</p>
+<h3 id="buoc-2-chuyen-custom-instructions">Bước 2. Chuyển Custom instructions</h3>
+<ol>
+<li>Trên ChatGPT: <strong>Settings → Personalization</strong> → bấm chữ <strong>Custom instructions</strong> → chép toàn bộ nội dung.</li>
+<li>Trên Claude: dán vào phần hướng dẫn cá nhân trong Settings (xem bài <strong>1.2 Settings để Claude hiểu mình</strong>). Tiện thể sửa lại theo mẫu của team Sales trong bài đó.</li>
+</ol>
+<h3 id="buoc-3-chuyen-project">Bước 3. Chuyển Project</h3>
+<p>Với mỗi Project đang dùng trên ChatGPT (ví dụ “Sticker Factory”, “MOCKUP KỸ THUẬT”):</p>
+<ol>
+<li>Mở Project trên ChatGPT, chép phần hướng dẫn của project.</li>
+<li>Tải về các file trong project (hoặc lấy bản gốc trên Drive — nên dùng bản mới nhất, đúng tên quy định).</li>
+<li>Trong một chat của project đó, gửi câu lệnh tóm tắt bên dưới.</li>
+<li>Trên Claude: thanh bên trái → <strong>Projects</strong> → tạo project mới cùng tên → dán hướng dẫn → tải file lên → lưu bản tóm tắt thành file “Boi-canh-tu-ChatGPT” và tải lên cùng.</li>
+</ol>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Tóm tắt project này để tôi chuyển sang công cụ khác. Gồm: mục đích project, các quy tắc và hướng dẫn đang áp dụng, giọng văn, mẫu đầu ra hay dùng, các quyết định đã chốt, việc còn đang dở.
+Không đưa số điện thoại, địa chỉ, giá riêng của khách, thông tin cá nhân.
+Trình bày dạng gạch đầu dòng ngắn. Chỗ nào không chắc thì ghi <mark class="need">[CẦN XÁC NHẬN]</mark>.
+</code></pre></div>
+<h3 id="buoc-4-chuyen-cac-cuoc-chat-quan-trong">Bước 4. Chuyển các cuộc chat quan trọng</h3>
+<p>Lịch sử chat không tự chuyển sang Claude. Chỉ chuyển những chat còn dùng (ví dụ một mẫu proposal đã chốt, quy trình trả lời một nhóm khách):</p>
+<ol>
+<li>Mở chat đó trên ChatGPT, nhờ: “Tóm tắt cuộc trò chuyện này: vấn đề, kết luận, bản cuối cùng đã chốt. Không đưa thông tin cá nhân khách.”</li>
+<li>Dán bản tóm tắt vào Project tương ứng trên Claude (dạng file), hoặc dán vào đầu một chat mới khi cần làm tiếp.</li>
+</ol>
+<h3 id="ket-qua-ung-trong-the-nao">Kết quả đúng trông thế nào</h3>
+<p>Mở chat mới trên Claude, hỏi “Tôi làm gì ở Sticker Factory và thích bạn trả lời thế nào?”. Claude trả lời đúng vai trò, cách xưng hô và các quy tắc chính mà không cần bạn dặn lại.</p>
+<h2 id="phan-1-nen-tang-tren-claude">Phần 1 · Nền tảng trên Claude</h2>
+<p>Ai trong team Sales cũng học 6 bài này trước, khoảng 1 buổi. Mọi thao tác ghi theo Claude trên tài khoản công ty.</p>
+<h3 id="11-tao-tai-khoan-va-lam-quen-giao-dien">1.1 Tạo tài khoản và làm quen giao diện</h3>
+<p>Dùng email công ty (@stickerfactory.vn), cài thêm app Claude trên máy tính. Thanh bên trái để mở chat và Projects, ô chat ở giữa để giao việc.</p>
+<h4 id="viec-nay-giup-gi">Việc này giúp gì</h4>
+<p>Có tài khoản đúng gói công ty trả tiền và biết các nút cơ bản trước khi học những bài sau.</p>
+<h4 id="can-chuan-bi">Cần chuẩn bị</h4>
+<ul>
+<li>Email công ty.</li>
+<li>Tài khoản Claude công ty do người quản lý tài khoản cấp (hỏi chị Như nếu chưa có).</li>
+</ul>
+<h4 id="lam-tung-buoc">Làm từng bước</h4>
+<ol>
+<li>Vào <strong>claude.ai</strong>, đăng nhập bằng email công ty.</li>
+<li>Tải app Claude cho máy tính (claude.ai/download) và đăng nhập cùng tài khoản. App giúp kéo thả file nhanh hơn.</li>
+<li>Nhìn góc dưới bên trái: dưới tên của bạn có chữ <strong>Stickerfactory</strong> là đang dùng tài khoản công ty.</li>
+<li>Bấm <strong>New chat</strong>, gõ thử: “Tóm tắt giúp tôi: Sticker Factory làm những sản phẩm gì?” để xem cách AI trả lời khi chưa được cung cấp thông tin.</li>
+</ol>
+<h4 id="cac-nut-can-biet">Các nút cần biết</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Nút</th>
+<th>Dùng để</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New chat</td>
+<td>Mở cuộc trò chuyện mới cho việc mới</td>
+</tr>
+<tr>
+<td>Dấu + cạnh ô chat</td>
+<td>Đính kèm file, hình; bật tìm kiếm web</td>
+</tr>
+<tr>
+<td>Projects</td>
+<td>Chỗ làm việc riêng có sẵn tài liệu (bài 1.5)</td>
+</tr>
+<tr>
+<td>Scheduled tasks</td>
+<td>Việc AI tự chạy theo giờ (bài 3.3)</td>
+</tr>
+<tr>
+<td>Plugins</td>
+<td>Kết nối Gmail, Drive và quản lý Skills (bài 3.1, 3.2)</td>
+</tr>
+<tr>
+<td>Chọn model</td>
+<td>Mặc định là đủ; chỉ đổi khi bài học hướng dẫn</td>
+</tr>
+<tr>
+<td>Settings (bấm tên ở góc dưới trái)</td>
+<td>Settings: cá nhân và bộ nhớ (bài 1.2)</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="ket-qua-ung-trong-the-nao_1">Kết quả đúng trông thế nào</h4>
+<p>AI trả lời chung chung hoặc nói chưa có thông tin về Sticker Factory. Đó là bình thường: AI chỉ biết công ty khi bạn cung cấp tài liệu (bài 1.2, 1.5).</p>
+<h4 id="loi-hay-gap_1">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Đăng nhập bằng email cá nhân:</strong> bị giới hạn lượt dùng của gói miễn phí. Đăng xuất và đăng nhập lại bằng email công ty.</li>
+<li><strong>Dùng một chat cho mọi việc cả tuần:</strong> AI bắt đầu lẫn thông tin giữa các khách. Mỗi việc một chat.</li>
+</ul>
+<h4 id="bai-tap">Bài tập</h4>
+<p>Đăng nhập Claude trên cả máy tính và điện thoại, mở 1 chat mới và đính kèm thử 1 file bất kỳ.</p>
+<h3 id="12-settings-e-claude-hieu-minh">1.2 Settings để Claude hiểu mình</h3>
+<p>Ghi một lần vào phần cài đặt cá nhân: bạn là ai, làm việc gì, muốn Claude trả lời ra sao, điều gì cấm. Từ đó mọi chat mới đều tự áp dụng, không phải dặn lại.</p>
+<h4 id="viec-nay-giup-gi_1">Việc này giúp gì</h4>
+<p>Câu lệnh hằng ngày ngắn đi nhiều, vì các quy tắc chung (không tự đưa giá, trả lời tiếng Việt ngắn gọn…) đã nằm sẵn.</p>
+<h4 id="can-chuan-bi_1">Cần chuẩn bị</h4>
+<p>Viết ra giấy 5–8 câu bạn hay phải dặn AI đi dặn lại. Ai đã có Custom instructions trên ChatGPT thì chép sang (xem mục Chuyển bộ nhớ, Bước 2).</p>
+<h4 id="lam-tung-buoc_1">Làm từng bước</h4>
+<ol>
+<li>Bấm tên của bạn ở góc dưới trái → <strong>Settings</strong>.</li>
+<li>Tìm ô Instructions for Claude (có bản ghi là Preferences).</li>
+<li>Dán nội dung mẫu bên dưới, sửa cho đúng với bạn, bấm lưu.</li>
+<li>Kiểm tra: mở chat mới, gõ “Bạn đang áp dụng những nguyên tắc nào khi làm việc với tôi?”</li>
+</ol>
+<h4 id="noi-dung-mau">Nội dung mẫu</h4>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Tôi là [chức vụ] tại Sticker Factory, xưởng in sticker, tem nhãn, quà tặng thương hiệu ở TP.HCM. Khách chủ yếu là doanh nghiệp.
+Trả lời bằng tiếng Việt, ngắn, rõ, dùng được ngay.
+Nội dung gửi khách: thân thiện, lịch sự, tự nhiên, không quảng cáo quá mức.
+Không tự đưa giá, MOQ, thời gian sản xuất, phí ship. Thiếu thông tin thì ghi <mark class="need">[CẦN XÁC NHẬN]</mark>.
+Giữ nguyên tên sản phẩm, số liệu, kích thước tôi đưa.
+Chưa rõ yêu cầu thì hỏi lại trước khi làm việc dài.
+</code></pre></div>
+<h4 id="ket-qua-ung-trong-the-nao_2">Kết quả đúng trông thế nào</h4>
+<p>Claude liệt kê lại đúng các quy tắc bạn đã dán. Khi bạn nhờ soạn tin báo giá, Claude tự để <mark class="need">[CẦN XÁC NHẬN]</mark> ở chỗ giá mà không cần nhắc.</p>
+<h4 id="loi-hay-gap_2">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Ghi yêu cầu của một việc cụ thể vào đây</strong> (“viết bài về sticker ly”): phần này chỉ chứa quy tắc dùng lâu dài.</li>
+<li><strong>Viết quá dài, quá chung</strong> (“viết hay, chuyên nghiệp”): đổi thành tiêu chuẩn nhìn thấy được, ví dụ “tin Zalo dưới 60 chữ”.</li>
+<li><strong>Quy tắc của cả team để ở cài đặt cá nhân:</strong> để trong Project của team (bài 1.5) để ai cũng dùng chung.</li>
+</ul>
+<h4 id="bai-tap_1">Bài tập</h4>
+<p>Dán nội dung mẫu vào Claude, sửa cho đúng vai trò của bạn, và chạy câu kiểm tra.</p>
+<h3 id="13-cach-giao-viec-cho-claude-cau-lenh-6-phan">1.3 Cách giao việc cho Claude: câu lệnh 6 phần</h3>
+<p>Giao việc cho AI giống giao việc cho nhân viên mới: nói rõ 6 điều thì làm đúng ngay lần đầu, nói một câu ngắn thì kết quả chung chung. “Câu lệnh” (prompt) là đoạn chữ bạn gõ vào ô chat.</p>
+<h4 id="viec-nay-giup-gi_2">Việc này giúp gì</h4>
+<p>Đây là kỹ năng dùng trong mọi bài sau. Làm quen khung 6 phần giúp giảm số lần phải sửa đi sửa lại.</p>
+<h4 id="6-phan-cua-mot-cau-lenh-tot">6 phần của một câu lệnh tốt</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Trả lời câu hỏi</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Vai trò</td>
+<td>AI nhìn việc bằng góc chuyên môn nào?</td>
+<td>“Bạn là nhân viên Sales B2B của xưởng in sticker”</td>
+</tr>
+<tr>
+<td>2. Bối cảnh</td>
+<td>Vì sao làm, cho ai, dùng ở đâu?</td>
+<td>“Khách là quán cà phê, hỏi lần đầu qua Zalo”</td>
+</tr>
+<tr>
+<td>3. Nhiệm vụ</td>
+<td>Cụ thể làm gì, theo thứ tự nào?</td>
+<td>“Soạn tin hỏi lại những thông tin còn thiếu”</td>
+</tr>
+<tr>
+<td>4. Nguồn dữ liệu</td>
+<td>Được dùng file nào, không được dùng gì?</td>
+<td>“Chỉ dựa vào tin nhắn khách bên dưới”</td>
+</tr>
+<tr>
+<td>5. Định dạng đầu ra</td>
+<td>Kết quả trông ra sao?</td>
+<td>“1 tin Zalo dưới 80 chữ, không emoji”</td>
+</tr>
+<tr>
+<td>6. Tiêu chí chất lượng</td>
+<td>Thế nào là đạt?</td>
+<td>“Hỏi đủ kích thước, số lượng, chất liệu, hạn giao”</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="lam-tung-buoc_2">Làm từng bước</h4>
+<ol>
+<li>Chép câu lệnh mẫu bên dưới vào ô chat của Claude.</li>
+<li>Thay các chỗ trong [ ] bằng thông tin thật.</li>
+<li>Với việc lớn (báo cáo, proposal), thêm câu: “Trước tiên hãy lập kế hoạch và chờ tôi duyệt.” Đọc kế hoạch, sửa nếu cần, rồi mới cho Claude làm tiếp.</li>
+<li>Kết quả chưa đúng: nói rõ sai ở đâu (“ngắn lại còn 50 chữ”, “bỏ câu chào”) thay vì viết lại cả câu lệnh.</li>
+</ol>
+<h4 id="cau-lenh-mau">Câu lệnh mẫu</h4>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Vai trò: Bạn là nhân viên Sales B2B của Sticker Factory (in sticker, tem nhãn, quà tặng thương hiệu).
+Bối cảnh: Khách [loại khách] nhắn Zalo lần đầu, nội dung bên dưới.
+Nhiệm vụ: Soạn tin trả lời, hỏi lại thông tin còn thiếu để báo giá.
+Nguồn: Chỉ dựa vào tin nhắn của khách. Không tự đưa giá, MOQ, thời gian sản xuất.
+Định dạng: 1 tin Zalo, dưới 80 chữ, thân thiện, lịch sự.
+Tiêu chí: Hỏi đủ kích thước, số lượng, chất liệu, hạn giao, có cần hóa đơn VAT không.
+
+Tin nhắn khách: [dán tin nhắn]
+</code></pre></div>
+<h4 id="ket-qua-ung-trong-the-nao_3">Kết quả đúng trông thế nào</h4>
+<p>Với tin khách “Ben mình in sticker dán ly không”, Claude trả về 1 tin ngắn, chào khách, xác nhận có làm, và hỏi đúng 5 thông tin. Không có con số giá nào.</p>
+<h4 id="loi-hay-gap_3">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Chỉ gõ “viết tin trả lời khách”:</strong> Claude viết dài, sáo rỗng, có khi tự bịa giá. Thêm phần 4, 5, 6.</li>
+<li><strong>Viết lại câu lệnh từ đầu mỗi lần:</strong> lưu câu lệnh hay dùng vào Project (bài 1.5) hoặc Skill (bài 3.1).</li>
+</ul>
+<h4 id="bai-tap_2">Bài tập</h4>
+<p>Viết lại 2 câu lệnh bạn hay dùng theo đủ 6 phần. So kết quả trước và sau.</p>
+<h3 id="14-gui-file-cho-claude-excel-pdf-hinh-anh">1.4 Gửi file cho Claude: Excel, PDF, hình ảnh</h3>
+<p>Kéo thả file vào ô chat (hoặc bấm dấu +) rồi nói rõ cần làm gì với file đó. Claude đọc được Excel, CSV, PDF, Word, hình chụp màn hình và ảnh sản phẩm.</p>
+<h4 id="viec-nay-giup-gi_3">Việc này giúp gì</h4>
+<p>Không phải gõ lại nội dung: gửi brief khách, bảng đơn hàng, ảnh chụp tin Zalo để Claude đọc và xử lý.</p>
+<h4 id="can-chuan-bi_2">Cần chuẩn bị</h4>
+<ul>
+<li>File có tên rõ ràng (ví dụ <code>Brief_KhachA_2026-12.pdf</code>), không chứa mật khẩu hay số tài khoản.</li>
+<li>Excel: dòng đầu là tên cột, mỗi dòng một mục, không gộp ô.</li>
+</ul>
+<h4 id="lam-tung-buoc_3">Làm từng bước</h4>
+<ol>
+<li>Mở chat mới (hoặc chat trong Project của team).</li>
+<li>Kéo file vào ô chat. Đợi file tải xong (hiện tên file dưới ô chat).</li>
+<li>Gõ yêu cầu theo khung 6 phần (bài 1.3), nói rõ cần lấy gì từ file.</li>
+<li>Với Excel: xin Claude trả về <strong>file Excel mới</strong>, không sửa file gốc. Tải về và mở ra kiểm tra.</li>
+<li>Đối chiếu ít nhất 2–3 con số với file gốc trước khi dùng.</li>
+</ol>
+<h4 id="cau-lenh-mau_1">Câu lệnh mẫu</h4>
+<p><strong>Đọc brief khách (PDF, slide):</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Đọc file brief đính kèm. Lập bảng: Sản phẩm | Kích thước | Số lượng | Chất liệu | Gia công | Hạn giao | Ghi chú.
+Thông tin nào file không có, ghi <mark class="need">[CẦN HỎI KHÁCH]</mark>. Cuối bảng liệt kê câu hỏi cần gửi lại khách.
+</code></pre></div>
+<p><strong>Ảnh chụp tin nhắn Zalo:</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Đây là ảnh chụp đoạn chat với khách. Tóm tắt: khách cần gì, đã chốt gì, còn đang chờ ai trả lời điều gì.
+</code></pre></div>
+<h4 id="ket-qua-ung-trong-the-nao_4">Kết quả đúng trông thế nào</h4>
+<p>Với brief nhiều hạng mục (ví dụ một đơn pin cài 12.000 cái, 3 bộ, đóng gói bìa giấy + túi OPP), Claude ra bảng đủ dòng, ghi đúng số lượng như file, và đánh dấu chỗ thiếu như “Hạn giao: <mark class="need">[CẦN HỎI KHÁCH]</mark>”.</p>
+<h4 id="loi-hay-gap_4">Lỗi hay gặp</h4>
+<ul>
+<li><strong>PDF dạng ảnh scan, chữ mờ:</strong> Claude đọc sai số. Kiểm tra kỹ số lượng và kích thước.</li>
+<li><strong>Excel có nhiều sheet:</strong> nói rõ sheet nào cần dùng.</li>
+<li><strong>File thiết kế .ai, .psd:</strong> Claude không mở được trực tiếp. Xuất ra PDF hoặc PNG rồi gửi.</li>
+</ul>
+<h4 id="bai-tap_3">Bài tập</h4>
+<p>Gửi 1 brief khách thật (đã che tên, số điện thoại) vào Claude, chạy câu lệnh đọc brief, rồi đối chiếu bảng với file gốc.</p>
+<h3 id="15-projects-cho-lam-viec-rieng-cho-viec-lap-lai">1.5 Projects: chỗ làm việc riêng cho việc lặp lại</h3>
+<p>Project là một “phòng làm việc” trong Claude, có sẵn hướng dẫn và tài liệu. Mọi chat mở trong Project đều tự biết bảng giá, quy cách, mẫu tin nhắn mà không cần gửi lại.</p>
+<h4 id="viec-nay-giup-gi_4">Việc này giúp gì</h4>
+<p>Cả team dùng chung một bộ tài liệu và một cách làm. Người mới vào chỉ cần mở Project là làm đúng chuẩn.</p>
+<h4 id="can-chuan-bi_3">Cần chuẩn bị</h4>
+<ul>
+<li>Hướng dẫn cho Project (5–10 dòng): vai trò, quy tắc, định dạng.</li>
+<li>Tài liệu nền đã duyệt, đặt tên rõ ràng. Ví dụ Project Sales: bảng giá sticker sheet đã duyệt, danh mục sản phẩm, SOP 8 “Tư vấn và chốt đơn B2B”, mẫu tin Zalo.</li>
+</ul>
+<h4 id="lam-tung-buoc_4">Làm từng bước</h4>
+<ol>
+<li>Thanh bên trái → <strong>Projects</strong> → tạo project mới. Đặt tên theo việc, ví dụ “Sales – Tư vấn &amp; trả lời khách”.</li>
+<li>Ở phần hướng dẫn của Project (Instructions), dán hướng dẫn mẫu bên dưới.</li>
+<li>Ở phần tài liệu (Files/Knowledge), tải lên các file nền.</li>
+<li>Mở chat trong Project và thử 3 tình huống thật.</li>
+</ol>
+<h4 id="huong-dan-mau-cho-project-sales">Hướng dẫn mẫu cho Project Sales</h4>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Bạn là trợ lý Sales B2B của Sticker Factory.
+- Chỉ dùng giá trong file bảng giá đã duyệt. Không có thì ghi <mark class="need">[CẦN BÁO GIÁ]</mark>.
+- Không tự đưa MOQ, thời gian sản xuất, phí ship.
+- Nam châm acrylic và nam châm sticker luôn tư vấn cùng nhau.
+- Sticker in trên vinyl bằng mực dầu, không in decal giấy; 100% đơn xuất hóa đơn VAT.
+- Tin Zalo ngắn. Nếu gửi kèm file báo giá thì không nhắc lại giá trong tin.
+</code></pre></div>
+<h4 id="sap-xep-tai-lieu-trong-project">Sắp xếp tài liệu trong Project</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Ví dụ</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tài liệu nền</td>
+<td>Bảng giá đã duyệt, SOP, danh mục sản phẩm</td>
+<td>Chỉ để bản mới nhất</td>
+</tr>
+<tr>
+<td>Mẫu</td>
+<td>Mẫu tin Zalo, mẫu email, mẫu báo cáo</td>
+<td>Claude dùng để viết đúng khuôn</td>
+</tr>
+<tr>
+<td>Tham khảo</td>
+<td>Ảnh thành phẩm, case khách cũ</td>
+<td>Ghi rõ “chỉ để tham khảo”</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tên file nên có ngày hoặc phiên bản, ví dụ <code>Bang-gia-sticker-sheet_2026-12.pdf</code>. Bản cũ xóa khỏi Project để Claude không dùng nhầm.</p>
+<h4 id="ket-qua-ung-trong-the-nao_5">Kết quả đúng trông thế nào</h4>
+<p>Hỏi trong Project: “Khách hỏi 100 tấm sticker sheet A5 giá bao nhiêu?”. Claude trả đúng đơn giá trong bảng giá đã duyệt, và để <mark class="need">[CẦN XÁC NHẬN]</mark> cho VAT, thời gian sản xuất, phí ship (bảng giá chưa ghi các mục này).</p>
+<h4 id="loi-hay-gap_5">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Để 2 bảng giá cũ và mới cùng lúc:</strong> Claude có thể lấy giá cũ.</li>
+<li><strong>Mỗi người tự tạo Project riêng:</strong> tài liệu lệch nhau. Người phụ trách team giữ 1 Project chung và cập nhật.</li>
+</ul>
+<h4 id="can-kiem-tra">Cần kiểm tra</h4>
+<p>Tài khoản công ty cho phép chia sẻ Project với đồng nghiệp trong cùng tổ chức. <mark class="need">[CẦN XÁC NHẬN: quyền chia sẻ do quản trị tài khoản cài đặt.]</mark> Nếu chưa chia sẻ được, mỗi người tự tạo Project theo cùng hướng dẫn và bộ file.</p>
+<h4 id="bai-tap_4">Bài tập</h4>
+<p>Tạo Project cho việc lặp lại nhiều nhất của bạn, tải 2–3 file nền, thử 3 câu hỏi thật.</p>
+<h3 id="16-kiem-tra-ket-qua-5-loi-hay-gap">1.6 Kiểm tra kết quả: 5 lỗi hay gặp</h3>
+<p>Claude viết rất trôi chảy nên lỗi khó nhìn ra. Trước khi gửi khách hoặc nộp sếp, dò qua 5 lỗi dưới đây, mất chưa tới 1 phút.</p>
+<h4 id="viec-nay-giup-gi_5">Việc này giúp gì</h4>
+<p>Bạn chịu trách nhiệm với mọi thứ gửi đi, kể cả phần AI viết. Kiểm tra đúng chỗ giúp tránh sai sót với khách mà không tốn nhiều thời gian.</p>
+<h4 id="5-loi-can-do">5 lỗi cần dò</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Dấu hiệu</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Bịa số liệu</td>
+<td>Có giá, MOQ, ngày giao, phần trăm mà bạn không đưa</td>
+<td>Xóa, thay bằng số từ nguồn thật hoặc <mark class="need">[CẦN XÁC NHẬN]</mark></td>
+</tr>
+<tr>
+<td>2. Sai tên, sai số</td>
+<td>Tên khách, tên sản phẩm, kích thước, số lượng khác file gốc</td>
+<td>Đối chiếu từng con số với file gốc</td>
+</tr>
+<tr>
+<td>3. Hứa thay công ty</td>
+<td>“Cam kết giao trong 3 ngày”, “giảm 10% cho anh”</td>
+<td>Xóa hoặc xin ý kiến quản lý</td>
+</tr>
+<tr>
+<td>4. Bỏ sót</td>
+<td>Thiếu 1 sản phẩm trong brief, thiếu câu hỏi quan trọng</td>
+<td>So danh sách với brief; hỏi Claude “còn thiếu gì không?”</td>
+</tr>
+<tr>
+<td>5. Sai giọng</td>
+<td>Dài dòng, sáo rỗng, quảng cáo quá mức, xưng hô lệch</td>
+<td>Yêu cầu rút ngắn, đổi xưng hô, bỏ câu thừa</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="lam-tung-buoc_5">Làm từng bước</h4>
+<ol>
+<li>Đọc to bản nháp một lần như mình là khách.</li>
+<li>Khoanh mọi con số và tên riêng, đối chiếu với nguồn.</li>
+<li>Nhờ Claude tự rà bằng câu lệnh bên dưới, đặc biệt với bản dài.</li>
+<li>Sửa, rồi mới gửi.</li>
+</ol>
+<h4 id="cau-lenh-mau_2">Câu lệnh mẫu</h4>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Bạn là người kiểm tra. Rà bản nháp trên theo 5 mục:
+1) có số liệu nào không có trong tài liệu tôi đưa không,
+2) tên và số có khớp file gốc không,
+3) có câu nào hứa giá, ưu đãi, thời gian không,
+4) có bỏ sót yêu cầu nào không,
+5) giọng văn có phù hợp khách doanh nghiệp không.
+Ghi Đạt / Không đạt từng mục và chỉ rõ câu nào. Chưa tự sửa.
+</code></pre></div>
+<h4 id="bai-tap_5">Bài tập</h4>
+<p>Lấy 3 tin nhắn Claude soạn tuần này, chấm theo 5 lỗi. Ghi lại lỗi nào gặp nhiều nhất và thêm 1 quy tắc vào cài đặt cá nhân (bài 1.2) để tránh lỗi đó.</p>
+<h2 id="phan-2-thuc-hanh-sales-tren-claude">Phần 2 · Thực hành Sales trên Claude</h2>
+<p>Làm với việc thật trong tuần. Mỗi bài dùng Project Sales đã tạo ở bài 1.5.</p>
+<h3 id="21-tu-van-va-tra-loi-khach-tren-zalo-email">2.1 Tư vấn và trả lời khách trên Zalo, email</h3>
+<p>Làm trong Project “Sales – Tư vấn &amp; trả lời khách” (bài 1.5). Claude đọc tin khách, chỉ ra thông tin còn thiếu, soạn tin trả lời; bạn sửa và gửi.</p>
+<h4 id="viec-nay-giup-gi_6">Việc này giúp gì</h4>
+<p>Trả lời khách nhanh hơn, hỏi đủ thông tin ngay lần đầu nên báo giá sớm hơn, và giọng văn đều nhau giữa các bạn Sales.</p>
+<h4 id="can-chuan-bi_4">Cần chuẩn bị</h4>
+<ul>
+<li>Project Sales đã có bảng giá duyệt, danh mục sản phẩm, SOP 8.</li>
+<li>Tin nhắn hoặc ảnh chụp đoạn chat của khách (đã che số điện thoại).</li>
+</ul>
+<h4 id="lam-tung-buoc_6">Làm từng bước</h4>
+<ol>
+<li>Mở Project Sales trong Claude → chat mới cho khách này.</li>
+<li>Dán tin khách hoặc kéo ảnh chụp vào.</li>
+<li>Dán câu lệnh “Tư vấn lần đầu” bên dưới.</li>
+<li>Đọc bảng “đã có / còn thiếu” trước, rồi mới đọc tin nháp.</li>
+<li>Sửa tin theo giọng của bạn, kiểm 5 lỗi (bài 1.6), gửi trên Zalo.</li>
+<li>Khi khách trả lời, dán tiếp vào cùng chat để Claude cập nhật.</li>
+</ol>
+<h4 id="cau-lenh-mau_3">Câu lệnh mẫu</h4>
+<p><strong>Tư vấn lần đầu:</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Khách [loại khách: quán cà phê / công ty / shop online] nhắn Zalo nội dung bên dưới.
+1. Lập bảng: Thông tin | Đã có | Còn thiếu (sản phẩm, kích thước, số lượng, chất liệu, gia công, hạn giao, hóa đơn VAT, file thiết kế).
+2. Gợi ý 1–2 sản phẩm phù hợp trong danh mục, nêu lý do ngắn.
+3. Soạn 1 tin Zalo dưới 80 chữ hỏi lại điều còn thiếu. Không đưa giá.
+Tin khách: [dán]
+</code></pre></div>
+<p><strong>Khách chê giá cao:</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Khách nói giá bên mình cao hơn chỗ khác. Soạn tin trả lời lịch sự, nêu điểm khác biệt: sticker in trên vinyl bằng mực dầu (màu bền, không thấm nước), không in decal giấy. Không tự giảm giá, không hứa ưu đãi. Gợi ý gửi mẫu thử nếu khách còn phân vân.
+</code></pre></div>
+<p><strong>Email tiếng Anh cho khách nước ngoài:</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Viết email tiếng Anh đơn giản, chuyên nghiệp, dưới 120 chữ, trả lời khách hỏi in [sản phẩm]. Hỏi đủ: kích thước, số lượng, chất liệu, nơi giao. Có subject. Không đưa giá, không hứa thời gian giao.
+</code></pre></div>
+<h4 id="ket-qua-ung-trong-the-nao_6">Kết quả đúng trông thế nào</h4>
+<p>Ví dụ khách muốn in 8 mẫu sticker, 1.000 cái, khoảng 4–5 cm. Claude chỉ ra còn thiếu chất liệu, hạn giao, VAT; gợi ý 2 hướng (sticker cắt rời 5 cm, hoặc sticker sheet A5/A6 gộp 8 mẫu một tấm) và soạn tin hỏi khách chọn hướng nào. Không có con số giá trong tin.</p>
+<h4 id="loi-hay-gap_6">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Claude tự tính giá theo số lượng:</strong> giá chỉ làm trên AppSheet. Xóa số Claude tính.</li>
+<li><strong>Tin quá dài, nhiều lời chào:</strong> thêm “dưới 80 chữ, bỏ lời cảm ơn thừa”.</li>
+<li><strong>Quên tư vấn kèm sản phẩm đi cùng:</strong> ví dụ nam châm acrylic và nam châm sticker phải tư vấn cùng nhau; quy tắc này nên có sẵn trong Project.</li>
+</ul>
+<h4 id="bai-tap_6">Bài tập</h4>
+<p>Lấy 3 khách đang chờ trả lời hôm nay, chạy câu lệnh “Tư vấn lần đầu”, so bảng “còn thiếu” của Claude với điều bạn tự nhận ra.</p>
+<h3 id="22-follow-up-va-bao-cao-cham-soc-khach">2.2 Follow-up và báo cáo chăm sóc khách</h3>
+<p>Bạn đưa vào ghi chú tình trạng từng khách (như bảng “Brief khách hàng” của team: Khách cần gì – Đã làm gì – Tiếp theo cần làm gì), Claude sắp xếp thành báo cáo và soạn tin follow-up cho từng khách.</p>
+<h4 id="viec-nay-giup-gi_7">Việc này giúp gì</h4>
+<p>Không sót khách đang chờ mình, không quên thu cọc, xuất VAT, thu công nợ. Báo cáo tuần cho quản lý làm trong 10 phút thay vì 1 tiếng.</p>
+<h4 id="can-chuan-bi_5">Cần chuẩn bị</h4>
+<p>File hoặc đoạn ghi chú tình trạng khách, mỗi khách có: tên khách, sản phẩm, đã làm gì, lần liên hệ gần nhất, việc tiếp theo.</p>
+<h4 id="lam-tung-buoc_7">Làm từng bước</h4>
+<ol>
+<li>Mở Project Sales → chat mới “Báo cáo CSKH tuần [số tuần]”.</li>
+<li>Kéo file ghi chú vào (hoặc dán nội dung).</li>
+<li>Dán câu lệnh “Báo cáo chăm sóc khách”.</li>
+<li>Kiểm bảng: đủ khách chưa, xếp nhóm đúng chưa.</li>
+<li>Chạy câu lệnh “Soạn tin follow-up” cho nhóm khách im lặng.</li>
+<li>Gửi báo cáo cho quản lý; gửi tin follow-up sau khi đã sửa.</li>
+</ol>
+<h4 id="cau-lenh-mau_4">Câu lệnh mẫu</h4>
+<p><strong>Báo cáo chăm sóc khách:</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Từ ghi chú đính kèm, lập bảng báo cáo chăm sóc khách, chia 5 nhóm:
+1. Khách đang chờ mình (mình nợ phản hồi, mẫu, báo giá)
+2. Việc tiền chưa xong (chưa thu cọc, chưa xuất VAT, công nợ còn lại)
+3. Đã làm nhưng khách im lặng
+4. Thông tin còn thiếu để lên đơn
+5. Đã xong, cần chăm sóc sau bán
+Mỗi dòng: Khách | Sản phẩm | Tình trạng | Bước tiếp theo | Hạn đề xuất.
+Không tự thêm thông tin không có trong ghi chú.
+</code></pre></div>
+<p><strong>Soạn tin follow-up:</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Với từng khách ở nhóm “khách im lặng”, soạn 1 tin Zalo dưới 60 chữ, nhắc lại đúng việc đang dở (mẫu, báo giá, lựa chọn quy cách) và có 1 câu hỏi để khách dễ trả lời. Không nhắc giá, không hứa ưu đãi.
+</code></pre></div>
+<h4 id="ket-qua-ung-trong-the-nao_7">Kết quả đúng trông thế nào</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Khách</th>
+<th>Sản phẩm</th>
+<th>Tình trạng</th>
+<th>Bước tiếp theo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khách A</td>
+<td>Patch thêu 520 cái</td>
+<td>Đang giao, đã cọc 50%</td>
+<td>Xuất VAT, thu 50% còn lại, cập nhật CRM</td>
+</tr>
+<tr>
+<td>Khách B</td>
+<td>Móc khóa 200 + pin cài 500</td>
+<td>Đã báo giá, chờ gửi mẫu</td>
+<td>Giao mẫu, nhắc khách phản hồi, chốt số lượng</td>
+</tr>
+<tr>
+<td>Khách C</td>
+<td>Sticker sheet 1.000 tấm</td>
+<td>Đã gửi thông tin thanh toán</td>
+<td>Chờ cọc, nhắc lại sau 2 ngày</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Dữ liệu minh họa, đã đổi tên khách.)</p>
+<h4 id="loi-hay-gap_7">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Claude tự đoán ngày khách sẽ trả tiền:</strong> chỉ để “hạn đề xuất” là việc của mình, không phải cam kết của khách.</li>
+<li><strong>Ghi chú thiếu ngày liên hệ:</strong> Claude không biết khách nào đã im lặng bao lâu. Thêm cột “lần liên hệ gần nhất”.</li>
+<li><strong>Đơn mua ngoài (outsource):</strong> nhắc Claude thêm bước “lấy hóa đơn nhà cung cấp trước khi xuất VAT cho khách”.</li>
+</ul>
+<h4 id="bai-tap_7">Bài tập</h4>
+<p>Làm báo cáo chăm sóc khách tuần này bằng câu lệnh trên, gửi quản lý kèm 3 tin follow-up đã sửa.</p>
+<h3 id="23-sales-admin-tong-hop-excel-lead-cong-no">2.3 Sales Admin: tổng hợp Excel, lead, công nợ</h3>
+<p>Xuất dữ liệu từ AppSheet hoặc Google Sheets ra file Excel/CSV, gửi cho Claude, nhận lại file Excel mới đã làm sạch và tổng hợp.</p>
+<h4 id="viec-nay-giup-gi_8">Việc này giúp gì</h4>
+<p>Gộp lead từ Zalo, hội chợ, website mà không trùng; làm bảng công nợ và báo cáo tuần nhanh, ít sai sót do gõ tay.</p>
+<h4 id="can-chuan-bi_6">Cần chuẩn bị</h4>
+<ul>
+<li>File xuất từ AppSheet (view Cơ hội, Báo giá) hoặc các file lead.</li>
+<li>Dòng đầu là tên cột, không gộp ô. Không có số tài khoản ngân hàng.</li>
+</ul>
+<h4 id="lam-tung-buoc_8">Làm từng bước</h4>
+<ol>
+<li>Mở Claude → chat mới → kéo các file vào.</li>
+<li><strong>Lượt 1, chỉ kiểm tra:</strong> dán câu lệnh “Kiểm kê trước”. Claude báo số dòng, cột, lỗi dữ liệu, chỗ cần bạn quyết định. Chưa tạo file.</li>
+<li>Trả lời các câu Claude hỏi (ví dụ: cùng số điện thoại nhưng khác tên công ty thì xử lý sao).</li>
+<li><strong>Lượt 2, tạo file:</strong> Claude xuất file Excel mới. Tải về, mở ra kiểm.</li>
+<li>Đối chiếu tổng số dòng và 2–3 khách bất kỳ với file gốc.</li>
+<li>Nhập kết quả vào AppSheet (view Cơ hội) bằng tay hoặc theo cách đang làm.</li>
+</ol>
+<h4 id="cau-lenh-mau_5">Câu lệnh mẫu</h4>
+<p><strong>Kiểm kê trước (gộp lead):</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Các file đính kèm là danh sách lead từ [Zalo, hội chợ, website].
+Trước tiên chỉ kiểm kê, chưa tạo file, không sửa dữ liệu gốc.
+Với mỗi file cho biết: số dòng, cột nào tương ứng Họ tên / Công ty / SĐT / Email / Ngày liên hệ / Nguồn / Sản phẩm quan tâm, các lỗi (SĐT thiếu số, email sai, ô trống, ngày lẫn định dạng).
+Đề xuất quy tắc trùng: cùng SĐT hoặc cùng email là trùng; không gộp chỉ vì trùng tên.
+Cuối cùng liệt kê các quyết định tôi cần xác nhận.
+</code></pre></div>
+<p><strong>Tạo file sau khi duyệt:</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Tạo file Excel mới gồm 3 sheet: Danh sách sạch | Dòng nghi trùng cần xem | Lỗi dữ liệu. Ngày theo định dạng YYYY-MM-DD. Ghi số dòng trước và sau khi gộp.
+</code></pre></div>
+<p><strong>Bảng công nợ:</strong></p>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Từ file đơn hàng đính kèm, lập bảng công nợ: Khách | Mã đơn | Ngày giao | Đã cọc | Còn lại | Quá hạn bao nhiêu ngày | Đã xuất VAT chưa. Sắp xếp khách quá hạn lâu nhất lên đầu. Chỉ dùng số trong file, không tự tính lãi phạt.
+</code></pre></div>
+<h4 id="ket-qua-ung-trong-the-nao_8">Kết quả đúng trông thế nào</h4>
+<p>Lượt 1: Claude báo ví dụ “file Zalo 132 dòng, 9 dòng thiếu SĐT, 4 dòng trùng với file hội chợ” và hỏi bạn 2–3 quyết định. Lượt 2: file Excel có đủ 3 sheet, số dòng khớp với báo cáo lượt 1.</p>
+<h4 id="loi-hay-gap_8">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Cho Claude tạo file ngay từ đầu:</strong> Claude tự quyết cách gộp, dễ mất dữ liệu. Luôn làm 2 lượt.</li>
+<li><strong>Không kiểm lại tổng:</strong> luôn so tổng số dòng, tổng tiền với file gốc.</li>
+<li><strong>AppSheet, MISA chưa kết nối trực tiếp với Claude:</strong> phải xuất file ra rồi gửi.</li>
+</ul>
+<h4 id="bai-tap_8">Bài tập</h4>
+<p>Gộp 2 file lead thật của tháng này theo 2 lượt trên. Ghi lại số dòng trùng Claude tìm ra.</p>
+<h2 id="phan-3-nang-cao-tren-claude">Phần 3 · Nâng cao trên Claude</h2>
+<p>Học khi đã quen tay với Phần 1 và Phần 2. Phù hợp với người phụ trách team và các bạn Sales làm việc lặp lại nhiều.</p>
+<h3 id="31-skills-ong-goi-quy-trinh-lap-lai">3.1 Skills: đóng gói quy trình lặp lại</h3>
+<p>Skill là một “quy trình đóng gói”: file hướng dẫn kèm mẫu và tài liệu. Khi việc bạn giao khớp mô tả của Skill, Claude tự làm đúng các bước đó.</p>
+<h4 id="viec-nay-giup-gi_9">Việc này giúp gì</h4>
+<p>Không phải dán lại câu lệnh dài mỗi lần. Cả team chạy cùng một quy trình, kết quả đều nhau giữa người cũ và người mới.</p>
+<h4 id="khi-nao-nen-tao-skill">Khi nào nên tạo Skill</h4>
+<p>Một việc đáng tạo Skill khi: làm từ 3 lần/tuần, các bước đã rõ, và có tiêu chuẩn đầu ra. Ví dụ ở team Sales: brief khách → bảng quy cách; báo cáo chăm sóc khách tuần; soạn tin follow-up.</p>
+<h4 id="lam-tung-buoc_9">Làm từng bước</h4>
+<ol>
+<li>Mở chat mới, gõ “Tôi muốn tạo một Skill” kèm mô tả (câu lệnh mẫu bên dưới).</li>
+<li>Trả lời các câu Claude hỏi lại.</li>
+<li>Đọc bản Skill Claude đề xuất, sửa nếu cần, rồi lưu.</li>
+<li>Skill đã lưu nằm ở <strong>Plugins → tab Skills</strong>. Ở đó cũng có nút <strong>Add</strong> để tải lên Skill người khác đã làm.</li>
+<li>Khi dùng: gõ <strong>“/”</strong> trong ô chat rồi chọn Skill, hoặc cứ giao việc bình thường, Claude tự nhận ra Skill phù hợp.</li>
+<li>Thử Skill với 3 trường hợp thật.</li>
+</ol>
+<h4 id="cau-lenh-mau_6">Câu lệnh mẫu</h4>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Tôi muốn tạo một Skill tên brief-sang-quy-cach.
+Dùng khi: Sales nhận brief khách (tin Zalo, email, file) và cần lập bảng quy cách để báo giá.
+Không dùng khi: viết tin bán hàng, tính giá.
+Đầu ra: bảng Sản phẩm | Kích thước | Số lượng | Chất liệu | Gia công | Hạn giao | Ghi chú, kèm danh sách câu hỏi cần hỏi lại khách.
+Quy tắc: thiếu thì ghi <mark class="need">[CẦN HỎI KHÁCH]</mark>; không tự điền giá, MOQ, thời gian sản xuất.
+Hãy hỏi lại những gì còn thiếu trước khi tạo.
+</code></pre></div>
+<p>Có sẵn 4–5 câu lệnh hay dùng nối tiếp nhau? Dán cả vào chat và nhờ: “Gộp các bước dưới đây thành một Skill. Xác định rõ đầu vào, thứ tự xử lý, đầu ra, tiêu chí kiểm tra và cách xử lý khi thiếu dữ liệu.”</p>
+<h4 id="kiem-tra-skill-3-cau-hoi">Kiểm tra Skill: 3 câu hỏi</h4>
+<ul>
+<li>Claude có hiểu đúng khi nào nên dùng Skill này không?</li>
+<li>Kết quả có đúng định dạng mong muốn không?</li>
+<li>Người khác trong team dùng Skill này có ra kết quả tương đối giống nhau không?</li>
+</ul>
+<h4 id="loi-hay-gap_9">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Mô tả Skill quá chung</strong> (“giúp Sales làm việc”): Claude không biết khi nào dùng. Ghi rõ “dùng khi” và “không dùng khi”.</li>
+<li><strong>Tạo Skill khi quy trình chưa ổn định:</strong> làm tay bằng câu lệnh vài tuần trước, ổn rồi mới đóng gói.</li>
+</ul>
+<h4 id="bai-tap_9">Bài tập</h4>
+<p>Tạo Skill brief-sang-quy-cach theo câu lệnh mẫu, cho 1 đồng nghiệp dùng thử với brief thật.</p>
+<h3 id="32-ket-noi-gmail-drive-lich">3.2 Kết nối Gmail, Drive, lịch</h3>
+<p>Claude đọc được email, file Drive, lịch của bạn khi đã kết nối, nên không phải tải file hay chép email vào chat.</p>
+<h4 id="viec-nay-giup-gi_10">Việc này giúp gì</h4>
+<p>Tìm nhanh email của khách, tóm tắt luồng trao đổi dài, đọc file brief trên Drive, xem lịch hẹn, ngay trong chat.</p>
+<h4 id="lam-tung-buoc_10">Làm từng bước</h4>
+<ol>
+<li>Bấm <strong>Plugins</strong> ở thanh bên trái → thẻ <strong>Connectors</strong>.</li>
+<li>Tài khoản công ty đã kết nối sẵn Gmail, Google Calendar, Google Docs, Google Drive, Google Sheets; tổ chức còn cấp thêm Microsoft 365 và Notion. App nào chưa có trong danh sách: bấm <strong>Add</strong>, chọn app, đăng nhập tài khoản công ty và cho phép.</li>
+<li>Mở chat mới và giao việc có nhắc tên app.</li>
+</ol>
+<h4 id="cau-lenh-mau_7">Câu lệnh mẫu</h4>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Tìm trong Gmail các email của khách [tên công ty] trong 2 tuần gần đây. Tóm tắt: khách cần gì, đã chốt gì, còn chờ ai trả lời điều gì. Chỉ đọc, không gửi, không trả lời email nào.
+</code></pre></div>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Đọc file brief “[tên file]” trên Google Drive và lập bảng quy cách theo mẫu của Project Sales. Thiếu thông tin thì ghi <mark class="need">[CẦN HỎI KHÁCH]</mark>.
+</code></pre></div>
+<h4 id="loi-hay-gap_10">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Để Claude tự gửi email:</strong> luôn ghi “chỉ đọc” hoặc “chỉ soạn nháp”, bạn tự gửi.</li>
+<li><strong>Zalo, AppSheet, MISA chưa kết nối được:</strong> vẫn phải chụp màn hình hoặc xuất file rồi gửi vào chat.</li>
+</ul>
+<h3 id="33-tac-vu-tu-chay-theo-lich">3.3 Tác vụ tự chạy theo lịch</h3>
+<p>Tác vụ theo lịch là một câu lệnh Claude tự chạy vào giờ cố định (ví dụ 17:15 mỗi ngày làm việc), rồi để kết quả cho bạn xem.</p>
+<h4 id="viec-nay-giup-gi_11">Việc này giúp gì</h4>
+<p>Không phải nhớ mở chat mỗi chiều để tổng kết. Sáng vào đã có danh sách việc cần follow-up.</p>
+<h4 id="lam-tung-buoc_11">Làm từng bước</h4>
+<ol>
+<li>Thanh bên trái → <strong>Scheduled tasks</strong>, hoặc gõ thẳng trong chat: “Tạo tác vụ theo lịch…”.</li>
+<li>Dán câu lệnh mẫu bên dưới, sửa giờ và phạm vi.</li>
+<li>Xem lại lần chạy đầu tiên, chỉnh câu lệnh nếu kết quả chưa đúng.</li>
+</ol>
+<h4 id="quy-tac-viet-lenh-theo-lich">Quy tắc viết lệnh theo lịch</h4>
+<ul>
+<li>Nói rõ giờ chạy và phạm vi dữ liệu: “kể từ lần chạy gần nhất; lần đầu thì lấy 24 giờ gần nhất”.</li>
+<li>Nói rõ không được làm gì: không gửi email, không trả lời tin nhắn, không sửa, xóa, đổi tên file.</li>
+<li>Có câu trả lời mặc định khi không có gì: “Không có mục nào cần xử lý trong lần rà soát này.”</li>
+</ul>
+<h4 id="cau-lenh-mau-tong-ket-cuoi-ngay-cho-sales">Câu lệnh mẫu: tổng kết cuối ngày cho Sales</h4>
+<div class="pre"><button class="cp" type="button">Sao chép</button><pre><code>Tạo một tác vụ theo lịch tên &quot;Tổng kết cuối ngày - Sales&quot;.
+Chạy mỗi ngày làm việc lúc 17:15 giờ Việt Nam.
+Chỉ dùng Gmail đã kết nối. Xem email nhận được kể từ lần chạy gần nhất (lần đầu: 24 giờ gần nhất).
+Tập trung vào email có: yêu cầu rõ ràng, hạn chót, khách hỏi giá/file/tiến độ, khách cần quyết định, việc cần follow-up hoặc đang bị kẹt.
+Không coi việc nào là đã xong nếu email không nói rõ.
+Không gửi email, không trả lời, không tạo lịch, không sửa file.
+Trả bản tóm tắt tiếng Việt gồm 3 phần:
+1. Việc cần follow-up hoặc xử lý tiếp
+2. Việc đang chờ phản hồi hoặc có nguy cơ trễ
+3. Lưu ý cho ngày mai
+Mỗi mục ghi: tiêu đề email, lý do cần chú ý, bước tiếp theo đề xuất.
+Tạo tác vụ ngay và xác nhận: giờ chạy tiếp theo, nguồn dữ liệu đang dùng.
+</code></pre></div>
+<h4 id="loi-hay-gap_11">Lỗi hay gặp</h4>
+<ul>
+<li><strong>Tác vụ cần máy tính nhưng máy tắt đúng giờ chạy:</strong> tác vụ không chạy được. Với việc đọc Gmail, Drive thì không cần máy bật.</li>
+<li><strong>Lệnh quá rộng</strong> (“tóm tắt mọi thứ”): kết quả dài, khó dùng. Giới hạn nguồn và số mục.</li>
+</ul>
+<h2 id="quy-tac-bao-mat">Quy tắc bảo mật</h2>
+<ol>
+<li>Không đưa vào Claude: mật khẩu, số tài khoản ngân hàng, CCCD, mã OTP.</li>
+<li>Che số điện thoại, địa chỉ cá nhân của khách nếu việc không cần đến.</li>
+<li>Hợp đồng, bảng giá nội bộ chỉ dùng trong tài khoản công ty, không dùng tài khoản cá nhân.</li>
+<li>Claude chỉ soạn nháp; người gửi khách là bạn.</li>
+<li>Kết nối app: bắt đầu bằng quyền đọc, không cho Claude tự gửi email hay xóa file.</li>
+<li>Khi chuyển bộ nhớ từ ChatGPT: lọc bỏ thông tin khách và thông tin cá nhân trước khi dán.</li>
+<li>Phát hiện Claude làm sai hoặc lộ thông tin: báo ngay người phụ trách team.</li>
+</ol>
+<h2 id="tu-ien-thuat-ngu">Từ điển thuật ngữ</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Từ</th>
+<th>Nghĩa bằng lời thường</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Câu lệnh (prompt)</td>
+<td>Đoạn chữ bạn gõ để giao việc cho Claude</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td>Một cuộc trò chuyện. Mỗi việc nên mở một chat riêng</td>
+</tr>
+<tr>
+<td>Giới hạn độ dài (context)</td>
+<td>Lượng chữ Claude đọc được cùng lúc. Chat quá dài thì nên mở chat mới</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>Chỗ làm việc có sẵn hướng dẫn và tài liệu cho một việc lặp lại</td>
+</tr>
+<tr>
+<td>Instructions for Claude cá nhân</td>
+<td>Hướng dẫn áp dụng cho mọi chat của bạn</td>
+</tr>
+<tr>
+<td>Bộ nhớ (Memory)</td>
+<td>Những gì Claude tự ghi nhớ về bạn qua các cuộc chat; xem và sửa trong Settings</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>Quy trình đóng gói sẵn, Claude tự dùng khi việc khớp mô tả</td>
+</tr>
+<tr>
+<td>Plugins / Connectors</td>
+<td>Kết nối cho Claude đọc Gmail, Drive, lịch…</td>
+</tr>
+<tr>
+<td>Scheduled tasks</td>
+<td>Câu lệnh Claude tự chạy theo giờ cố định</td>
+</tr>
+<tr>
+<td>“Bịa” (hallucination)</td>
+<td>AI tự tin đưa thông tin sai hoặc không có thật</td>
+</tr>
+<tr>
+<td><mark class="need">[CẦN XÁC NHẬN]</mark></td>
+<td>Chỗ thiếu thông tin, phải hỏi người phụ trách hoặc khách trước khi gửi</td>
+</tr>
+</tbody>
+</table></div></article>
+</main></div>
+<footer>Học Viện AI · tài liệu nội bộ Sticker Factory. Chỗ đánh dấu <mark class="need">[CẦN XÁC NHẬN]</mark> là thông tin đang chờ người phụ trách xác nhận.</footer>
+<script>
+document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const t=b.nextElementSibling.innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Đã chép';setTimeout(()=>b.textContent='Sao chép',1500)})});
+const side=document.getElementById('side'),mb=document.getElementById('mb');
+mb.onclick=()=>{const o=side.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+side.addEventListener('click',e=>{if(e.target.tagName==='A'){side.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+const links=[...side.querySelectorAll('a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('.doc h2[id],.doc h3[id]').forEach(h=>io.observe(h));
+</script>
+</body></html>
